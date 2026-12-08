@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelist Cyclone — PoE2 1.0 theorycraft</title>
+<meta name="description" content="Path of Exile 2 1.0: Duelist Cyclone leveling and endgame theorycraft. How Cyclone spends mana, every way to sustain it, a mana balance calculator. EN/RU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Forum&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* same look as the patch notes page: warm black, worn gold plates, gem teal, unique orange, augmented blue */
+:root{color-scheme:dark;--bg:#0d0b09;--bg2:#16120e;--bg3:#1e1812;--ink:#e3dccd;--mute:#a1978a;--line:#3a3026;--gold:#c9a86a;--gold2:#e6cd98;--uq:#d4843f;--gem:#3cc2b5;--aug:#9d9dff;--was:#e0705f;--ok:#7cc95a;--warn:#e0a83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1f14 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+[data-l=en] .ru,[data-l=ru] .en{display:none!important}
+a{color:var(--gold2)}
+button,input,select{font:inherit;color:inherit}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.cin{font-family:Cinzel,Forum,Georgia,serif;letter-spacing:-.005em}
+header.top{padding-top:clamp(22px,3.5vw,44px);padding-bottom:10px}
+.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.crumb{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.crumb a{color:var(--mute)}
+h1{margin:0 0 10px;font-size:clamp(30px,4.2vw,48px);line-height:1.08;color:var(--gold2);font-weight:700;text-wrap:balance}
+.lead{margin:0;font-size:19px;max-width:64ch}
+.side{display:grid;gap:12px;justify-items:end}
+.lang{display:inline-flex;border:1px solid var(--gold);border-radius:4px;overflow:hidden;background:var(--bg2)}
+.lang button{border:0;background:none;padding:0 16px;min-height:40px;cursor:pointer;font-family:Cinzel,Forum,serif;font-weight:700;color:var(--mute)}
+.lang button[aria-pressed=true]{background:linear-gradient(#4a3a24,#2c2216);color:var(--gold2)}
+.status{border:1px solid var(--line);border-radius:5px;background:rgba(0,0,0,.2);padding:11px 15px;font-size:15px;color:var(--mute);max-width:46ch}
+.status b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.orn{height:14px;margin:18px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent) center/100% 1px no-repeat;position:relative}
+.orn::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;rotate:45deg;background:var(--bg);border:1px solid var(--gold2)}
+nav.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.bar a{flex:none;border:1px solid var(--line);background:linear-gradient(#1d1711,#120f0b);border-radius:5px;padding:0 12px;min-height:38px;display:inline-flex;align-items:center;font-family:Cinzel,Forum,serif;font-weight:600;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav.bar a:hover,nav.bar a.on{color:var(--gold2);border-color:var(--gold)}
+main{padding-top:26px;padding-bottom:40px}
+section{margin:0 0 48px}
+.sh{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.sh h2{margin:0;font-size:clamp(22px,2.4vw,28px);color:var(--gold2);font-weight:700}
+.sh .no{font:700 14px Cinzel,Forum,serif;color:var(--bg);background:var(--gold);border-radius:3px;padding:1px 8px}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h3{margin:22px 0 8px;font-size:19px;color:var(--gold2);font-weight:700}
+p{margin:0 0 12px;max-width:78ch}
+ul.l{margin:0 0 12px;padding-left:20px;max-width:80ch}
+ul.l li{margin:4px 0}
+ul.l li::marker{color:var(--gold)}
+.note{color:var(--mute);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;background:var(--bg2);padding:14px 16px}
+.tile b{display:block;font-family:Cinzel,Forum,serif;font-size:17px;line-height:1.3;color:var(--gold2);margin-bottom:6px}
+.tile p{font-size:15px;margin:0 0 8px}
+.tg{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;border-radius:3px;padding:0 6px;vertical-align:1px;white-space:nowrap;border:1px solid}
+.tg.f{color:var(--gem);border-color:#1f6a63;background:#3cc2b514}
+.tg.c{color:var(--aug);border-color:#4b4b99;background:#9d9dff14}
+.tg.g{color:var(--warn);border-color:#7a5a20;background:#e0a83c14}
+.box{border:1px solid var(--line);border-radius:4px;background:var(--bg2);padding:14px 18px;margin:0 0 14px}
+.formula{font:600 17px/1.5 "Source Sans 3",sans-serif;color:var(--ink);background:#0007;border:1px solid #5a4630;border-left:3px solid var(--gold);border-radius:3px;padding:12px 16px;margin:10px 0 12px;max-width:80ch}
+.formula small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:3px 0}
+.facts li:last-child{border-bottom:0}
+.facts .v{color:var(--aug);font-weight:700;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg2);border:1px solid var(--line)}
+.tbl th,.tbl td{border-top:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font-family:Cinzel,Forum,serif;font-weight:600;color:var(--gold2);font-size:14px;background:linear-gradient(#2a2016,#1a140e)}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:nth-child(even) td{background:#ffffff05}
+.scroll{overflow-x:auto}
+.heat td.n{font-weight:700}
+.layer{border:1px solid var(--line);border-radius:4px;background:var(--bg2);margin:0 0 14px;overflow:hidden}
+.layer>h3{margin:0;padding:10px 16px;font-size:18px;background:linear-gradient(#2c2115,#17120c);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.layer>h3 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.tool{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 18px;padding:11px 16px;border-top:1px solid var(--line)}
+.layer>h3+.tool{border-top:0}
+.tool .nm{font-weight:700;line-height:1.35}
+.tool .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tool p{margin:0 0 4px;max-width:86ch}
+.tool.bad{background:#e0705f08}
+.tool.bad .nm{color:var(--was)}
+.t{color:#efe4cc;text-decoration:underline dotted color-mix(in srgb,var(--gold) 70%,transparent);text-underline-offset:3px;cursor:help}
+.t.g{color:var(--gem)}.t.u{color:var(--uq)}
+.t.k{color:inherit;text-decoration-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.phase{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 22px;border:1px solid var(--line);border-left:3px solid var(--gem);border-radius:4px;background:var(--bg2);padding:14px 18px;margin:0 0 12px}
+.phase .ph b{display:block;font-family:Cinzel,Forum,serif;font-size:18px;color:var(--gold2);line-height:1.25}
+.phase .ph span{color:var(--mute);font-size:14px}
+.phase ul{margin:0;padding-left:18px}
+.phase li{margin:3px 0}
+.phase li::marker{color:var(--gold)}
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.var{border:1px solid #6b5536;border-radius:3px;background:linear-gradient(#17120d,#100d0a)}
+.var .plate{padding:10px 16px;background:linear-gradient(#3a2a19,#1d150e);border-bottom:1px solid #6b5536}
+.var .plate b{display:block;font-family:Cinzel,Forum,serif;font-size:19px;color:var(--gold2)}
+.var .plate span{color:var(--mute);font-size:14px}
+.var .in{padding:12px 16px}
+.var dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}
+.var dt{color:var(--mute);font-size:14px;padding-top:1px}
+.var dd{margin:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:14.5px}
+.pc div{border-top:1px solid var(--line);padding-top:6px}
+.pc b{font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+.pc .p b{color:var(--ok)}.pc .m b{color:var(--was)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.links .t{border:1px solid var(--line);background:#0004;border-radius:3px;padding:2px 8px;text-decoration:none;font-weight:600;font-size:14.5px}
+.links .t.g{border-color:#1f514c}.links .t.u{border-color:#5c4428}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fields label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+.fields input,.fields select{background:var(--bg);border:1px solid #5a4630;border-radius:3px;padding:7px 9px;min-height:40px;color:var(--ink);font-size:16px;width:100%}
+.fields input:focus,.fields select:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.presets button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;font-size:14px}
+.presets button:hover,.presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
+.out{border:1px solid #6b5536;border-radius:3px;background:#0006;padding:14px 16px}
+.out .big{font:700 clamp(26px,3vw,34px)/1.1 Cinzel,Forum,serif}
+.out .big.ok{color:var(--ok)}.out .big.bad{color:var(--was)}
+.out .sub{color:var(--mute);font-size:14.5px;margin:4px 0 12px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:14px;background:#ffffff0d;border-radius:2px;overflow:hidden}
+.bar .fl{height:100%;border-radius:2px}
+.bar .vv{text-align:right;font-variant-numeric:tabular-nums}
+.chk{counter-reset:c;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.chk li{counter-increment:c;position:relative;padding:8px 12px 8px 42px;border:1px solid var(--line);border-radius:4px;background:var(--bg2);font-size:15px}
+.chk li::before{content:counter(c);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--bg);font:700 13px/22px Cinzel,serif;text-align:center}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:30px}
+footer a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* hover card (same as the patch notes page) */
+#card{position:fixed;z-index:60;width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;display:none;background:#070605f2;border:1px solid #5a4630;box-shadow:0 10px 30px #000c;font-size:14.5px;line-height:1.4;text-align:center;scrollbar-width:thin}
+.ih{padding:8px 12px 7px;border-bottom:1px solid #5a4630;background:linear-gradient(#2c2014,#140f0a)}
+.ih .in{font-family:Cinzel,Forum,serif;font-size:19px;font-weight:700;line-height:1.15}
+.ih .ib{font-family:Cinzel,Forum,serif;font-size:15px;line-height:1.2;margin-top:2px}
+.ic-u .ih{background:linear-gradient(#3b2410,#1a1009)}.ic-u .in,.ic-u .ib{color:#d0782f}
+.ic-g .ih{background:linear-gradient(#123331,#0a1817);border-color:#1f5a55}.ic-g .in{color:#4fd1c4}.ic-g .ib{color:#9fb7b4}
+.ic-i .ih{background:linear-gradient(#26231f,#12110f)}.ic-i .in,.ic-i .ib{color:#e8e4dc}
+.ic-p .ih{background:linear-gradient(#2e2a1d,#14120c);border-color:#6b6040}.ic-p .in{color:#e6d6a8}.ic-p .ib{color:#a89f86}
+.ic-k .ih{background:linear-gradient(#272019,#120e0a)}.ic-k .in{color:var(--gold2)}.ic-k .ib{color:var(--mute);font-family:"Source Sans 3",sans-serif;font-size:13.5px}
+.kd{padding:10px 14px 8px;text-align:left;color:#d8d0c0}
+.ibody{padding:8px 14px 6px}
+.ibody .st{margin:8px -14px 6px;padding:2px 0;background:linear-gradient(90deg,transparent,#2a3a39,transparent);color:#b8c9c6;font-family:Cinzel,Forum,serif;font-size:13px}
+.ln{margin:1px 0}
+.ln.p,.ln.r{color:#8a8a8a}.ln.p b,.ln.r b{color:#e8e8e8;font-weight:400}
+.ln.d{color:#c9c2b4;font-size:14px}
+.ln.m,.ln.q,.ln.g{color:#8f8fff}
+.ln.qh{color:#e8e8e8;margin-top:6px}
+.ln.f{color:#b0662c;font-style:italic;font-size:14px}
+.isep{height:1px;margin:7px 10%;background:linear-gradient(90deg,transparent,#7a6448,transparent)}
+.ich{border-top:1px solid #5a4630;background:#120e0a;text-align:left;padding:9px 14px 10px}
+.ich h4{margin:0 0 6px;font-family:Cinzel,Forum,serif;font-size:14px;color:var(--gold2)}
+.ich p{margin:0 0 6px;font-size:14px}
+.ich ul{margin:0 0 6px;padding-left:16px;font-size:14px}
+.ich .was{color:var(--was)}
+.ifoot{border-top:1px solid #2c241b;padding:6px 14px 8px;font-size:12.5px;color:var(--mute);text-align:left}
+.ifoot a{color:var(--gold2)}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.side{justify-items:start}.grid2,.vars,.chk{grid-template-columns:minmax(0,1fr)}.tool,.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.facts li{grid-template-columns:minmax(0,1fr);gap:0}.facts .v{white-space:normal}.tiles,.fields{grid-template-columns:minmax(0,1fr)}.var dl{grid-template-columns:minmax(0,1fr)}.var dt{padding-top:6px}.bar{grid-template-columns:90px minmax(0,1fr) 60px}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="hg">
+   <div>
+    <p class="crumb"><span class="en">Path of Exile 2 · 1.0.0 · theorycraft</span><span class="ru">Path of Exile 2 · 1.0.0 · теорикрафт</span></p>
+    <h1><span class="en">Duelist Cyclone: leveling and endgame</span><span class="ru">Дуэлянт · Циклон: левелинг и финальный билд</span></h1>
+    <p class="lead en">A Path of Exile 2 1.0.0 theorycraft. The main question: how to keep Cyclone spinning without stopping — what drains your mana, where to get it back, and when it pays to spend life instead.</p>
+    <p class="lead ru">Теорикрафт под Path of Exile 2 1.0.0. Главный вопрос — как крутить Циклон без остановки: что съедает ману, откуда её возвращать и когда выгоднее платить здоровьем.</p>
+   </div>
+   <div class="side">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+    <div class="status">
+     <span class="en"><b>Before launch (11 December 2026).</b> Numbers come from the official 1.0.0 patch notes and poe2db gem cards. The 1.0 passive tree and the Master-at-Arms nodes are not published yet, so the tree is described by direction, not by node.</span>
+     <span class="ru"><b>До релиза (11 декабря 2026).</b> Цифры — из официальных патчноутов 1.0.0 и карточек poe2db. Дерево пассивов 1.0 и ноды Master-at-Arms ещё не опубликованы, поэтому путь по дереву описан направлениями, а не нодами.</span>
+     <div class="legend">
+      <span><span class="tg f">EN·Fact</span><span class="ru"> — </span></span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="orn"></div>
+ </div>
+</header>
+
+<nav class="bar band" aria-label="Sections">
+ <div class="wrap" id="nav">
+  <a href="#tldr"><span class="en">Short version</span><span class="ru">Коротко</span></a>
+  <a href="#cost"><span class="en">Mana cost</span><span class="ru">Расход маны</span></a>
+  <a href="#sustain"><span class="en">Sustain</span><span class="ru">Сустейн</span></a>
+  <a href="#calc"><span class="en">Calculator</span><span class="ru">Калькулятор</span></a>
+  <a href="#leveling"><span class="en">Leveling</span><span class="ru">Левелинг</span></a>
+  <a href="#endgame"><span class="en">Endgame build</span><span class="ru">Финальный билд</span></a>
+  <a href="#ascendancy"><span class="en">Ascendancy</span><span class="ru">Восхождение</span></a>
+  <a href="#check"><span class="en">Check at launch</span><span class="ru">Проверить на релизе</span></a>
+  <a href="#sources"><span class="en">Sources</span><span class="ru">Источники</span></a>
+ </div>
+</nav>
+
+<main class="band"><div class="wrap" id="main">
+
+<!-- 1 -->
+<section id="tldr">
+ <div class="sh"><span class="no">1</span><h2><span class="en">The short version</span><span class="ru">Коротко</span></h2></div>
+ <div class="tiles">
+  <div class="tile">
+   <b class="en">Cyclone costs 49.3 mana per second at gem level 20</b><b class="ru">Циклон стоит 49,3 маны в секунду на 20 уровне камня</b>
+   <p class="en">Every point of attack speed from your gear and tree makes it more expensive, and support gems multiply the cost on top.</p>
+   <p class="ru">Каждый процент скорости атаки со шмота и дерева делает его дороже, а камни поддержки ещё и умножают расход.</p>
+   <span class="tg f" data-tag="f"></span>
+  </div>
+  <div class="tile">
+   <b class="en">Hit harder, not faster</b><b class="ru">Бейте сильнее, а не чаще</b>
+   <p class="en">Damage per hit costs no mana and leeches better, because leech recovers from one hit at a time. So: two-handed sword, Heavy Swing, Brutality, added physical damage.</p>
+   <p class="ru">Урон за удар не стоит маны и лучше личит: лич работает от одного удара за раз. Отсюда двуручный меч, Heavy Swing, Brutality, добавленный физический урон.</p>
+   <span class="tg c" data-tag="c"></span>
+  </div>
+  <div class="tile">
+   <b class="en">Three layers of sustain</b><b class="ru">Три слоя сустейна</b>
+   <p class="en">Make it cheaper (Efficiency, Stone of Lazhwar, less attack speed) → get mana back (Mind Rune up to 8% leech, Mana Leech, flasks with the reworked Bounty) → bypass mana (Defy II in packs, Blood Magic from Blood Price).</p>
+   <p class="ru">Удешевить (Efficiency, Stone of Lazhwar, меньше скорости атаки) → возвращать (Mind Rune до 8% лича, Mana Leech, фласки с переработанным Bounty) → обойти ману (Defy II в толпе, Blood Magic с Blood Price).</p>
+   <span class="tg f" data-tag="f"></span>
+  </div>
+  <div class="tile">
+   <b class="en">Don't get interrupted</b><b class="ru">Не давайте себя прервать</b>
+   <p class="en">Since 1.0 a channel that ends without you releasing the key does not restart on its own: release and press again. Running dry or getting stunned costs you the spin.</p>
+   <p class="ru">С 1.0 канал, прерванный без отпускания клавиши, сам не возобновляется: нужно отпустить и нажать снова. Кончилась мана или оглушили — спин потерян.</p>
+   <span class="tg f" data-tag="f"></span>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section id="cost">
+ <div class="sh"><span class="no">2</span><h2><span class="en">How Cyclone spends mana</span><span class="ru">Как Циклон тратит ману</span></h2></div>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0"><span class="en">[[Cyclone]] at gem level 20</span><span class="ru">[[Cyclone]] на 20 уровне камня</span> <span class="tg f" data-tag="f"></span></h3>
+   <ul class="facts">
+    <li><span class="en">Cost</span><span class="ru">Расход</span><span class="v">49.3 <span class="en">mana/s</span><span class="ru">маны/с</span></span></li>
+    <li><span class="en">Attack speed / damage</span><span class="ru">Скорость атаки / урон</span><span class="v">330% / 78%</span></li>
+    <li><span class="en">Weapons</span><span class="ru">Оружие</span><span class="v"><span class="en">dual swords or 2H sword</span><span class="ru">два меча или двуручный</span></span></li>
+    <li><span class="en">Dual wielding</span><span class="ru">Два меча</span><span class="v"><span class="en">35% less attack speed, each sword hits</span><span class="ru">−35% скорости, бьёт каждый меч</span></span></li>
+    <li><span class="en">“Other modifiers to Attack speed also affect this Skill's cost”</span><span class="ru">«Other modifiers to Attack speed also affect this Skill's cost» — скорость атаки повышает расход</span><span class="v">!</span></li>
+    <li><span class="en">Blood / Sand Stance enhancement</span><span class="ru">Усиление из Blood / Sand Stance</span><span class="v">8 s</span></li>
+    <li><span class="en">Blood waves / sand disks</span><span class="ru">Кровавые волны / песчаные диски</span><span class="v">234% / 62%</span></li>
+    <li><span class="en">On elemental ground</span><span class="ru">На стихийной земле</span><span class="v"><span class="en">+50% as that element</span><span class="ru">+50% в виде стихии</span></span></li>
+    <li><span class="en">Knockback while channelling</span><span class="ru">Отбрасывание во время канала</span><span class="v"><span class="en">immune</span><span class="ru">нет</span></span></li>
+    <li><span class="en">Gem tier / level 20 needs</span><span class="ru">Тир / 20 уровень требует</span><span class="v">7 / 86 Str, 86 Dex</span></li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0"><span class="en">What 1.0.0 changed for channelling</span><span class="ru">Что 1.0.0 поменял для канальных умений</span> <span class="tg f" data-tag="f"></span></h3>
+   <ul class="l">
+    <li class="en">“Fixed a bug where the Base Attack speed of a Skill was applying to the Mana Cost per second for Channelling Skills.” Cyclone's 330% base speed does not inflate its cost; only your own attack speed modifiers do.</li>
+    <li class="ru">«Fixed a bug where the Base Attack speed of a Skill was applying to the Mana Cost per second for Channelling Skills». Базовые 330% скорости Циклона расход не раздувают — только ваши собственные модификаторы скорости атаки.</li>
+    <li class="en">A channelled skill that ends or is interrupted without you releasing the key is only used again after you release and press it again.</li>
+    <li class="ru">Канальное умение, прерванное без отпускания клавиши, применяется снова только после повторного нажатия.</li>
+    <li class="en">Channelled Strike skills can now be {{Ancestral_Boost|Ancestrally Boosted}}: two ancestors channel with you for as long as you do, at 50% less damage.</li>
+    <li class="ru">Канальные удары (Strike) теперь можно {{Ancestral_Boost|усилить предками}}: два предка крутятся вместе с вами, пока крутитесь вы, с уроном на 50% меньше.</li>
+    <li class="en">Bleed I–IV supports can no longer be obtained; Bleeding now deals 30% of the hit per second (was 15%) for 8 s on monsters (was 5 s). Cyclone's blood waves inflict {{Bleeding}} by themselves.</li>
+    <li class="ru">Поддержки Bleed I–IV больше не выпадают; {{Bleeding|кровотечение}} теперь наносит 30% удара в секунду (было 15%) 8 с на монстрах (было 5 с). Кровавые волны Циклона накладывают его сами.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="formula">
+  <span class="en">Mana per second ≈ 49.3 × (1 + increased attack speed) × cost multipliers of supports ÷ (1 + increased mana cost efficiency)</span>
+  <span class="ru">Маны в секунду ≈ 49,3 × (1 + повышение скорости атаки) × множители стоимости поддержек ÷ (1 + повышение эффективности расхода маны)</span>
+  <small class="en">Our reading of the gem text; how efficiency stacks with the rest is to be checked in game. <span class="tg c" data-tag="c"></span></small>
+  <small class="ru">Наше прочтение текста камня; как эффективность складывается с остальным — проверить в игре. <span class="tg c" data-tag="c"></span></small>
+ </div>
+
+ <h3><span class="en">Mana per second at gem level 20</span><span class="ru">Маны в секунду на 20 уровне камня</span> <span class="tg c" data-tag="c"></span></h3>
+ <p class="note en">Rows: increased attack speed from gear and tree. Columns: all support cost multipliers together (three supports at 120% each ≈ 173%). No efficiency.</p>
+ <p class="note ru">Строки — повышение скорости атаки со шмота и дерева. Столбцы — все множители стоимости поддержек вместе (три поддержки по 120% ≈ 173%). Без эффективности.</p>
+ <div class="scroll"><table class="tbl heat" id="costTable"></table></div>
+ <p class="note" style="margin-top:10px"><span class="en">For scale: PoE2 regenerates 4% of maximum mana per second by default, so 600 mana gives 24 mana/s. Regeneration alone will not carry Cyclone past the campaign.</span><span class="ru">Для масштаба: по умолчанию PoE2 восстанавливает 4% максимума маны в секунду — при 600 маны это 24 маны/с. Одной регенерацией Циклон после кампании не вытянуть.</span></p>
+
+ <h3><span class="en">Two-handed or dual swords?</span><span class="ru">Двуручный меч или два меча?</span></h3>
+ <ul class="l">
+  <li class="en"><b>Two-handed</b> for sustain: one big hit per attack, no 35% attack speed penalty, bigger leech per hit. <span class="tg c" data-tag="c"></span></li>
+  <li class="ru"><b>Двуручный</b> — для сустейна: один крупный удар, нет штрафа −35% скорости, больше лича с удара. <span class="tg c" data-tag="c"></span></li>
+  <li class="en"><b>Dual swords</b> give {{Parry}} for free, which [[Arcane Parry]] turns into mana leech, but each sword hits separately for smaller hits. Whether the built-in “35% less attack speed” also lowers the cost is not stated. <span class="tg g" data-tag="g"></span></li>
+  <li class="ru"><b>Два меча</b> дают {{Parry|парирование}} бесплатно, а [[Arcane Parry]] превращает его в лич маны. Но каждый меч бьёт отдельно, удары мельче. Снижает ли встроенное «35% less attack speed» расход — не сказано. <span class="tg g" data-tag="g"></span></li>
+ </ul>
+</section>
+
+<!-- 3 -->
+<section id="sustain">
+ <div class="sh"><span class="no">3</span><h2><span class="en">Sustain: every tool we found</span><span class="ru">Сустейн: все найденные инструменты</span></h2></div>
+
+ <div class="box">
+  <p class="en"><b>How leech works in PoE2</b> {{Leech}}: a hit recovers a percentage of its damage over one second, and <b>only one leech instance per resource</b> recovers at a time; all mana leech stops when mana is full; monsters resist leech more at higher levels. <span class="tg f" data-tag="f"></span></p>
+  <p class="ru"><b>Как работает лич в PoE2</b> {{Leech}}: удар восстанавливает процент своего урона за одну секунду, и <b>одновременно работает только один эффект лича на ресурс</b>; при полной мане весь лич маны снимается; сопротивление личу у монстров растёт с уровнем. <span class="tg f" data-tag="f"></span></p>
+  <p class="en" style="margin:0">So leech per second ≈ leech % × damage of one hit. Cyclone's many small hits barely raise it; a bigger hit does. This is why everything below favours damage per hit. <span class="tg c" data-tag="c"></span></p>
+  <p class="ru" style="margin:0">Значит, лич в секунду ≈ % лича × урон одного удара. Частые мелкие удары Циклона его почти не поднимают — поднимает крупный удар. Поэтому всё ниже работает на урон за удар. <span class="tg c" data-tag="c"></span></p>
+ </div>
+
+ <div class="layer">
+  <h3><span class="en">Layer 1 · Make it cheaper</span><span class="ru">Слой 1 · Удешевить</span> <small class="en">every % saved here makes the other layers easier</small><small class="ru">каждый сэкономленный % облегчает остальные слои</small></h3>
+  <div class="tool"><div class="nm">[[Heavy Swing]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">More physical damage, less attack speed. For Cyclone this is double value: bigger hits (better leech) and fewer attacks per second (less mana per second). <span class="tg f" data-tag="f"></span> <span class="tg c" data-tag="c"></span></p>
+   <p class="ru">Больше физического урона, меньше скорости атаки. Для Циклона двойная выгода: удары крупнее (лучше лич), атак в секунду меньше (меньше маны в секунду). <span class="tg f" data-tag="f"></span> <span class="tg c" data-tag="c"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Efficiency I]] / [[Efficiency II]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">Makes the skill cost less. Takes a socket, so it is the first thing to drop once leech covers the cost. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Снижает стоимость умения. Занимает гнездо — первое, что убирают, когда лич покрывает расход. <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Stone of Lazhwar]]<small class="en">unique amulet, level 8</small><small class="ru">уникальный амулет, ур. 8</small></div><div>
+   <p class="en">Reworked in 1.0: 20–30% increased Mana Cost Efficiency, +5% Block per 10% of maximum mana. Only newly dropped copies have it. A cheap leveling unique that does exactly what Cyclone needs. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Переработан в 1.0: повышение эффективности расхода маны на 20–30%, +5% блока за каждые 10% максимума маны. Только новые экземпляры. Дешёвый уник для левелинга, который делает ровно то, что нужно Циклону. <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool bad"><div class="nm"><span class="en">Avoid</span><span class="ru">Не брать</span></div><div>
+   <p class="en">Attack speed for its own sake: [[Rapid Attacks I|Rapid Attacks]], [[Medved's Felling]], the attack speed of Rage III. Each makes every second of spinning more expensive. {{Eldritch_Battery}} doubles mana costs; {{Mind_over_Matter}} gives 50% less mana recovery. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Скорость атаки ради скорости: [[Rapid Attacks I|Rapid Attacks]], [[Medved's Felling]], скорость атаки Rage III. Каждая удорожает каждую секунду вращения. {{Eldritch_Battery}} удваивает расход маны; {{Mind_over_Matter}} — на 50% меньше восстановления маны. <span class="tg f" data-tag="f"></span></p></div></div>
+ </div>
+
+ <div class="layer">
+  <h3><span class="en">Layer 2 · Get mana back</span><span class="ru">Слой 2 · Возвращать ману</span></h3>
+  <div class="tool"><div class="nm">[[Mind Rune]]<small class="en">rune in your weapon</small><small class="ru">руна в оружие</small></div><div>
+   <p class="en">1.0 buff: in martial weapons it now leeches 5 / 6 / 7 / 8% of physical damage as mana (was 2 / 3 / 4 / 5%). The cheapest and strongest early source; put one in every weapon socket. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Бафф 1.0: в оружии ближнего боя теперь 5 / 6 / 7 / 8% физического урона похищается как мана (было 2 / 3 / 4 / 5%). Самый дешёвый и сильный источник на старте — в каждое гнездо оружия. <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Mana Leech]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">Physical damage of the skill leeches mana. Its numbers are not on poe2db yet. Stacks with Mind Runes; together they are the core of the mana version. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Физический урон умения похищает ману. Цифр на poe2db пока нет. Складывается с Mind Rune; вместе — основа «маны». <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Oisín's Oath]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">Mana leech recovers from elemental damage instead of physical. Only for an elemental Cyclone: spinning on [[Blade Conduit]]'s {{Shocked_Ground}}, with [[The Taming]] or [[Agnar]]. It replaces physical leech, so do not mix it with a physical build. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Лич маны идёт от стихийного урона вместо физического. Только для «стихийного» Циклона: вращение на {{Shocked_Ground|заряженной земле}} от [[Blade Conduit]], с [[The Taming]] или [[Agnar]]. Заменяет физический лич — с физическим билдом не смешивать. <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Arcane Parry]]<small class="en">Spirit buff, 30 Spirit</small><small class="ru">бафф духа, 30 духа</small></div><div>
+   <p class="en">Charges your {{Parry}} over 4 s; the next successful Parry fires an Arcane Wave and gives your weapons mana leech for a short time. A Duelist-only answer for dual swords before a boss phase. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Заряжает {{Parry|парирование}} за 4 с; следующее удачное парирование выпускает волну и даёт оружию лич маны на короткое время. Ответ Дуэлянта для двух мечей перед фазой босса. <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm"><span class="en">Mana flask +</span><span class="ru">Флакон маны +</span> [[Bounty]]<small class="en">support, reworked in 1.0</small><small class="ru">поддержка, переработана в 1.0</small></div><div>
+   <p class="en">Kills with the supported skill give 5 Life Flask, Mana Flask and Charm charges, and 10 more 4 s later. With Bounty on Cyclone, mapping means near-endless flasks. Mana Flask Recovery Rate passives were also multiplied by about 2.5 (most now 25%). <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Убийства поддержанным умением дают 5 зарядов флаконов здоровья, маны и оберегов, и ещё 10 через 4 с. С Bounty на Циклоне на картах флаконы почти бесконечные. Пассивы скорости восстановления флакона маны тоже умножены примерно на 2,5 (обычно 25%). <span class="tg f" data-tag="f"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Soul Drain]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">Recover mana when the skill culls an enemy. Pairs with [[Culling Strike I|Culling Strike]]; worth a socket only if you already cull. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Восстанавливает ману, когда умение добивает врага (Cull). В паре с [[Culling Strike I|Culling Strike]]; гнезда стоит, только если вы и так добиваете. <span class="tg f" data-tag="f"></span></p></div></div>
+ </div>
+
+ <div class="layer">
+  <h3><span class="en">Layer 3 · Bypass mana</span><span class="ru">Слой 3 · Обойти ману</span> <small class="en">the unique you were looking for is here</small><small class="ru">тот самый уник — здесь</small></h3>
+  <div class="tool"><div class="nm">[[Blood Price]]<small class="en">unique helmet, reworked in 1.0</small><small class="ru">уникальный шлем, переработан в 1.0</small></div><div>
+   <p class="en">New copies grant {{Blood_Magic}} (no mana, skill costs are paid with life), “Attacks gain added Physical Damage equal to 25–33% of their Life Cost”, +180–220 life and 80–100% increased armour. Cyclone's cost turns into life and part of it comes back as damage. Then sustain is life leech: [[Body Rune]] (1.0: 5–8% life leech in weapons), [[Life Leech III]], [[Carnage Heart]] (1.0: 25% of physical attack damage leeched as life). <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Новые экземпляры дают {{Blood_Magic}} (маны нет, умения тратят здоровье), «Attacks gain added Physical Damage equal to 25–33% of their Life Cost», +180–220 здоровья и 80–100% брони. Расход Циклона становится здоровьем, а часть возвращается уроном. Дальше сустейн — лич здоровья: [[Body Rune]] (1.0: 5–8% лича здоровья в оружии), [[Life Leech III]], [[Carnage Heart]] (1.0: 25% физического урона атак похищается как здоровье). <span class="tg f" data-tag="f"></span></p>
+   <p class="en note">How “life cost” is counted for a per-second channel (per second or per hit) is not stated. <span class="tg g" data-tag="g"></span></p>
+   <p class="ru note">Как считается «стоимость здоровьем» для канала (в секунду или за удар) — не сказано. <span class="tg g" data-tag="g"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Defy II]]<small class="en">support</small><small class="ru">поддержка</small></div><div>
+   <p class="en">“Insufficient Mana doesn't prevent Supported Skills from being used if you are {{Surrounded}}”, and hit damage is Lucky while surrounded. In packs Cyclone keeps spinning on an empty pool; against a lone boss it does nothing. <span class="tg f" data-tag="f"></span> <span class="tg g" data-tag="g"></span></p>
+   <p class="ru">«Insufficient Mana doesn't prevent Supported Skills from being used if you are {{Surrounded}}», и урон удачливый в окружении. В толпе Циклон крутится на пустой мане; против одиночного босса не помогает. <span class="tg f" data-tag="f"></span> <span class="tg g" data-tag="g"></span></p></div></div>
+  <div class="tool"><div class="nm">[[Lifetap]] / [[Atalui's Bloodletting]]<small class="en">supports</small><small class="ru">поддержки</small></div><div>
+   <p class="en">The same switch to life through a support instead of a helmet. Atalui's converts only part of the cost and adds part of the life cost as physical damage. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Тот же переход на здоровье через поддержку вместо шлема. Atalui's переводит только часть стоимости и добавляет часть стоимости здоровьем как физический урон. <span class="tg f" data-tag="f"></span></p></div></div>
+ </div>
+
+ <div class="layer">
+  <h3><span class="en">Not sustain, but the Cyclone ring</span><span class="ru">Не сустейн, но кольцо под Циклон</span></h3>
+  <div class="tool"><div class="nm">[[The Taming]]<small class="en">unique ring, nerfed in 1.0</small><small class="ru">уникальное кольцо, нерф в 1.0</small></div><div>
+   <p class="en">Cyclone is a Wind skill. In 1.0 it has a 25–50% chance each to count as boosted by Ignited, Shocked and Chilled Ground (it was always all three). Each counts as an elemental cyclone: +50% of damage as that element and its ailment. <span class="tg f" data-tag="f"></span></p>
+   <p class="ru">Циклон — умение ветра. В 1.0 у кольца по 25–50% шанса считаться усиленным подожжённой, заряженной и охлаждённой землёй (раньше всегда все три). Каждая земля — «стихийный циклон»: +50% урона в виде стихии и её состояние. <span class="tg f" data-tag="f"></span></p></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section id="calc">
+ <div class="sh"><span class="no">4</span><h2><span class="en">Mana balance calculator</span><span class="ru">Калькулятор баланса маны</span></h2></div>
+ <p class="en">Plug in your character. Presets are rough examples, not measured characters. With Blood Magic, read “mana” as “life”.</p>
+ <p class="ru">Подставьте своего персонажа. Пресеты — грубые примеры, а не измеренные персонажи. С Blood Magic читайте «мана» как «здоровье».</p>
+ <div class="presets" id="presets">
+  <button type="button" data-p="0"><span class="en">Act 3, first Cyclone</span><span class="ru">Акт 3, первый Циклон</span></button>
+  <button type="button" data-p="1"><span class="en">Maps, mana version</span><span class="ru">Карты, «мана»</span></button>
+  <button type="button" data-p="2"><span class="en">Maps, Blood Magic</span><span class="ru">Карты, Blood Magic</span></button>
+ </div>
+ <div class="calc">
+  <div class="fields" id="fields">
+   <label><span class="en">Cyclone cost per second (gem 20: 49.3)</span><span class="ru">Расход Циклона в секунду (камень 20: 49,3)</span><input type="number" id="f_base" step="0.1" min="0" value="49.3"></label>
+   <label><span class="en">Increased attack speed, %</span><span class="ru">Повышение скорости атаки, %</span><input type="number" id="f_as" step="1" value="40"></label>
+   <label><span class="en">Supports' cost multiplier, % (all together)</span><span class="ru">Множитель стоимости поддержек, % (все вместе)</span><input type="number" id="f_sup" step="1" min="1" value="150"></label>
+   <label><span class="en">Increased cost efficiency, %</span><span class="ru">Повышение эффективности расхода, %</span><input type="number" id="f_eff" step="1" min="0" value="0"></label>
+   <label><span class="en">Maximum mana (or life)</span><span class="ru">Максимум маны (или здоровья)</span><input type="number" id="f_max" step="10" min="1" value="700"></label>
+   <label><span class="en">Regeneration, % of maximum per second</span><span class="ru">Регенерация, % от максимума в секунду</span><input type="number" id="f_rg" step="0.1" min="0" value="4"></label>
+   <label><span class="en">Increased regeneration rate, %</span><span class="ru">Повышение скорости регенерации, %</span><input type="number" id="f_irg" step="1" value="40"></label>
+   <label><span class="en">Physical damage of one hit</span><span class="ru">Физический урон одного удара</span><input type="number" id="f_hit" step="10" min="0" value="900"></label>
+   <label><span class="en">Total leech, % of physical damage</span><span class="ru">Суммарный лич, % физ. урона</span><input type="number" id="f_lp" step="0.5" min="0" value="8"></label>
+   <label><span class="en">Monster leech resistance, % (unknown — guess)</span><span class="ru">Сопротивление монстров личу, % (неизвестно — оценка)</span><input type="number" id="f_lr" step="5" min="0" max="100" value="30"></label>
+   <label><span class="en">Flasks, average per second</span><span class="ru">Флаконы, в среднем в секунду</span><input type="number" id="f_fl" step="1" min="0" value="0"></label>
+   <label><span class="en">Situation</span><span class="ru">Ситуация</span><select id="f_sit"><option value="pack" class="en">pack (hitting)</option><option value="pack" class="ru">в толпе (бьём)</option><option value="empty" class="en">empty corridor (no hits)</option><option value="empty" class="ru">пустой коридор (без ударов)</option></select></label>
+  </div>
+  <div class="out" id="out" aria-live="polite"></div>
+ </div>
+ <p class="note" style="margin-top:10px"><span class="en">Leech is counted from one hit per second, as the leech rules describe. If the game turns out to queue leech instances instead, real leech will be higher.</span><span class="ru">Лич считается от одного удара в секунду, как в правилах лича. Если окажется, что эффекты лича копятся в очереди, реальный лич будет выше.</span> <span class="tg c" data-tag="c"></span></p>
+</section>
+
+<!-- 5 -->
+<section id="leveling">
+ <div class="sh"><span class="no">5</span><h2><span class="en">Leveling</span><span class="ru">Левелинг</span></h2></div>
+ <h3><span class="en">Duelist skill gems by tier</span><span class="ru">Камни Дуэлянта по тирам</span></h3>
+ <p class="note en">To cut a tier N skill you need an Uncut Skill Gem of level N or higher. Character level needed for the gem level is from poe2db cards (5→14, 8→26, 9→31, 12→46, 13→52); 3→6 and 7→22 are filled in from the same step.</p>
+ <p class="note ru">Чтобы получить умение тира N, нужен неогранённый камень умения уровня N и выше. Уровень персонажа для уровня камня — из карточек poe2db (5→14, 8→26, 9→31, 12→46, 13→52); 3→6 и 7→22 достроены по тому же шагу.</p>
+ <div class="scroll"><table class="tbl">
+  <thead><tr><th><span class="en">Tier</span><span class="ru">Тир</span></th><th class="n"><span class="en">Char. level</span><span class="ru">Ур. персонажа</span></th><th><span class="en">Skills</span><span class="ru">Умения</span></th><th><span class="en">Role in a Cyclone build</span><span class="ru">Роль в билде через Циклон</span></th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td class="n">1</td><td>[[Bloodied Blade]], [[Sand Scour]], [[Engage]], [[Charged Slash]]</td><td><span class="en">Charged Slash clears early; Bloodied Blade and Sand Scour put you into Blood / Sand Stance for Cyclone.</span><span class="ru">Charged Slash — ранняя зачистка; Bloodied Blade и Sand Scour вводят в Blood / Sand Stance для Циклона.</span></td></tr>
+   <tr><td>3</td><td class="n">≈6</td><td>[[Earthrend]], [[Haemorrhage]], [[Intimidate]]</td><td><span class="en">Earthrend blades + Charged Slash = chain lightning; Haemorrhage for bosses.</span><span class="ru">Клинки Earthrend + Charged Slash = цепные молнии; Haemorrhage на боссов.</span></td></tr>
+   <tr><td>5</td><td class="n">14</td><td>[[Blade Plunge]], [[Rending Dash]], [[Perforate]]</td><td><span class="en">Rending Dash is your movement skill for the whole game.</span><span class="ru">Rending Dash — перемещение на всю игру.</span></td></tr>
+   <tr><td><b>7</b></td><td class="n"><b>≈22</b></td><td><b>[[Cyclone]]</b></td><td><span class="en">Main skill from here on.</span><span class="ru">Основное умение отсюда и до конца.</span></td></tr>
+   <tr><td>9</td><td class="n">31</td><td>[[Echoing Strikes]], [[Blade Conduit]], [[Blood Rage]]</td><td><span class="en">Blade Conduit makes Shocked Ground: a lightning Cyclone.</span><span class="ru">Blade Conduit создаёт заряженную землю — молниевый Циклон.</span></td></tr>
+   <tr><td>11</td><td class="n">41</td><td>[[Worldcutter]]</td><td><span class="en">Two-handed boss button.</span><span class="ru">Кнопка на боссов для двуручника.</span></td></tr>
+   <tr><td>13</td><td class="n">52</td><td>[[Rain of Steel]]</td><td><span class="en">Optional.</span><span class="ru">По желанию.</span></td></tr>
+  </tbody>
+ </table></div>
+
+ <h3><span class="en">Plan</span><span class="ru">План</span></h3>
+ <div class="phase">
+  <div class="ph"><b><span class="en">Before Cyclone</span><span class="ru">До Циклона</span></b><span class="en">level 1 → ≈22, Acts 1–2</span><span class="ru">ур. 1 → ≈22, акты 1–2</span></div>
+  <ul class="en">
+   <li>Weapon: any sword. [[Redbeak]] (one-handed, level 1) if it drops; [[Agnar]] (two-handed, level 9, cold damage per character level, life leech also from cold) is the best early two-hander.</li>
+   <li>Clear with [[Charged Slash]] (from Ready Stance it spins and throws chaining lightning). Add [[Earthrend]]: Charged Slash charges its blades to fire chain lightning.</li>
+   <li>[[Sand Scour]] to interrupt and blind; [[Rending Dash]] from level 14 to move.</li>
+   <li>Put a [[Mind Rune]] in your weapon now: 5% mana leech is what makes the first Cyclone usable.</li>
+   <li>First ascension: Esteemed Mentor (the Squire), see section 7.</li>
+  </ul>
+  <ul class="ru">
+   <li>Оружие: любой меч. [[Redbeak]] (одноручный, ур. 1), если выпал; [[Agnar]] (двуручный, ур. 9, холод за уровень персонажа, лич здоровья и от холода) — лучший ранний двуручник.</li>
+   <li>Зачистка — [[Charged Slash]] (из Ready Stance вращается и пускает цепные молнии). Плюс [[Earthrend]]: Charged Slash заряжает его клинки, и они бьют цепной молнией.</li>
+   <li>[[Sand Scour]] — прерывание и ослепление; [[Rending Dash]] с 14 уровня — перемещение.</li>
+   <li>[[Mind Rune]] в оружие уже сейчас: 5% лича маны — это то, что сделает первый Циклон играбельным.</li>
+   <li>Первое Восхождение: Esteemed Mentor (оруженосец), см. раздел 7.</li>
+  </ul>
+ </div>
+ <div class="phase">
+  <div class="ph"><b><span class="en">Cyclone</span><span class="ru">Циклон</span></b><span class="en">level ≈22 → 40, Acts 2–4</span><span class="ru">ур. ≈22 → 40, акты 2–4</span></div>
+  <ul class="en">
+   <li>Swap Charged Slash for [[Cyclone]]. Supports in the order you find them: [[Heavy Swing]] or [[Brutality I]] (damage per hit), [[Mana Leech]], [[Bounty]] (flask charges), then [[Efficiency I]].</li>
+   <li>Prefer a two-handed sword (bigger hits, no 35% penalty). Wear [[Stone of Lazhwar]] if you find one.</li>
+   <li>Keep a mana flask on the belt. Do not spin through empty corridors: walk or dodge between packs, spin in packs.</li>
+   <li>Rotation: hold [[Bloodied Blade]] → Blood Stance → Cyclone for 8 s of blood waves that inflict Bleeding. With Bleed supports gone in 1.0, this is the build's bleed source.</li>
+  </ul>
+  <ul class="ru">
+   <li>Charged Slash меняем на [[Cyclone]]. Поддержки по мере выпадения: [[Heavy Swing]] или [[Brutality I]] (урон за удар), [[Mana Leech]], [[Bounty]] (заряды флаконов), затем [[Efficiency I]].</li>
+   <li>Лучше двуручный меч (крупнее удар, нет штрафа −35%). [[Stone of Lazhwar]] — если выпал.</li>
+   <li>Флакон маны на поясе всегда. Не крутиться в пустых коридорах: между пачками — бег или перекат, крутиться — в пачке.</li>
+   <li>Ротация: удерживать [[Bloodied Blade]] → Blood Stance → Циклон, 8 с кровавых волн с кровотечением. Bleed-поддержки в 1.0 убраны, так что это и есть источник кровотечения билда.</li>
+  </ul>
+ </div>
+ <div class="phase">
+  <div class="ph"><b><span class="en">Elements and bosses</span><span class="ru">Стихии и боссы</span></b><span class="en">level 40 → 65, Acts 4–6</span><span class="ru">ур. 40 → 65, акты 4–6</span></div>
+  <ul class="en">
+   <li>[[Blade Conduit]] leaves Shocked Ground for 4 s; Cyclone on it becomes a lightning cyclone (+50% as lightning, shocks). If most damage turns elemental, swap Mana Leech for [[Oisín's Oath]].</li>
+   <li>Bosses: [[Worldcutter]] (two-handed) or [[Haemorrhage]] to burst Bleeding.</li>
+   <li>If stuns break the spin: [[Steadfast II]] or [[Deadly Resolve]] on Cyclone.</li>
+   <li>Decide your endgame route (section 6): stay on mana or move to Blood Magic.</li>
+  </ul>
+  <ul class="ru">
+   <li>[[Blade Conduit]] оставляет заряженную землю на 4 с; Циклон на ней становится молниевым (+50% в виде молнии, шок). Если основной урон стал стихийным — Mana Leech меняем на [[Oisín's Oath]].</li>
+   <li>Боссы: [[Worldcutter]] (двуручник) или [[Haemorrhage]], чтобы ускорить кровотечение.</li>
+   <li>Если оглушения сбивают спин: [[Steadfast II]] или [[Deadly Resolve]] на Циклон.</li>
+   <li>Выбрать путь на эндгейм (раздел 6): остаться на мане или перейти на Blood Magic.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- 6 -->
+<section id="endgame">
+ <div class="sh"><span class="no">6</span><h2><span class="en">Endgame build: two-handed Blood Cyclone</span><span class="ru">Финальный билд: двуручный «кровавый» Циклон</span></h2></div>
+ <p class="en">Start in version A; move to version B once you have a 1.0 [[Blood Price]]. Both use the same skills and the same rotation.</p>
+ <p class="ru">Начинайте с варианта A; переходите на B, когда будет [[Blood Price]] версии 1.0. Умения и ротация у обоих одинаковые.</p>
+ <div class="vars">
+  <div class="var">
+   <div class="plate"><b><span class="en">A · Mana</span><span class="ru">A · Мана</span></b><span class="en">cheap, works from day one</span><span class="ru">дёшево, работает с первого дня</span></div>
+   <div class="in"><dl>
+    <dt><span class="en">Weapon</span><span class="ru">Оружие</span></dt><dd><span class="en">Two-handed sword, high physical damage; [[Mind Rune]] (8%) in every socket</span><span class="ru">Двуручный меч с высоким физ. уроном; [[Mind Rune]] (8%) в каждое гнездо</span></dd>
+    <dt>[[Cyclone]]</dt><dd>[[Mana Leech]], [[Heavy Swing]], [[Brutality II]], [[Defy II]], [[Bounty]]</dd>
+    <dt><span class="en">Bosses</span><span class="ru">Боссы</span></dt><dd><span class="en">swap Defy II → [[Efficiency II]]</span><span class="ru">Defy II меняем на [[Efficiency II]]</span></dd>
+    <dt><span class="en">Amulet</span><span class="ru">Амулет</span></dt><dd><span class="en">[[Stone of Lazhwar]] or a rare with mana</span><span class="ru">[[Stone of Lazhwar]] или редкий с маной</span></dd>
+    <dt><span class="en">Ring</span><span class="ru">Кольцо</span></dt><dd>[[The Taming]]</dd>
+    <dt><span class="en">Flask</span><span class="ru">Флакон</span></dt><dd><span class="en">Mana flask + mana flask recovery passives</span><span class="ru">Флакон маны + пассивы восстановления флакона маны</span></dd>
+   </dl>
+   <div class="pc"><div class="p"><b><span class="en">Good</span><span class="ru">Плюсы</span></b><br><span class="en">No key unique, simple, cheap.</span><span class="ru">Без ключевого уника, просто, дёшево.</span></div><div class="m"><b><span class="en">Weak</span><span class="ru">Минусы</span></b><br><span class="en">A lone boss means no Defy and less leech: the flask carries it.</span><span class="ru">Одиночный босс: Defy не работает, лича меньше — тянет флакон.</span></div></div>
+   </div>
+  </div>
+  <div class="var">
+   <div class="plate"><b><span class="en">B · Blood Magic</span><span class="ru">B · Blood Magic</span></b><span class="en">one pool, cost turns into damage</span><span class="ru">один пул, расход превращается в урон</span></div>
+   <div class="in"><dl>
+    <dt><span class="en">Helmet</span><span class="ru">Шлем</span></dt><dd><span class="en">[[Blood Price]] (a copy dropped in 1.0)</span><span class="ru">[[Blood Price]] (экземпляр, выпавший в 1.0)</span></dd>
+    <dt><span class="en">Weapon</span><span class="ru">Оружие</span></dt><dd><span class="en">Two-handed sword; [[Body Rune]] (8% life leech) in every socket</span><span class="ru">Двуручный меч; [[Body Rune]] (8% лича здоровья) в каждое гнездо</span></dd>
+    <dt>[[Cyclone]]</dt><dd>[[Life Leech III]], [[Heavy Swing]], [[Brutality II]], [[Bounty]], [[Defy II]]</dd>
+    <dt><span class="en">Amulet</span><span class="ru">Амулет</span></dt><dd><span class="en">[[Carnage Heart]] (25% leech, 50% damage while leeching, −20% life) or a rare with life</span><span class="ru">[[Carnage Heart]] (25% лича, +50% урона во время лича, −20% здоровья) или редкий со здоровьем</span></dd>
+    <dt><span class="en">Ring</span><span class="ru">Кольцо</span></dt><dd>[[The Taming]]</dd>
+    <dt><span class="en">Flask</span><span class="ru">Флакон</span></dt><dd><span class="en">Two jobs for the life flask: healing and paying for Cyclone</span><span class="ru">Флакон здоровья работает дважды: лечит и платит за Циклон</span></dd>
+   </dl>
+   <div class="pc"><div class="p"><b><span class="en">Good</span><span class="ru">Плюсы</span></b><br><span class="en">No mana or intelligence needed; life leech III keeps leeching at full life; cost adds damage.</span><span class="ru">Не нужны мана и интеллект; Life Leech III не снимается на полном здоровье; расход добавляет урон.</span></div><div class="m"><b><span class="en">Weak</span><span class="ru">Минусы</span></b><br><span class="en">Spinning drains the same pool that keeps you alive; helmet slot is fixed.</span><span class="ru">Вращение тратит тот же пул, что держит вас в живых; слот шлема занят.</span></div></div>
+   </div>
+  </div>
+ </div>
+
+ <h3><span class="en">Other skills (both versions)</span><span class="ru">Остальные умения (оба варианта)</span></h3>
+ <div class="scroll"><table class="tbl">
+  <thead><tr><th><span class="en">Skill</span><span class="ru">Умение</span></th><th><span class="en">Why</span><span class="ru">Зачем</span></th></tr></thead>
+  <tbody>
+   <tr><td>[[Bloodied Blade]]</td><td><span class="en">Hold to enter Blood Stance → 8 s of blood waves from Cyclone.</span><span class="ru">Удерживать → Blood Stance → 8 с кровавых волн Циклона.</span> <span class="tg f" data-tag="f"></span></td></tr>
+   <tr><td>[[Blade Conduit]]</td><td><span class="en">Shocked Ground every 6 s: lightning cyclone and Shock.</span><span class="ru">Заряженная земля раз в 6 с: молниевый циклон и шок.</span> <span class="tg f" data-tag="f"></span></td></tr>
+   <tr><td>[[Rending Dash]]</td><td><span class="en">Movement; consumes {{Blood_Loss}} for extra life loss on the target.</span><span class="ru">Перемещение; поглощает {{Blood_Loss|кровопотерю}} — цель теряет больше здоровья.</span> <span class="tg f" data-tag="f"></span></td></tr>
+   <tr><td>[[Herald of Blood]]</td><td><span class="en">30 Spirit: enemies with Blood Loss explode on death; Cyclone's waves supply the bleed.</span><span class="ru">30 духа: враги с кровопотерей взрываются при смерти; кровотечение дают волны Циклона.</span> <span class="tg f" data-tag="f"></span></td></tr>
+   <tr><td>[[Fist of War III]]</td><td><span class="en">Ancestral Boost once every 10 s. In 1.0 channelled strikes can be boosted: two ancestors spin with you. Socket placement for Cyclone to be tested.</span><span class="ru">Усиление предками раз в 10 с. В 1.0 канальные удары можно усиливать: два предка крутятся с вами. Как поставить под Циклон — проверить.</span> <span class="tg g" data-tag="g"></span></td></tr>
+   <tr><td>[[Echoing Strikes]]</td><td><span class="en">Empowers the next Strike with afterimages; Cyclone is a Strike. Whether a channel keeps it — test.</span><span class="ru">Усиливает следующий удар (Strike) копиями; Циклон — Strike. Держится ли на канале — проверить.</span> <span class="tg g" data-tag="g"></span></td></tr>
+  </tbody>
+ </table></div>
+
+ <h3><span class="en">Defence and passive tree directions</span><span class="ru">Защита и направления по дереву</span></h3>
+ <ul class="l en">
+  <li>Strength and Dexterity: armour and evasion; {{Iron_Reflexes}} turns all evasion into armour.</li>
+  <li>Stun Threshold matters more than usual: a Heavy Stun ends the channel. Cyclone itself cannot be knocked back.</li>
+  <li>New keystone Emergency Aid next to the Duelist start: your companions (the Knight's Squire) use your Life Flasks at low life.</li>
+  <li>Tree priority: physical / two-handed / sword damage → life → stun threshold → flasks. Take attack speed only where it comes with damage. Mana Flask passives (23 new) sit on the Witch / Sorceress side — likely too far.</li>
+  <li>The 1.0 tree JSON comes “shortly before release”; this section will get node names then.</li>
+ </ul>
+ <ul class="l ru">
+  <li>Сила и Ловкость: броня и уклонение; {{Iron_Reflexes}} превращает всё уклонение в броню.</li>
+  <li>Порог оглушения важнее обычного: тяжёлое оглушение обрывает канал. Отбросить сам Циклон нельзя.</li>
+  <li>Новый кейстоун Emergency Aid рядом со стартом Дуэлянта: компаньоны (оруженосец Knight) пьют ваши флаконы здоровья на низком здоровье.</li>
+  <li>Приоритет по дереву: физический урон / двуручное / мечи → здоровье → порог оглушения → флаконы. Скорость атаки — только в связке с уроном. Пассивы флакона маны (23 новых) — на стороне Witch / Sorceress, скорее всего слишком далеко.</li>
+  <li>JSON дерева 1.0 выйдет «shortly before release» — тогда сюда добавятся названия нод.</li>
+ </ul>
+</section>
+
+<!-- 7 -->
+<section id="ascendancy">
+ <div class="sh"><span class="no">7</span><h2><span class="en">Ascendancy</span><span class="ru">Восхождение</span></h2></div>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0"><span class="en">Knight — the one with known nodes</span><span class="ru">Knight — ноды известны</span> <span class="tg g" data-tag="g"></span></h3>
+   <p class="note en">Node list from poe2db's Knight page (preview data, wording may change at launch).</p>
+   <p class="note ru">Список нод — со страницы Knight на poe2db (превью, формулировки могут поменяться к релизу).</p>
+   <table class="tbl">
+    <tbody>
+     <tr><td><b>Esteemed Mentor</b></td><td><span class="en">Summon Squire: a companion you equip with weapons, armour and melee skills</span><span class="ru">Summon Squire: компаньон, которому вы даёте оружие, броню и умения ближнего боя</span></td></tr>
+     <tr><td><b>Lead the Crusade</b></td><td><span class="en">Choose: 15% more damage with a rare/unique in your {{Presence}} and 15% less damage taken when surrounded — or the reverse</span><span class="ru">Выбор: на 15% больше урона, когда редкий/уникальный враг в {{Presence|присутствии}}, и на 15% меньше урона в окружении — или наоборот</span></td></tr>
+     <tr><td><b>Bannerlord</b></td><td><span class="en">Pick one of five Standards (Maraketh, Karui, Vaal, Ezomyte, Kalguuran)</span><span class="ru">Один из пяти штандартов (Maraketh, Karui, Vaal, Ezomyte, Kalguuran)</span></td></tr>
+     <tr><td><b>Righteous Bastion</b></td><td><span class="en">Gain Guard equal to 25% of damage blocked for 4 s</span><span class="ru">Guard = 25% заблокированного урона на 4 с</span></td></tr>
+     <tr><td><b>Honourbound</b></td><td><span class="en">Honourbound Blade; {{Valour}} from rares/uniques and spent {{Glory}}</span><span class="ru">Honourbound Blade; {{Valour|доблесть}} от редких/уникальных и потраченной {{Glory|славы}}</span></td></tr>
+     <tr><td><b>Glorious Entrance</b></td><td><span class="en">Liberator's Chariot: a mounted charge</span><span class="ru">Liberator's Chariot: таран на колеснице</span></td></tr>
+     <tr><td><b>Oathsworn</b></td><td><span class="en">Random non-damaging Shrine buff for 20 s under Valour</span><span class="ru">Случайный не атакующий баф святыни на 20 с под доблестью</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0"><span class="en">Order for Cyclone</span><span class="ru">Порядок под Циклон</span> <span class="tg g" data-tag="g"></span></h3>
+   <ol class="l">
+    <li><span class="en"><b>Esteemed Mentor</b> — a second fighter from the first trial; give the Squire a spare sword.</span><span class="ru"><b>Esteemed Mentor</b> — второй боец с первого испытания; оруженосцу — запасной меч.</span></li>
+    <li><span class="en"><b>Lead the Crusade</b>, the “more damage when surrounded” side: Cyclone lives in the middle of packs.</span><span class="ru"><b>Lead the Crusade</b>, сторона «больше урона в окружении»: Циклон живёт в центре пачки.</span></li>
+    <li><span class="en"><b>Bannerlord</b> — the Standard that helps Blood Stance or survival; pick after reading the final text.</span><span class="ru"><b>Bannerlord</b> — штандарт под Blood Stance или выживание; выбрать по финальному тексту.</span></li>
+    <li><span class="en"><b>Righteous Bastion</b> for defence, or <b>Honourbound</b> for bosses.</span><span class="ru"><b>Righteous Bastion</b> для защиты или <b>Honourbound</b> для боссов.</span></li>
+   </ol>
+   <h3><span class="en">Master-at-Arms</span><span class="ru">Master-at-Arms</span></h3>
+   <p class="en">Listed in the 1.0.0 notes, but no nodes are published, and GGG's press release said the second Duelist ascendancy “will arrive at a later date”. The poe2db page marks its only lines as “not official, could be fake”. Re-evaluate when the tree data is out.</p>
+   <p class="ru">Есть в патчноутах 1.0.0, но ноды не опубликованы, а пресс-релиз GGG говорил, что второе Восхождение Дуэлянта «will arrive at a later date». На poe2db его единственные строки помечены «not official, could be fake». Переоценить, когда выйдут данные дерева.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section id="check">
+ <div class="sh"><span class="no">8</span><h2><span class="en">Check on launch day</span><span class="ru">Проверить в день релиза</span></h2></div>
+ <ol class="chk en">
+  <li>Cyclone's cost at gem levels 7–19 (we only have level 20).</li>
+  <li>Does dual wielding's “35% less attack speed” lower the cost?</li>
+  <li>Numbers of Mana Leech, Efficiency and Defy II; does Defy II work on a channel?</li>
+  <li>Blood Price: is the “life cost” of a channel counted per second or per hit?</li>
+  <li>Leech: does a new hit replace the running leech instance, or wait?</li>
+  <li>Monster leech resistance in maps — put the real value into the calculator.</li>
+  <li>Fist of War III and Echoing Strikes with Cyclone.</li>
+  <li>How many rune sockets two-handed and one-handed swords get.</li>
+  <li>Final Knight nodes, the 1.0 passive tree, Master-at-Arms.</li>
+ </ol>
+ <ol class="chk ru">
+  <li>Расход Циклона на уровнях камня 7–19 (у нас только 20).</li>
+  <li>Снижает ли «35% less attack speed» у двух мечей расход?</li>
+  <li>Цифры Mana Leech, Efficiency и Defy II; работает ли Defy II на канале?</li>
+  <li>Blood Price: «стоимость здоровьем» канала считается в секунду или за удар?</li>
+  <li>Лич: новый удар заменяет текущий эффект или ждёт его окончания?</li>
+  <li>Сопротивление личу у монстров на картах — подставить реальное значение в калькулятор.</li>
+  <li>Fist of War III и Echoing Strikes с Циклоном.</li>
+  <li>Сколько гнёзд под руны у двуручных и одноручных мечей.</li>
+  <li>Финальные ноды Knight, дерево пассивов 1.0, Master-at-Arms.</li>
+ </ol>
+</section>
+
+<!-- sources -->
+<section id="sources">
+ <div class="sh"><span class="no">✦</span><h2><span class="en">Sources</span><span class="ru">Источники</span></h2></div>
+ <ul class="l">
+  <li><a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener"><span class="en">Official Path of Exile 2 1.0.0 patch notes</span><span class="ru">Официальные патчноуты Path of Exile 2 1.0.0</span></a> (Grinding Gear Games).</li>
+  <li><a href="https://poe2db.tw/us/Cyclone" target="_blank" rel="noopener">poe2db: Cyclone</a>, <a href="https://poe2db.tw/us/Duelist" target="_blank" rel="noopener">Duelist</a>, <a href="https://poe2db.tw/us/Knight" target="_blank" rel="noopener">Knight</a>, <a href="https://poe2db.tw/us/Master_at_Arms" target="_blank" rel="noopener">Master at Arms</a> <span class="en">— gem cards, compatible supports, tiers, preview Knight nodes.</span><span class="ru">— карточки камней, совместимые поддержки, тиры, превью нод Knight.</span></li>
+  <li><span class="en">Unofficial previews, used only for context:</span><span class="ru">Неофициальные превью, только для контекста:</span> <a href="https://poe2.evergamer.com/duelist-builds-for-1-0" target="_blank" rel="noopener">evergamer — Duelist builds for 1.0</a>, <a href="https://www.elyxir.gg/news/path-of-exile-2/path-of-exile-2-gamescom-sword-footage-breakdown-cyclone-stances-and-endgame-questions" target="_blank" rel="noopener">Elyxir — Gamescom sword footage</a>, <a href="https://pathofexile2.wiki.fextralife.com/Master-at-Arms" target="_blank" rel="noopener">Fextralife — Master-at-Arms</a>.</li>
+ </ul>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+ <p class="en">Theorycraft before launch; verify in game. Patch text © Grinding Gear Games; gem and item cards from <a href="https://poe2db.tw/us/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0, data from before 1.0, patch changes listed under each card). Fan page, not affiliated with Grinding Gear Games.</p>
+ <p class="ru">Теорикрафт до релиза — проверяйте в игре. Текст патча © Grinding Gear Games; карточки камней и предметов — <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0, данные до 1.0, изменения патча — под каждой карточкой). Фанатская страница, не связана с Grinding Gear Games.</p>
+</div></footer>
+<div id="card" role="tooltip"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'en', PV = null, D = null, KW = null, CH = {};
+const TX = {
+ en: {f:'Fact', c:'Calc', g:'Guess', fT:'Text of the patch notes or a game card', cT:'Our arithmetic on that data', gT:'To check in game',
+  legend:'Labels:', cch:'Changes in 1.0.0', was:'was', foot:'Card: poe2db, data from before 1.0.', open:'Open on poe2db ↗', kw:'Game term', fb:'Description from poe2db; no full card yet.',
+  ty:{skill:'Skill gem', support:'Support gem', unique:'Unique item', item:'Item', passive:'Passive skill'}, qh:'Additional Effects From Quality:',
+  as:'Increased attack speed', sup:'Supports', ms:'mana/s',
+  out:{cost:'Cyclone costs', regen:'Regeneration', leech:'Leech', flask:'Flasks', net:'Balance', ok:'Sustained', bad:'Runs dry in', s:'s', sub1:'per second; positive balance means you can spin forever here.', sub2:'from full to empty while spinning.', noHit:'No hits — no leech.'}},
+ ru: {f:'Факт', c:'Расчёт', g:'Догадка', fT:'Текст патчноутов или карточки игры', cT:'Наша арифметика по этим данным', gT:'Проверить в игре',
+  legend:'Метки:', cch:'Изменения в 1.0.0', was:'было', foot:'Карточка: poe2db, данные до 1.0.', open:'Открыть на poe2db ↗', kw:'Игровой термин', fb:'Описание с poe2db; полной карточки пока нет.',
+  ty:{skill:'Камень умения', support:'Камень поддержки', unique:'Уникальный предмет', item:'Предмет', passive:'Пассивное умение'}, qh:'Дополнительные эффекты от качества:',
+  as:'Повышение скорости атаки', sup:'Поддержки', ms:'маны/с',
+  out:{cost:'Циклон тратит', regen:'Регенерация', leech:'Лич', flask:'Флаконы', net:'Баланс', ok:'Сустейн есть', bad:'Мана кончится за', s:'с', sub1:'в секунду; плюс — здесь можно крутиться бесконечно.', sub2:'с полной до нуля во время вращения.', noHit:'Нет ударов — нет лича.'}}
+};
+const T = () => TX[lang];
+
+/* supports without a poe2db card yet: short descriptions (poe2db support list; RU — our translation) */
+const FB = {
+ 'Mana Leech': ['support', 'Supports Attacks, causing their Physical damage to Leech Mana.', 'Усиливает атаки: их физический урон похищает ману.'],
+ 'Efficiency I': ['support', 'Supports any skill, making it cost less to use. Cannot support skills which reserve Spirit.', 'Усиливает любое умение, снижая его стоимость. Не усиливает умения, резервирующие дух.'],
+ 'Efficiency II': ['support', 'Supports any skill, making it cost less to use. Cannot support skills which reserve Spirit.', 'Усиливает любое умение, снижая его стоимость. Не усиливает умения, резервирующие дух.'],
+ 'Heavy Swing': ['support', 'Supports Melee Attacks, boosting their Physical damage at the cost of Attack Speed.', 'Усиливает атаки ближнего боя: больше физического урона ценой скорости атаки.'],
+ 'Defy II': ['support', 'Supports Attack Skills you use yourself. Hit Damage from Supported Skills is Lucky and Insufficient Mana doesn\'t prevent Supported Skills from being used if you are Surrounded.', 'Усиливает атаки, которые вы используете сами. В окружении урон от ударов удачливый, а нехватка маны не мешает применять умение.'],
+ 'Lifetap': ['support', 'Supports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.', 'Усиливает любое умение: стоимость маной становится стоимостью здоровьем. Не усиливает умения, резервирующие дух.'],
+ 'Atalui\'s Bloodletting': ['support', 'Supports any Skill, turning a portion of its Mana cost into a Life cost. Supported Skills Gain a portion of their Life cost as extra Physical Damage.', 'Часть стоимости маной становится стоимостью здоровьем; умение получает часть стоимости здоровьем как дополнительный физический урон.'],
+ 'Life Leech III': ['support', 'Supports Attacks, causing their Physical damage to Leech Life and preventing Leech gained this way from being removed at full Life.', 'Физический урон атак похищает здоровье, и этот лич не снимается при полном здоровье.'],
+ 'Steadfast II': ['support', 'Supports Channelling Skills you use yourself, granting you higher Stun Threshold and Ailment Threshold while Channelling them.', 'Канальные умения: выше порог оглушения и порог состояний, пока вы их поддерживаете.'],
+ 'Oisín\'s Oath': ['support', 'Supports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.', 'Лич маны умения идёт от стихийного урона вместо физического.'],
+ 'Soul Drain': ['support', 'Supports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.', 'Вы восстанавливаете ману, когда умение добивает (Cull) врага.'],
+ 'Culling Strike I': ['support', 'Supports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.', 'Атаки добивают (Cull) редких и уникальных врагов при ударе.'],
+ 'Rapid Attacks I': ['support', 'Supports Attacks, causing them to Attack faster.', 'Атаки выполняются быстрее.'],
+ 'Bounty': ['support', 'Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.', 'Враги, убитые умением, дают больше зарядов флаконов и оберегов.']
+};
+
+/* [[Name|text]] -> card link, {{Slug|text}} -> game-term link */
+function linkify(root) {
+  root.innerHTML = root.innerHTML
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, n, t) => '<a class="t n" data-n="' + n + '" tabindex="0">' + (t || n) + '</a>')
+    .replace(/\{\{([A-Za-z_]+)(?:\|([^}]+))?\}\}/g, (m, s, t) => '<a class="t k" data-k="' + s + '" tabindex="0">' + (t || s.replace(/_/g, ' ')) + '</a>');
+}
+linkify($('#main'));
+// a small legend in the header status box
+$('.legend').innerHTML = '<span class="tg f" data-tag="f"></span><span class="tg c" data-tag="c"></span><span class="tg g" data-tag="g"></span>';
+
+const tyOf = n => (PV && PV[n] && PV[n].ty) || (D && D.types[n]) || (FB[n] && FB[n][0]) || (D && CH[n] && CH[n][0].ty) || '';
+const slugOf = n => (PV && PV[n] && PV[n].u) || (D && D.slugs[n]) || n.replace(/ /g, '_');
+const pdb = s => 'https://poe2db.tw/' + (lang === 'ru' ? 'ru' : 'us') + '/' + encodeURIComponent(s);
+function decorate() {
+  document.querySelectorAll('a.t.n').forEach(a => {
+    const n = a.dataset.n, ty = tyOf(n);
+    a.classList.toggle('g', ty === 'skill' || ty === 'support'); a.classList.toggle('u', ty === 'unique');
+    a.href = pdb(slugOf(n)); a.target = '_blank'; a.rel = 'noopener';
+  });
+  document.querySelectorAll('a.t.k').forEach(a => { a.href = pdb(a.dataset.k); a.target = '_blank'; a.rel = 'noopener'; });
+}
+
+/* patch text -> plain html */
+const enTxt = c => c.map(x => typeof x === 'string' ? esc(x) : x.w ? '<span class="was">(' + esc(x.c.join('')) + ')</span>' : esc((x.c || []).join(''))).join('');
+const ruTxt = s => esc(s).replace(/\{([^{}]+)\}/g, '$1').replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/~([^~]+)~/g, '<span class="was">($1)</span>');
+const rowTxt = r => lang === 'ru' && r.ru ? ruTxt(r.ru) : enTxt(r.c);
+function changes(n) {
+  const list = CH[n]; if (!list || !list.length) return '';
+  return '<div class="ich"><h4>' + T().cch + '</h4>' + list.map(r => '<p>' + rowTxt(r) + '</p>' + (r.sub ? '<ul>' + r.sub.map(s => '<li>' + rowTxt(s) + '</li>').join('') + '</ul>' : '')).join('') + '</div>';
+}
+function cardHtml(n) {
+  const pv0 = PV && PV[n], ru = lang === 'ru' && pv0 && pv0.ru ? pv0.ru : null, pv = ru || pv0, ty = tyOf(n) || 'skill';
+  const cls = ty === 'unique' ? 'ic-u' : ty === 'item' ? 'ic-i' : ty === 'passive' ? 'ic-p' : 'ic-g';
+  let h = '<div class="ic ' + cls + '"><div class="ih"><div class="in">' + esc(pv && pv.n || (lang === 'ru' && D && D.ruNames[n]) || n) + '</div><div class="ib">' + esc(pv && pv.b || T().ty[ty] || '') + (ru && pv0.n !== ru.n ? ' · ' + esc(pv0.n) : '') + '</div></div>';
+  if (pv) {
+    h += '<div class="ibody">'; let q = false;
+    pv.s.forEach(s => {
+      if (s.t) h += '<div class="st">' + esc(s.t) + '</div>';
+      s.l.forEach(([c, t]) => {
+        if (c === 'sep') { h += '<div class="isep"></div>'; return; }
+        if ((c === 'q' || c === 'g') && !q) { q = true; h += '<div class="ln qh">' + T().qh + '</div>'; }
+        const i = t.indexOf(': ');
+        h += '<div class="ln ' + c + '">' + ((c === 'p' || c === 'r') && i > 0 ? esc(t.slice(0, i + 2)) + '<b>' + esc(t.slice(i + 2)) + '</b>' : esc(t.replace(/\[([^|\]]+)\|([^\]]+)\]/g, '$2'))) + '</div>';
+      });
+    });
+    h += '</div>';
+  } else if (FB[n]) h += '<div class="kd">' + esc(lang === 'ru' ? FB[n][2] : FB[n][1]) + '</div>';
+  h += changes(n);
+  h += '<div class="ifoot">' + (pv ? T().foot : FB[n] ? T().fb : '') + ' <a href="' + pdb(slugOf(n)) + '" target="_blank" rel="noopener">' + T().open + '</a></div></div>';
+  return h;
+}
+function kwHtml(s) {
+  const k = KW && KW.k[s]; if (!k) return '';
+  const ru = lang === 'ru' && k[2];
+  return '<div class="ic ic-k"><div class="ih"><div class="in">' + esc(ru ? k[2] : k[0]) + '</div><div class="ib">' + (ru ? esc(k[0]) + ' · ' : '') + T().kw + '</div></div><div class="kd">' + esc((ru ? k[3] : k[1]) || '') + '</div>' +
+    '<div class="ifoot"><a href="' + pdb(s) + '" target="_blank" rel="noopener">' + T().open + '</a></div></div>';
+}
+const card = $('#card'); let tipFor = null, hideT = 0, lastPT = 'mouse';
+function show(el) {
+  clearTimeout(hideT);
+  const html = el.dataset.n ? cardHtml(el.dataset.n) : kwHtml(el.dataset.k);
+  if (!html) return;
+  card.innerHTML = html; card.style.display = 'block'; card.scrollTop = 0;
+  const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+  let x = r.right + 12; if (x + w > innerWidth - 8) x = r.left - w - 12;
+  let y = Math.min(Math.max(8, r.top - 20), innerHeight - h - 8);
+  if (x < 8) { x = Math.min(Math.max(8, r.left), innerWidth - w - 8); y = r.bottom + 6 + h < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6); }
+  card.style.left = x + 'px'; card.style.top = Math.max(8, y) + 'px'; tipFor = el;
+}
+const hide = () => { hideT = setTimeout(() => { card.style.display = 'none'; tipFor = null; }, 180); };
+document.addEventListener('pointerdown', e => { lastPT = e.pointerType; if (!e.target.closest('#card,.t')) { card.style.display = 'none'; tipFor = null; } });
+document.addEventListener('pointerover', e => { if (e.target.closest('#card')) { clearTimeout(hideT); return; } const el = e.target.closest('.t'); if (el && e.pointerType === 'mouse') show(el); });
+document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && e.target.closest('.t,#card')) hide(); });
+document.addEventListener('focusin', e => { const el = e.target.closest('.t'); if (el) show(el); });
+document.addEventListener('focusout', e => { if (e.target.closest('.t')) hide(); });
+addEventListener('scroll', () => { if (tipFor && lastPT === 'mouse') { card.style.display = 'none'; tipFor = null; } }, {passive: true});
+document.addEventListener('click', e => {
+  const t = e.target.closest('.t');
+  if (t && lastPT !== 'mouse' && tipFor !== t) { e.preventDefault(); show(t); return; }
+  const lb = e.target.closest('.lang button');
+  if (lb) { lang = lb.dataset.l; try { localStorage.setItem('cyclone-lang', lang); } catch (x) {} applyLang(); }
+  const pb = e.target.closest('#presets button');
+  if (pb) { setPreset(+pb.dataset.p); }
+});
+
+/* cost table */
+const costOf = (base, as, sup, eff) => base * (1 + as / 100) * (sup / 100) / (1 + eff / 100);
+function costTable() {
+  const AS = [0, 20, 40, 60, 90], SUP = [100, 130, 150, 173, 200, 250];
+  const fmt = v => lang === 'ru' ? v.toFixed(0) : v.toFixed(0);
+  let h = '<thead><tr><th>' + T().as + '</th>' + SUP.map(s => '<th class="n">' + T().sup + ' ' + s + '%</th>').join('') + '</tr></thead><tbody>';
+  AS.forEach(a => {
+    h += '<tr><td>+' + a + '%</td>' + SUP.map(s => { const v = costOf(49.3, a, s, 0), hue = Math.max(0, 120 - (v - 49) * 0.9);
+      return '<td class="n" style="color:hsl(' + hue + ' 55% 62%)">' + fmt(v) + '</td>'; }).join('') + '</tr>';
+  });
+  $('#costTable').innerHTML = h + '</tbody>';
+}
+
+/* calculator */
+const F = ['base','as','sup','eff','max','rg','irg','hit','lp','lr','fl'];
+const PRESETS = [
+  {base: 30, as: 10, sup: 140, eff: 0, max: 400, rg: 4, irg: 20, hit: 250, lp: 6, lr: 15, fl: 5},
+  {base: 49.3, as: 40, sup: 173, eff: 25, max: 900, rg: 4, irg: 60, hit: 2000, lp: 12, lr: 40, fl: 15},
+  {base: 49.3, as: 40, sup: 173, eff: 0, max: 4500, rg: 1, irg: 0, hit: 2500, lp: 14, lr: 30, fl: 25}
+];
+function setPreset(i) {
+  const p = PRESETS[i]; F.forEach(k => { $('#f_' + k).value = p[k]; });
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === i));
+  calc();
+}
+function calc() {
+  const v = {}; F.forEach(k => { v[k] = parseFloat($('#f_' + k).value) || 0; });
+  const empty = $('#f_sit').value === 'empty';
+  const cost = costOf(v.base, v.as, Math.max(1, v.sup), Math.max(0, v.eff));
+  const regen = v.max * v.rg / 100 * (1 + v.irg / 100);
+  const leech = empty ? 0 : v.hit * v.lp / 100 * (1 - Math.min(100, v.lr) / 100);
+  const flask = v.fl;
+  const net = regen + leech + flask - cost;
+  const o = T().out, f1 = x => x.toFixed(1).replace('.', lang === 'ru' ? ',' : '.');
+  const mx = Math.max(cost, regen + leech + flask, 1);
+  const bar = (lab, val, col) => '<div class="bar"><span>' + lab + '</span><span class="tr"><span class="fl" style="display:block;width:' + (val / mx * 100).toFixed(1) + '%;background:' + col + '"></span></span><span class="vv">' + f1(val) + '</span></div>';
+  let h = '<div class="big ' + (net >= 0 ? 'ok' : 'bad') + '">' + (net >= 0 ? o.ok + ' · +' + f1(net) + ' ' + T().ms : o.bad + ' ' + f1(v.max / -net) + ' ' + o.s) + '</div>';
+  h += '<div class="sub">' + (net >= 0 ? o.net + ' ' + o.sub1 : o.sub2) + (empty ? ' ' + o.noHit : '') + '</div>';
+  h += '<div class="bars">' + bar(o.cost, cost, 'var(--was)') + bar(o.regen, regen, 'var(--gem)') + bar(o.leech, leech, 'var(--aug)') + bar(o.flask, flask, 'var(--gold)') + '</div>';
+  $('#out').innerHTML = h;
+}
+F.forEach(k => $('#f_' + k).addEventListener('input', () => { document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', 'false')); calc(); }));
+$('#f_sit').addEventListener('change', calc);
+
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dataset.l = lang;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  document.querySelectorAll('[data-tag]').forEach(s => { const k = s.dataset.tag; s.textContent = T()[k]; s.title = T()[k + 'T']; });
+  // keep the situation select on an option of the current language
+  const sel = $('#f_sit'), cur = sel.value;
+  [...sel.options].forEach(op => { op.hidden = !op.classList.contains(lang); });
+  const pick = [...sel.options].find(op => op.classList.contains(lang) && op.value === cur); if (pick) pick.selected = true;
+  decorate(); costTable(); calc();
+}
+
+/* highlight the section in the nav */
+const navLinks = [...document.querySelectorAll('#nav a')];
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s => obs.observe(s));
+
+try { lang = localStorage.getItem('cyclone-lang') || 'en'; } catch (x) {}
+const qp = new URLSearchParams(location.search).get('l'); if (qp === 'ru' || qp === 'en') lang = qp;
+applyLang(); setPreset(1);
+
+const getJ = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+getJ('cards.json').then(c => {
+  // only the cards this page links to: poe2db cards (before 1.0), 1.0.0 patch rows, game terms
+  PV = c.pv; CH = c.ch; KW = {k: c.kw}; D = {types: c.ty, ruNames: c.ru, slugs: c.slug};
+  decorate();
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
