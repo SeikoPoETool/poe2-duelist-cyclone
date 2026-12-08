@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Циклон Дуэлянт — гайд PoE2 1.0: Blood Stance, левелинг, финал</title>
+<title>Циклон Дуэлянт — PoE2 1.0: Blood Stance, левелинг</title>
 <meta name="description" content="Path of Exile 2 1.0: гайд на Дуэлянта через Циклон. Как держать Blood Stance, левелинг по актам, сильные стартовые умения, Knight, гемы и шмот по этапам.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,27 +198,19 @@ footer a{color:var(--ink)}
   <div class="hg">
    <div>
     <p class="crumb">Path of Exile 2 · 1.0.0 · гайд на билд</p>
-    <h1>Циклон Дуэлянт: Blood Stance, левелинг и финал</h1>
-    <p class="lead">Двуручный меч, Циклон только из Blood Stance, Knight. Главная тема гайда — как попадать в Blood Stance каждые 8 секунд: чем её триггерить в кампании, на картах и на боссах, и что даёт уник Hiltless.</p>
-    <div class="chips">
-     <span class="chip">Сложность: <b>средняя</b></span>
-     <span class="chip">Старт лиги: <b>да, с нуля</b></span>
-     <span class="chip">Зачистка: <b>сильная</b></span>
-     <span class="chip">Боссы: <b>кровотечение + ротация</b></span>
-     <span class="chip">Защита: <b>броня + уклонение</b></span>
-    </div>
+    <h1>Циклон Дуэлянт: Blood Stance</h1>
+    <p class="lead">Двуручный меч, Циклон из Blood Stance, Knight. Циклон, начатый из Blood Stance, 8 секунд выпускает кровавые волны (234% урона, накладывают кровотечение). Весь билд — это умение заходить в Blood Stance каждые 8 секунд.</p>
    </div>
    <div class="facts-box">
     <h3>Коротко о билде</h3>
     <dl>
      <dt>Умение</dt><dd>[[Cyclone]] из Blood Stance</dd>
-     <dt>Оружие</dt><dd>двуручный меч (в кампании — два меча)</dd>
-     <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge от [[Blood Rage]]</dd>
-     <dt>Уник</dt><dd>[[Hiltless]] — Blood Stance без зарядов (заявлено, проверить)</dd>
-     <dt>Восхождение</dt><dd>Knight: Mentor → Bannerlord → Lead the Crusade → Bastion</dd>
-     <dt>Ресурс</dt><dd>мана: [[Mind Rune]], лич, флаконы</dd>
+     <dt>Оружие</dt><dd>два меча до 31 уровня, потом двуручный</dd>
+     <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
+     <dt>Заряды</dt><dd>[[Engage]] по парированным (1–30), [[Blood Rage]] (31+)</dd>
+     <dt>Восхождение</dt><dd>Mentor → Bannerlord → Lead the Crusade → Honourbound</dd>
     </dl>
-    <p class="status"><b style="color:var(--ink)">До релиза (11 декабря 2026).</b> Всё собрано из патчноутов 1.0.0 и карточек poe2db. Метки: <span class="tg f">Факт</span> — текст игры или патча, <span class="tg c">Расчёт</span> — наша арифметика, <span class="tg g">Догадка</span> — проверить в игре.</p>
+    <p class="status">До релиза (11 декабря 2026). Метки: <span class="tg f">Факт</span> — текст игры, <span class="tg c">Расчёт</span> — наша арифметика, <span class="tg g">Догадка</span> — проверить в игре.</p>
    </div>
   </div>
   <div class="orn"></div>
@@ -227,383 +219,168 @@ footer a{color:var(--ink)}
 
 <nav class="bar band" aria-label="Разделы">
  <div class="wrap" id="nav">
-  <a href="#overview">Обзор</a>
-  <a href="#stance">Как войти в Blood Stance</a>
-  <a href="#hiltless">Hiltless</a>
-  <a href="#play">Как играть</a>
-  <a href="#starters">Стартовые умения</a>
+  <a href="#stance">Blood Stance</a>
+  <a href="#play">Ротация</a>
   <a href="#leveling">Левелинг</a>
-  <a href="#gems">Гемы</a>
-  <a href="#asc">Восхождение</a>
-  <a href="#tree">Пассивы</a>
+  <a href="#supports">Саппорты</a>
+  <a href="#asc">Восхождение и пассивы</a>
   <a href="#gear">Шмот</a>
   <a href="#mana">Мана</a>
-  <a href="#faq">FAQ</a>
-  <a href="#check">Проверить 11.12</a>
  </div>
 </nav>
 
 <main class="band"><div class="wrap" id="main">
 
-<!-- ============ OVERVIEW ============ -->
-<section id="overview">
- <div class="sh"><span class="no">1</span><h2>Обзор</h2></div>
- <p>Циклон сам по себе — вращение с уроном 78% от оружия. Если начать его <b>из Blood Stance</b>, первые 8 секунд он дополнительно выпускает кровавые волны: 234% урона, 5 волн по спирали каждые 3,1 с, каждая накладывает кровотечение. В 1.0 кровотечение стало вдвое сильнее: 30% урона удара в секунду, 8 секунд на монстрах. <span class="tg f">Факт</span></p>
- <p>Значит, задача билда — <b>каждые 8 секунд заново входить в Blood Stance</b>. Это и есть главная трудность: в 1.0 источники кровотечения почти все вырезаны, а стойку даёт только удар, который наложил кровотечение. Ниже — все способы это сделать и ротации под них.</p>
- <div class="pc">
-  <div class="box p"><h4>Сильные стороны</h4><ul class="l">
-   <li>Зачистка в движении: волны летят во все стороны, кровотечение добивает пачку после спина.</li>
-   <li>Против боссов кровотечение 8 с тикает между петлями.</li>
-   <li>Один стабильный ресурс для стойки — Frenzy Charge от [[Blood Rage]], перезарядка которого (8,7 с) совпадает с окном Циклона (8 с).</li>
-   <li>Уник [[Hiltless]] может убрать проблему стойки целиком.</li>
-  </ul></div>
-  <div class="box m"><h4>Слабые стороны</h4><ul class="l">
-   <li>Ротация, а не одна кнопка: раз в 8 секунд нужно «перезарядить» стойку.</li>
-   <li>До 31 уровня (Blood Rage) стойку дают только парирование и шанс кровотечения на оружии.</li>
-   <li>Скорость атаки удорожает Циклон по мане.</li>
-   <li>Дерево 1.0 и Master-at-Arms ещё не опубликованы; механика Hiltless не подтверждена.</li>
-  </ul></div>
- </div>
-</section>
-
 <!-- ============ STANCE ============ -->
 <section id="stance">
- <div class="sh"><span class="no">2</span><h2>Как войти в Blood Stance</h2></div>
- <h3 style="margin-top:0">Что такое стойка</h3>
- <div class="quote">«Some Sword Skills can be held down to enter a Channelled Ready Stance after the Skill ends… The Skill that places you in Ready Stance may also be able to place you in Blood Stance or Sand Stance… Using a Skill normally breaks you out of Ready Stance, but Warcries and Marks maintain Ready Stance when immediately performed after being used. Ready Stance can be Channelled indefinitely, but you move more slowly while doing so.»<cite>Описание {{Ready_Stance}} в игре, версия 1.0.0 <span class="tg f">Факт</span></cite></div>
- <ul class="l">
-  <li>Стойка — это <b>удержание клавиши</b> умения после удара. Пока держите — вы в стойке, хоть минуту, но идёте медленнее.</li>
-  <li>{{Blood_Stance}} — улучшенная Ready Stance. Обычная Ready Stance Циклону ничего не даёт.</li>
-  <li>Циклон из Blood Stance забирает стойку себе: 8 секунд волн («Blood and Sand enhancements last 8 seconds»). Потом нужно входить снова.</li>
-  <li>Стойку не сбивают боевые кличи ([[Intimidate]]) и [[Rending Dash]] («Can be used in Ready Stance without breaking the stance»).</li>
- </ul>
+ <div class="sh"><span class="no">1</span><h2>Как встать в Blood Stance</h2></div>
 
- <h3>Единственная кнопка входа — Bloodied Blade</h3>
- <div class="quote">«Whirl forward and perform two slashing Strikes. Hitting a Parried target causes an explosion of gore that inflicts Bleeding, and consuming a Frenzy Charge to use this Skill causes the explosion from every target Hit. Holding down the Skill places you in Ready Stance, or Blood Stance if it inflicted Bleeding.»<cite>[[Bloodied Blade]], 1.0 <span class="tg f">Факт</span></cite></div>
- <p>Условие одно: <b>удар Bloodied Blade должен наложить кровотечение</b>. Если наложил — при удержании Blood Stance, если нет — только Ready Stance. Вот всё, что может заставить его кровоточить:</p>
+ <h3 style="margin-top:0">Что такое стойка</h3>
+ <div class="quote">«Некоторые умения меча можно удерживать после удара — так вы входите в канальную стойку готовности (Ready Stance). Многие умения меча из неё сильнее. Умение, которое ставит вас в Ready Stance, может вместо неё поставить Blood Stance или Sand Stance — они дают ещё более сильные эффекты отдельным умениям, а в остальном работают как Ready Stance и считаются ею. Обычно любое умение выводит из стойки, но боевые кличи и метки, применённые сразу после входа, её сохраняют. Ready Stance можно держать сколько угодно, но вы двигаетесь медленнее.»<cite>Описание {{Ready_Stance}} в игре 1.0, перевод <span class="tg f">Факт</span></cite></div>
+ <div class="quote">«Рывок вперёд с двумя режущими ударами. Удар по парированной цели вызывает взрыв крови, который накладывает кровотечение; если умение поглотило Frenzy Charge, взрыв происходит от каждой задетой цели. Если удерживать умение, вы входите в Ready Stance — или в Blood Stance, если удар наложил кровотечение.»<cite>[[Bloodied Blade]], перевод <span class="tg f">Факт</span></cite></div>
+ <p>Итого: в Blood Stance ставит только [[Bloodied Blade]], и только если его удар наложил кровотечение. Кровотечение он накладывает, если <b>потратил Frenzy Charge</b> или <b>ударил парированную цель</b>. Циклон из Blood Stance забирает стойку себе на 8 секунд, потом входить заново.</p>
+
+ <h3>Откуда брать Frenzy Charge</h3>
  <div class="scroll"><table class="tbl">
-  <thead><tr><th>Источник кровотечения</th><th>Надёжность</th><th>Где работает</th><th>С какого уровня</th></tr></thead>
+  <thead><tr><th>Источник</th><th>Как получить заряд</th><th>С какого уровня</th></tr></thead>
   <tbody>
-   <tr><td><b>Frenzy Charge</b> — Bloodied Blade поглощает заряд, взрыв крови от каждой задетой цели</td><td style="color:var(--ok)">гарантия</td><td>везде</td><td>есть источник заряда: [[Blood Rage]] с 31; раньше — [[Engage]] по парированной цели</td></tr>
-   <tr><td><b>Парирование</b> — удар по {{Parried}} цели даёт взрыв крови</td><td style="color:var(--ok)">гарантия</td><td>боссы и редкие (нужен парируемый удар)</td><td>с 1 уровня, если два меча; на двуручнике — [[Glyph Scratch]] (56)</td></tr>
-   <tr><td><b>[[Hiltless]]</b> — «You are Blood-Soaked»</td><td style="color:var(--warn)">заявлено: всегда</td><td>везде</td><td>27</td></tr>
-   <tr><td><b>Мод оружия</b> «(10–15)% chance to cause Bleeding on Hit»</td><td style="color:var(--warn)">шанс на удар</td><td>пачки: много целей → почти всегда; босс: 2 удара → ~28%</td><td>любой редкий меч с таким модом</td></tr>
+   <tr><td>[[Engage]]</td><td>ударить парированного врага — «поглощает Парирование при ударе и даёт 1 Frenzy Charge». Парирование ({{Parry}}) дают два меча.</td><td>1 (камень тир 1)</td></tr>
+   <tr><td>[[Blood Rage]]</td><td>тратит всю ярость: 5% шанса на заряд за каждую единицу ярости. 30 ярости = 1 заряд гарантированно + 50% на второй. Перезарядка 8,7 с. Ярость копит [[Rage I]] / [[Rage II]] на Циклоне (30 ярости ≈ 3 с).</td><td>31 (тир 9)</td></tr>
+   <tr><td>[[Frenzied Riposte]]</td><td>поддержка: атака по парированной цели даёт 1 заряд. Альтернатива Engage.</td><td>ур. предметов 16</td></tr>
+   <tr><td>[[Briskwrap]]</td><td>нательник: раз в 3 с съедает труп рядом, 25% шанс заряда.</td><td>22, если выпал</td></tr>
   </tbody>
  </table></div>
- <p class="note" style="margin-top:8px">Чего больше нет в 1.0: поддержки Bleed I–IV и Incision, шанс кровотечения на дереве и самоцветах, у [[Venopuncture]] и мутации [[Atziri's Acuity]]. Мод на оружии в патче не трогали, но данные poe2db по нему — до 1.0. <span class="tg f">Факт</span> <span class="tg g">Догадка</span></p>
+ <p class="note" style="margin-top:8px">Максимум ярости (больше зарядов от Blood Rage): [[Bristleboar]] +15–20, [[Carrion Saw]] +15. При 45 ярости — два заряда гарантированно. <span class="tg c">Расчёт</span></p>
 
- <h3>Пошагово: как это нажимать</h3>
+ <h3>Пошагово</h3>
+ <h4>Уровни 1–30: через парирование (два меча)</h4>
  <div class="rot">
-  <div class="step"><b>1 · заряд</b>есть Frenzy Charge (или босс парирован)</div><span class="arrow">→</span>
-  <div class="step"><b>2 · удар</b>нажать [[Bloodied Blade]] рядом с врагами</div><span class="arrow">→</span>
-  <div class="step"><b>3 · держать</b>не отпускать клавишу: взрывы крови → кровотечение → Blood Stance</div><span class="arrow">→</span>
-  <div class="step"><b>4 · (по желанию)</b>[[Intimidate]] или [[Rending Dash]] — стойка не слетает</div><span class="arrow">→</span>
-  <div class="step"><b>5 · спин</b>отпустить и сразу [[Cyclone]]: 8 с волн</div>
+  <div class="step"><b>1</b>Враг замахивается — нажать Parry</div><span class="arrow">→</span>
+  <div class="step"><b>2</b>Враг «Парирован»: нажать [[Bloodied Blade]] по нему</div><span class="arrow">→</span>
+  <div class="step"><b>3</b>Не отпускать клавишу: взрыв крови → Blood Stance</div><span class="arrow">→</span>
+  <div class="step"><b>4</b>Отпустить и сразу умение из стойки ([[Cyclone]] с 22)</div>
  </div>
- <p class="note">Понять, что вы в Blood Stance, можно по баффу «Blood Stance» в полосе эффектов. Если вместо неё Ready Stance — кровотечения не было: заряда не хватило или ни одна цель не парирована.</p>
-
- <h3>Двигатель стойки: ярость → Frenzy Charge</h3>
- <div class="grid2">
-  <div class="eng blood">
-   <div class="hd"><b>Основной · Blood Rage</b><span>с 31 уровня · карты и боссы</span></div>
-   <div class="bd">
-    <p>[[Blood Rage]] поглощает всю {{Rage}} и даёт 5% «превосходящего» шанса на Frenzy Charge за каждую единицу. При базовом максимуме 30 ярости это 150%: один заряд гарантирован, второй с шансом 50%. Перезарядка 8,7 с. <span class="tg f">Факт</span> <span class="tg c">Расчёт</span></p>
-    <ol><li>[[Rage II]] на Циклоне: 5 ярости за удар, не чаще раза в 0,5 с → 30 ярости за ~3 с.</li><li>[[Blood Rage]] → 1–2 заряда.</li><li>[[Bloodied Blade]] (держать) тратит 1 заряд → Blood Stance.</li><li>Второй заряд — в запас на следующую петлю.</li></ol>
-   </div>
-   <div class="ft">Больше максимума ярости → больше зарядов: [[Bristleboar]] (+15–20), [[Carrion Saw]] (+15). При 45 ярости — 225%: два заряда гарантированно.</div>
-  </div>
-  <div class="eng parry">
-   <div class="hd"><b>Дополнительный · парирование</b><span>с 1 уровня на двух мечах · боссы</span></div>
-   <div class="bd">
-    <p>{{Parry}} дают два меча (или [[Glyph Scratch]]). Парированный враг получает на 50% больше урона от атак. <span class="tg f">Факт</span></p>
-    <ol><li>Парируйте удар.</li><li>[[Bloodied Blade]] по нему → взрыв крови → Blood Stance (заряд не тратится).</li><li>Или [[Engage]] по нему → +1 Frenzy Charge в запас.</li></ol>
-    <p>С двумя мечами [[Arcane Parry]] ещё и даёт лич маны после парирования.</p>
-   </div>
-   <div class="ft">Ещё источники зарядов: [[Briskwrap]] (1.0: раз в 3 с съедает труп, 25% шанс заряда), [[Serpent's Egg]] (1.0: свойство «вылупляется» после 1000 убийств). <span class="tg g">Догадка</span></div>
-  </div>
- </div>
-
- <h3>Хитрости</h3>
- <ul class="l">
-  <li><b>Заряжайте стойку заранее.</b> В конце пачки войдите в Blood Stance и держите её, пока идёте к следующей; [[Rending Dash]] её не сбивает. <span class="tg f">Факт</span></li>
-  <li><b>Intimidate внутри стойки</b>: клич сразу после входа стойку сохраняет и усиливает следующие атаки ударной волной. <span class="tg f">Факт</span></li>
-  <li><b>Не тратьте заряды на [[Echoing Strikes]]</b> — он тоже поглощает Frenzy Charge.</li>
-  <li><b>Пачка без заряда</b>: с модом на кровотечение на оружии Bloodied Blade по 4–5 врагам почти всегда кровоточит — заряд можно сберечь для босса. <span class="tg c">Расчёт</span></li>
- </ul>
-</section>
-
-<!-- ============ HILTLESS ============ -->
-<section id="hiltless">
- <div class="sh"><span class="no">3</span><h2>Уник на постоянную стойку: Hiltless</h2></div>
- <div class="grid2">
-  <div class="box">
-   <h4 style="margin-top:0">[[Hiltless]] — двуручный меч, 27 уровень <span class="tg f">Факт</span></h4>
-   <ul class="l">
-    <li>99% increased Physical Damage, 12% increased Attack Speed</li>
-    <li><b>You are Blood-Soaked</b></li>
-    <li>Skills that consume Blood-Soaked deal 4 to 8 Added Physical Damage per 10 Blood Loss you have</li>
-    <li>Take Physical Damage equal to 8% of your maximum Life when you use an Attack; physical damage taken this way causes Blood Loss</li>
-   </ul>
-   <p class="note">Новый уник 1.0. Выпал на витрине в Мюнхене; редкость неизвестна.</p>
-  </div>
-  <div class="box">
-   <h4 style="margin-top:0">Что это значит для стойки <span class="tg g">Догадка</span></h4>
-   <ul class="l">
-    <li>Kondyss, у которого меч выпал на витрине: «Hiltless даёт Дуэлянту Blood Stance без всей комбинации с парированием». Текста механики Blood-Soaked в игре пока нет.</li>
-    <li>Если это так, то любое удержание стойки = Blood Stance: [[Bloodied Blade]] больше не нужен ни заряд, ни парирование, а [[Blood Rage]] становится просто бонусом.</li>
-    <li>Бонус к урону: каждая атака бьёт вас на 8% здоровья, это копит вашу кровопотерю, а умения, «поглощающие Blood-Soaked», получают +4–8 физического урона за каждые 10 кровопотери.</li>
-    <li>Риск: если Циклон считается «атакой» на каждом ударе, а не один раз на канал, 8% здоровья за удар убьют. Проверить первым делом.</li>
-   </ul>
-  </div>
- </div>
- <div class="box">
-  <h4 style="margin-top:0">Как играть с Hiltless</h4>
-  <ul class="l">
-   <li><b>Нашли в кампании (27+)</b> — берите сразу: урон уровня «в два раза больше обычного меча» и стойка без зарядов.</li>
-   <li><b>Лечение</b>: лич здоровья обязателен — [[Body Rune]] в меч, [[Life Leech III]] на Циклон. Каждый вход в стойку (одна атака) стоит 8% здоровья.</li>
-   <li><b>Финал</b>: если механика подтвердится, Hiltless — оружие на весь эндгейм (по словам Kondyss, базу можно улучшить на Verisium Anvil). Если нет — меняем на редкий двуручник с модом на кровотечение и Blood Rage.</li>
-  </ul>
- </div>
-</section>
-
-<!-- ============ HOW TO PLAY ============ -->
-<section id="play">
- <div class="sh"><span class="no">4</span><h2>Как играть в финале</h2></div>
- <h3 style="margin-top:0">Карты (петля ≈ 8 с)</h3>
+ <p class="note">Для пачки: парирование → [[Engage]] по парированному = 1 Frenzy Charge → [[Bloodied Blade]] в центр пачки тратит заряд, кровь взрывается от каждого врага → держать → Blood Stance.</p>
+ <h4>С 31 уровня: через Blood Rage (двуручник)</h4>
  <div class="rot">
-  <div class="step"><b>подход</b>[[Rending Dash]] к пачке, Blood Stance удерживается с прошлой пачки</div><span class="arrow">→</span>
-  <div class="step"><b>0–8 с</b>[[Cyclone]] из Blood Stance; [[Rage II]] копит ярость</div><span class="arrow">→</span>
-  <div class="step"><b>~7 с</b>[[Blood Rage]] (если готов) → заряд</div><span class="arrow">→</span>
-  <div class="step"><b>вход</b>[[Bloodied Blade]] (держать) → Blood Stance → к следующей пачке</div>
- </div>
- <p class="note">Если Blood Rage на перезарядке, а заряда нет — Bloodied Blade по пачке с модом на кровотечение на оружии. С [[Hiltless]] — просто удерживайте Bloodied Blade.</p>
-
- <h3>Босс (петля ≈ 8,7 с — перезарядка Blood Rage)</h3>
- <div class="rot">
-  <div class="step"><b>1</b>[[Cyclone]] с [[Rage II]]: 30 ярости за ~3 с</div><span class="arrow">→</span>
+  <div class="step"><b>1</b>[[Cyclone]] ~3 с: [[Rage II]] набивает 30 ярости</div><span class="arrow">→</span>
   <div class="step"><b>2</b>[[Blood Rage]]: ярость → 1–2 Frenzy Charge</div><span class="arrow">→</span>
-  <div class="step"><b>3</b>[[Bloodied Blade]] (держать): заряд → взрыв крови → Blood Stance</div><span class="arrow">→</span>
-  <div class="step"><b>4</b>[[Intimidate]] — стойка не слетает</div><span class="arrow">→</span>
-  <div class="step"><b>5</b>[[Cyclone]] 8 с волн; кровотечение тикает дальше</div>
+  <div class="step"><b>3</b>[[Bloodied Blade]] рядом с врагами, клавишу держать: заряд тратится → взрывы крови → Blood Stance</div><span class="arrow">→</span>
+  <div class="step"><b>4</b>Отпустить и сразу [[Cyclone]]: 8 с волн</div>
  </div>
- <p class="note">Если босс бьёт парируемыми ударами и у вас есть Parry ([[Glyph Scratch]] или два меча): парирование → Bloodied Blade даёт стойку без заряда, а заряд остаётся на следующую петлю.</p>
-
- <h3>Чего избегать</h3>
- <ul class="l">
-  <li>Крутить Циклон в пустом коридоре: тратите ману и окно стойки впустую.</li>
-  <li>Входить в стойку без заряда против одиночного босса: получите Ready Stance и потеряете секунду.</li>
-  <li>Давать себя оглушить: с 1.0 прерванный канал не возобновляется, пока не отпустите и не нажмёте клавишу снова. <span class="tg f">Факт</span></li>
- </ul>
+ <p class="note">Проверка: в полосе эффектов должен быть бафф «Blood Stance». Если там Ready Stance — кровотечения не было: не было заряда или враг не был парирован.</p>
+ <h4>С [[Hiltless]]</h4>
+ <p>Двуручный меч 27 уровня с «Вы пропитаны кровью» (You are Blood-Soaked). Kondyss, у которого он выпал на витрине: даёт Blood Stance без парирования и зарядов — тогда достаточно просто удерживать Bloodied Blade. Цена — 8% здоровья за каждую атаку; лич здоровья обязателен. Механика в игре пока не описана. <span class="tg g">Догадка</span></p>
 </section>
 
-<!-- ============ STARTERS ============ -->
-<section id="starters">
- <div class="sh"><span class="no">5</span><h2>Сильные стартовые умения</h2></div>
- <p>Оценка для кампании. Тир — какой уровень неогранённого камня нужен; в скобках — уровень персонажа.</p>
- <div class="grid3">
-  <div class="sk"><div class="top">[[Bloodied Blade]]<span class="tier">тир 1 (1)</span></div><div class="stars">★★★★<i>★</i></div>
-   <p>Стартовое умение Дуэлянта и единственная кнопка входа в Blood Stance. Учите с первого уровня: парирование → Bloodied Blade → держать.</p></div>
-  <div class="sk"><div class="top">[[Charged Slash]]<span class="tier">тир 1 (1)</span></div><div class="stars">★★★★★</div>
-   <p>Лучшая ранняя зачистка: 75% урона в молнию, сильный шок, из Ready Stance — вращение с цепными молниями. Заряжает клинки [[Earthrend]].</p></div>
-  <div class="sk"><div class="top">[[Engage]]<span class="tier">тир 1 (1)</span></div><div class="stars">★★★<i>★★</i></div>
-   <p>Прерывает другие умения; по парированной цели — взрыв и Frenzy Charge. Ранний источник заряда до Blood Rage.</p></div>
-  <div class="sk"><div class="top">[[Earthrend]]<span class="tier">тир 3 (≈6)</span></div><div class="stars">★★★★<i>★</i></div>
-   <p>Разлом и клинки; заряженные молнией клинки бьют цепной молнией. Связка с Charged Slash на акты 1–2.</p></div>
-  <div class="sk"><div class="top">[[Haemorrhage]]<span class="tier">тир 3 (≈6)</span></div><div class="stars">★★★★<i>★</i></div>
-   <p>Ускоряет кровотечение (Rupture) и взрывает кровь кровоточащих. Для крови — главный урон по боссам до Циклона.</p></div>
-  <div class="sk"><div class="top">[[Perforate]]<span class="tier">тир 5 (14)</span></div><div class="stars">★★★★<i>★</i></div>
-   <p>Бур с кровотечением; из Blood Stance — кровавая нова. Источник кровотечения для Haemorrhage до Циклона.</p></div>
-  <div class="sk"><div class="top">[[Rending Dash]]<span class="tier">тир 5 (14)</span></div><div class="stars">★★★★★</div>
-   <p>Перемещение на всю игру. Не сбивает стойку, поглощает кровопотерю цели.</p></div>
-  <div class="sk"><div class="top">[[Intimidate]]<span class="tier">тир 3 (≈6)</span></div><div class="stars">★★★<i>★★</i></div>
-   <p>Боевой клич: ударная волна на следующих атаках, стойку сохраняет.</p></div>
-  <div class="sk"><div class="top">[[Cyclone]]<span class="tier">тир 7 (≈22)</span></div><div class="stars">★★★★★</div>
-   <p>С ним — до конца игры. С 22 уровня, когда выпадет неогранённый камень 7 уровня.</p></div>
+<!-- ============ ROTATION ============ -->
+<section id="play">
+ <div class="sh"><span class="no">2</span><h2>Ротация в финале</h2></div>
+ <h4 style="margin-top:0">Карты</h4>
+ <div class="rot">
+  <div class="step"><b>1</b>[[Rending Dash]] к пачке (стойку не сбивает)</div><span class="arrow">→</span>
+  <div class="step"><b>2</b>[[Cyclone]] 8 с волн, ярость копится</div><span class="arrow">→</span>
+  <div class="step"><b>3</b>[[Blood Rage]] → заряд</div><span class="arrow">→</span>
+  <div class="step"><b>4</b>[[Bloodied Blade]], держать → Blood Stance → к следующей пачке</div>
  </div>
- <p class="note" style="margin-top:10px">Уровни персонажа для уровня камня — из карточек poe2db (5→14, 8→26, 9→31, 13→52); 3→6 и 7→22 достроены по тому же шагу. Звёзды — наша оценка до релиза. <span class="tg g">Догадка</span></p>
+ <h4>Босс</h4>
+ <div class="rot">
+  <div class="step"><b>1</b>[[Cyclone]] до 30 ярости</div><span class="arrow">→</span>
+  <div class="step"><b>2</b>[[Blood Rage]]</div><span class="arrow">→</span>
+  <div class="step"><b>3</b>[[Bloodied Blade]], держать → Blood Stance</div><span class="arrow">→</span>
+  <div class="step"><b>4</b>[[Intimidate]] (стойку не сбивает)</div><span class="arrow">→</span>
+  <div class="step"><b>5</b>[[Cyclone]] 8 с волн; повтор через 8,7 с</div>
+ </div>
 </section>
 
 <!-- ============ LEVELING ============ -->
 <section id="leveling">
- <div class="sh"><span class="no">6</span><h2>Левелинг по актам</h2></div>
- <p class="note">Уровни у границ актов примерные: в 1.0 кампания — шесть актов без интерлюдий. Все предметы — с пола и у торговцев. До 31 уровня Blood Stance даёт парирование, поэтому кампания идёт на двух мечах.</p>
- <div class="tabs" role="tablist" data-group="lv">
-  <button role="tab" aria-selected="true" data-p="lv1">Акт 1<small>1–15</small></button>
-  <button role="tab" aria-selected="false" data-p="lv2">Акт 2<small>15–28</small></button>
-  <button role="tab" aria-selected="false" data-p="lv3">Акты 3–4<small>28–50</small></button>
-  <button role="tab" aria-selected="false" data-p="lv4">Акты 5–6<small>50–60+</small></button>
- </div>
- <div class="pane" id="lv1">
-  <h4 style="margin-top:0">Цель: два меча, парирование и Blood Stance с первого уровня</h4>
-  <ul class="l">
-   <li><b>Уровень 1:</b> [[Bloodied Blade]] + меч. Как только найдёте второй одноручный меч — берите оба: два меча дают {{Parry}}.</li>
-   <li><b>Ротация:</b> парирование → [[Bloodied Blade]] по парированной цели → держать → Blood Stance → умение из стойки.</li>
-   <li><b>Первый камень:</b> [[Charged Slash]] — зачистка пачек (из стойки — вращение с цепными молниями).</li>
-   <li><b>Камень 3 уровня (≈6):</b> [[Haemorrhage]] на боссов или [[Earthrend]] на зачистку; второй — следующим.</li>
-   <li><b>Поддержки:</b> [[Magnified Area I]] на Bloodied Blade, [[Rage I]] или [[Brutality I]] на основное умение.</li>
-   <li><b>Руна:</b> [[Mind Rune]] в меч, если есть.</li>
-  </ul>
- </div>
- <div class="pane" id="lv2" hidden>
-  <h4 style="margin-top:0">Цель: перейти на Циклон</h4>
-  <ul class="l">
-   <li><b>Уровень 14:</b> [[Rending Dash]] и [[Perforate]].</li>
-   <li><b>≈ Уровень 22:</b> [[Cyclone]] — основная зачистка. Пока на двух мечах: −35% скорости атаки, но каждый меч бьёт отдельно, и есть парирование.</li>
-   <li><b>Вход в стойку:</b> [[Engage]] по парированной цели даёт Frenzy Charge; Bloodied Blade его тратит и даёт стойку по всей пачке.</li>
-   <li><b>Поддержки Циклона:</b> [[Brutality II]], [[Rage I]] (готовим Blood Rage), [[Bounty]].</li>
-   <li><b>27 уровень:</b> если выпал [[Hiltless]] — переходите на него (см. раздел 3).</li>
-   <li><b>Первое Восхождение</b> (по правилам 0.x — Trial of the Sekhemas в акте 2 или Trial of Chaos в акте 3): <b>Esteemed Mentor</b>. <span class="tg g">Догадка</span></li>
-  </ul>
- </div>
- <div class="pane" id="lv3" hidden>
-  <h4 style="margin-top:0">Цель: Blood Rage и двуручник</h4>
-  <ul class="l">
-   <li><b>Уровень 31 (тир 9):</b> [[Blood Rage]] — теперь заряды не зависят от парирования. Переходите на <b>двуручный меч</b>: нет штрафа −35%, крупнее удар.</li>
-   <li>Ищите двуручник с модом «chance to cause Bleeding on Hit» — Bloodied Blade будет давать стойку в пачках без заряда.</li>
-   <li><b>Поддержки:</b> [[Rage II]] вместо Rage I (уровень предметов 45), [[Heavy Swing]] (35% больше физического урона, 10% меньше скорости — и дешевле по мане).</li>
-   <li><b>Дух:</b> [[Herald of Blood]] — враги с кровопотерей взрываются при смерти; волны Циклона дают кровотечение.</li>
-   <li><b>Второе Восхождение:</b> Bannerlord (Vaal Standard) — проход к Lead the Crusade; добавьте камень знамени.</li>
-   <li>Если боссы перебивают канал — [[Steadfast II]] на Циклон.</li>
-  </ul>
- </div>
- <div class="pane" id="lv4" hidden>
-  <h4 style="margin-top:0">Цель: финальная ротация</h4>
-  <ul class="l">
-   <li>Ротация из раздела 4: Циклон → Blood Rage → Bloodied Blade (держать) → Циклон.</li>
-   <li>Пять гнёзд Циклона: [[Heavy Swing]], [[Brutality II]], [[Rage II]], [[Mana Leech]], [[Bounty]] (нужны Jeweller's Orbs).</li>
-   <li>Сопротивления закрыты к концу акта 6; движение 25%+.</li>
-   <li>[[Glyph Scratch]] (56) — если хотите парирование на двуручнике.</li>
-   <li><b>Третье Восхождение:</b> Lead the Crusade (вариант «больше урона в окружении»). Четвёртое — Righteous Bastion или Honourbound.</li>
-  </ul>
- </div>
-
- <h3>Камни Дуэлянта по тирам</h3>
+ <div class="sh"><span class="no">3</span><h2>Левелинг</h2></div>
  <div class="scroll"><table class="tbl">
-  <thead><tr><th>Тир</th><th class="n">Ур. перс.</th><th>Умения</th><th>Роль в этом билде</th></tr></thead>
+  <thead><tr><th class="n">Ур.</th><th>Получить</th><th>Что делать</th></tr></thead>
   <tbody>
-   <tr><td>1</td><td class="n">1</td><td>[[Bloodied Blade]], [[Engage]], [[Charged Slash]], [[Sand Scour]]</td><td>Вход в Blood Stance; заряд с парирования; зачистка. Sand Scour не нужен.</td></tr>
-   <tr><td>3</td><td class="n">≈6</td><td>[[Earthrend]], [[Haemorrhage]], [[Intimidate]]</td><td>Боссы до Циклона; клич в стойке.</td></tr>
-   <tr><td>5</td><td class="n">14</td><td>[[Blade Plunge]], [[Rending Dash]], [[Perforate]]</td><td>Рывок; бур с кровотечением.</td></tr>
-   <tr><td><b>7</b></td><td class="n"><b>≈22</b></td><td><b>[[Cyclone]]</b></td><td>Основное умение.</td></tr>
-   <tr><td>9</td><td class="n">31</td><td>[[Echoing Strikes]], [[Blade Conduit]], [[Blood Rage]]</td><td>Blood Rage — двигатель зарядов.</td></tr>
-   <tr><td>11</td><td class="n">41</td><td>[[Worldcutter]]</td><td>По желанию.</td></tr>
-   <tr><td>13</td><td class="n">52</td><td>[[Rain of Steel]]</td><td>По желанию.</td></tr>
+   <tr><td class="n">1</td><td>[[Bloodied Blade]]</td><td>Стартовое умение. Сразу второй одноручный меч: два меча = Parry.</td></tr>
+   <tr><td class="n">1–2</td><td>[[Charged Slash]]</td><td>Первый неогранённый камень. Основная зачистка до Циклона.</td></tr>
+   <tr><td class="n">≈3</td><td>[[Engage]]</td><td>Следующий камень. Frenzy Charge с парированных врагов.</td></tr>
+   <tr><td class="n">≈6</td><td>[[Haemorrhage]], [[Intimidate]]</td><td>Haemorrhage — боссы (ускоряет кровотечение). Intimidate — клич, стойку не сбивает.</td></tr>
+   <tr><td class="n">14</td><td>[[Rending Dash]]</td><td>Перемещение на всю игру.</td></tr>
+   <tr><td class="n">≈22</td><td><b>[[Cyclone]]</b></td><td>Основное умение. Charged Slash убрать, его поддержки — на Циклон.</td></tr>
+   <tr><td class="n">первый дух</td><td>[[Herald of Blood]]</td><td>Враги с кровопотерей взрываются при смерти.</td></tr>
+   <tr><td class="n">27</td><td>[[Hiltless]]</td><td>Если выпал — сразу надеть.</td></tr>
+   <tr><td class="n">31</td><td><b>[[Blood Rage]]</b></td><td>Заряды из ярости. Переход на двуручный меч.</td></tr>
+   <tr><td class="n">45+</td><td>[[Rage II]], [[Heavy Swing]]</td><td>По уровню предметов 45 — в Циклон (см. саппорты).</td></tr>
   </tbody>
  </table></div>
+ <h3>Какие камни качать в первую очередь</h3>
+ <p>Уровень камня поднимается неогранённым камнем более высокого уровня. Тратьте их в таком порядке:</p>
+ <ol class="l">
+  <li>[[Cyclone]] (до 22 — [[Charged Slash]]).</li>
+  <li>[[Blood Rage]].</li>
+  <li>[[Herald of Blood]].</li>
+  <li>[[Haemorrhage]] — пока бьёт боссов.</li>
+  <li>[[Bloodied Blade]], [[Engage]], [[Intimidate]], [[Rending Dash]] — по остатку, их урон не важен.</li>
+ </ol>
 </section>
 
-<!-- ============ GEMS ============ -->
-<section id="gems">
- <div class="sh"><span class="no">7</span><h2>Гемы по этапам</h2></div>
- <div class="tabs" role="tablist" data-group="gm">
-  <button role="tab" aria-selected="true" data-p="gm1">Акты 1–2</button>
-  <button role="tab" aria-selected="false" data-p="gm2">Акты 3–6</button>
-  <button role="tab" aria-selected="false" data-p="gm3">Карты и финал</button>
- </div>
- <div class="pane" id="gm1">
-  <div class="gs"><div class="main">[[Bloodied Blade]]<small>вход в Blood Stance</small></div><div class="sups">[[Magnified Area I]]</div></div>
-  <div class="gs"><div class="main">[[Charged Slash]]<small>зачистка до 22</small></div><div class="sups">[[Rage I]] <span class="alt">или</span> [[Brutality I]]</div></div>
-  <div class="gs"><div class="main">[[Haemorrhage]]<small>боссы</small></div><div class="sups">[[Brutality I]]</div></div>
-  <div class="gs"><div class="main">[[Engage]]<small>заряд с парирования</small></div><div class="sups"><span class="alt">без поддержек</span></div></div>
-  <div class="gs"><div class="main">[[Cyclone]]<small>с ≈22</small></div><div class="sups">[[Brutality II]] [[Rage I]] [[Bounty]]</div></div>
-  <div class="gs"><div class="main">[[Rending Dash]]<small>перемещение</small></div><div class="sups"><span class="alt">без поддержек</span></div></div>
- </div>
- <div class="pane" id="gm2" hidden>
-  <div class="gs"><div class="main">[[Cyclone]]<small>основное</small></div><div class="sups">[[Heavy Swing]] [[Brutality II]] [[Rage II]] [[Mana Leech]] [[Bounty]]</div><p class="why">Rage II нужен ради ярости для Blood Rage: 30 ярости за ~3 с.</p></div>
-  <div class="gs"><div class="main">[[Bloodied Blade]]<small>вход в Blood Stance</small></div><div class="sups">[[Magnified Area I]]</div><p class="why">Больше площадь — больше задетых целей → больше взрывов крови.</p></div>
-  <div class="gs"><div class="main">[[Blood Rage]]<small>ярость → заряды</small></div><div class="sups"><span class="alt">без поддержек</span></div></div>
-  <div class="gs"><div class="main">[[Intimidate]] · [[Rending Dash]]</div><div class="sups"><span class="alt">без поддержек</span></div></div>
-  <div class="gs"><div class="main">[[Herald of Blood]]<small>30 духа</small></div><div class="sups"><span class="alt">бафф духа</span></div></div>
- </div>
- <div class="pane" id="gm3" hidden>
-  <div class="gs"><div class="main">[[Cyclone]]</div><div class="sups">[[Heavy Swing]] [[Brutality II]] [[Rage II]] [[Mana Leech]] [[Bounty]]</div><p class="why">Боссы: [[Bounty]] → [[Close Combat I]]. С [[Hiltless]] или [[Blood Price]]: [[Mana Leech]] → [[Life Leech III]]. Если Hiltless даёт стойку сам, [[Rage II]] можно заменить на урон.</p></div>
-  <div class="gs"><div class="main">[[Bloodied Blade]]</div><div class="sups">[[Magnified Area I]]</div></div>
-  <div class="gs"><div class="main">[[Blood Rage]] · [[Intimidate]] · [[Rending Dash]]</div><div class="sups"><span class="alt">без поддержек</span></div></div>
-  <div class="gs"><div class="main">[[Herald of Blood]] + [[Arcane Parry]]</div><div class="sups"><span class="alt">дух; Arcane Parry — только с Parry ([[Glyph Scratch]] или два меча)</span></div></div>
-  <p class="note" style="margin:10px 0 0">Поддержки одной категории в одно умение не ставятся. Цифры [[Mana Leech]] и [[Bounty]] в 1.0 на poe2db пока не выложены.</p>
- </div>
-</section>
-
-<!-- ============ ASCENDANCY ============ -->
-<section id="asc">
- <div class="sh"><span class="no">8</span><h2>Восхождение: Knight</h2></div>
- <p>Дерево — с официальных картинок в патчноутах 1.0.0 (<a href="https://web.poecdn.com/public/news/2026-12-08/Knight1.png" target="_blank" rel="noopener">часть 1</a>, <a href="https://web.poecdn.com/public/news/2026-12-08/Knight2.png" target="_blank" rel="noopener">часть 2</a>). Каждое Восхождение — 2 очка: малый узел + нотабль. <span class="tg f">Факт</span></p>
+<!-- ============ SUPPORTS ============ -->
+<section id="supports">
+ <div class="sh"><span class="no">4</span><h2>Саппорты: что вставлять по порядку</h2></div>
+ <p class="note">Номер — порядок, в котором вставлять, когда появляется новое гнездо (Jeweller's Orbs). Уровень предметов (УП) — когда камень начинает выпадать.</p>
  <div class="grid2">
   <div class="box">
-   <h3 style="margin-top:0">Как связано дерево</h3>
-   <div class="scroll"><table class="tbl">
-    <thead><tr><th>Нотабль</th><th>Путь от старта</th><th class="n">Очков</th></tr></thead>
-    <tbody>
-     <tr><td><b>Esteemed Mentor</b></td><td>старт → малый → нотабль</td><td class="n">2</td></tr>
-     <tr><td><b>Righteous Bastion</b></td><td>старт → малый → нотабль</td><td class="n">2</td></tr>
-     <tr><td><b>Bannerlord</b></td><td>старт → малый → нотабль</td><td class="n">2</td></tr>
-     <tr><td><b>Glorious Entrance</b></td><td>старт → малый → нотабль</td><td class="n">2</td></tr>
-     <tr><td><b>Honourbound</b></td><td>старт → малый → нотабль</td><td class="n">2</td></tr>
-     <tr><td><b>Lead the Crusade</b></td><td><b>только после Bannerlord или Glorious Entrance</b> → малый → нотабль</td><td class="n">+2</td></tr>
-     <tr><td><b>Oathsworn</b></td><td>только после Honourbound → малый → нотабль</td><td class="n">+2</td></tr>
-    </tbody>
-   </table></div>
+   <h4 style="margin-top:0">[[Cyclone]]</h4>
+   <ol class="l">
+    <li>[[Brutality I]] → [[Brutality II]] с УП 16 (урон как дополнительный физический)</li>
+    <li>[[Rage I]] → [[Rage II]] с УП 45 (ярость для Blood Rage)</li>
+    <li>[[Heavy Swing]] с УП 45 (35% больше физ. урона, Циклон дешевле по мане)</li>
+    <li>[[Mana Leech]] — раньше, если мана кончается</li>
+    <li>[[Bounty]] — заряды флаконов; на боссах можно [[Close Combat I]]</li>
+   </ol>
+   <p class="note">С [[Hiltless]]: [[Mana Leech]] → [[Life Leech III]].</p>
   </div>
   <div class="box">
-   <h3 style="margin-top:0">Порядок для Blood-Циклона</h3>
-   <ol class="l">
-    <li><b>1-е · Esteemed Mentor</b> — Summon Squire: второй боец на всю кампанию. Отдельная ветка, на остальные не влияет.</li>
-    <li><b>2-е · Bannerlord</b> — нужен как проход к Lead the Crusade. Штандарт — <b>Vaal Standard</b>: поставленные знамёна создают поля Blood Ground (урон со временем по врагам, бафф союзникам), 2 поля при установке и ещё одно каждые 8 с.</li>
-    <li><b>3-е · Lead the Crusade</b>, вариант 2: «15% more Damage while Surrounded; 15% less Damage taken while a single Rare or Unique enemy is in your Presence». Плюс «Skills which require Glory generate 3 Glory every 2 seconds» — знамя заряжается само.</li>
-    <li><b>4-е · Righteous Bastion</b> (Guard = 25% заблокированного урона на 4 с) — для защиты. Для боссов вместо него — <b>Honourbound</b>: Циклон — удар (Strike), а в состоянии Honourbound удары тратят Valour на Waves of Justice. <span class="tg g">Догадка</span></li>
-   </ol>
-   <p class="note">Штандарт Bannerlord работает только от поставленного знамени: нужен камень знамени (например, War Banner) — в 1.0 знамя требует 100 Glory и стоит 10 с. У Lead the Crusade со знамёнами связана только часть про Glory; 15% урона работают и без них. Альтернатива на 2-е — <b>Glorious Entrance</b>: Liberator's Chariot сам ставит знамя в конце рывка.</p>
+   <h4 style="margin-top:0">Остальные</h4>
+   <ul class="l">
+    <li><b>[[Bloodied Blade]]:</b> 1. [[Magnified Area I]] — больше задетых врагов, больше взрывов крови.</li>
+    <li><b>[[Charged Slash]]</b> (до 22): 1. [[Rage I]] — потом переносится на Циклон.</li>
+    <li><b>[[Haemorrhage]]:</b> 1. [[Brutality I]].</li>
+    <li><b>[[Engage]], [[Blood Rage]], [[Intimidate]], [[Rending Dash]]:</b> без поддержек.</li>
+   </ul>
   </div>
- </div>
- <div class="box">
-  <h3 style="margin-top:0">Нотабли Knight (текст 1.0)</h3>
-  <div class="scroll"><table class="tbl"><tbody>
-   <tr><td><b>Esteemed Mentor</b></td><td>Summon Squire: компаньон на уровень ниже вас, 90 ко всем атрибутам, на 80% меньше получаемого урона, +30% ко всем сопротивлениям. Носит только оружие ближнего боя, использует атаки ближнего боя, кличи и метки; на 20% больше урона за каждое разное умение за 8 с.</td></tr>
-   <tr><td><b>Bannerlord</b></td><td>одно на выбор: Maraketh (вихри, замедление, ослепление), Karui (земляные шипы), Vaal (поля Blood Ground), Ezomyte (знамя накладывает проклятие), Kalguuran (руны с электрошоком).</td></tr>
-   <tr><td><b>Lead the Crusade</b></td><td>умения, требующие Glory, получают 3 Glory каждые 2 с; на выбор: 15% больше урона при одном редком/уникальном враге в {{Presence|присутствии}} и 15% меньше урона в окружении — или наоборот.</td></tr>
-   <tr><td><b>Glorious Entrance</b></td><td>Liberator's Chariot: при 100 Glory — канал-рывок на колеснице, сильно оглушает, ставит знамя в конце; во время рывка срабатывают штандарты.</td></tr>
-   <tr><td><b>Honourbound</b></td><td>Honourbound Blade: 4 {{Valour}} каждые 2 с при редком/уникальном враге и 4 Valour за 10 потраченной {{Glory}}; при максимуме — Honourbound, и удары тратят 5 Valour на Waves of Justice.</td></tr>
-   <tr><td><b>Oathsworn</b></td><td>при входе в Honourbound — случайный не атакующий баф святыни на 20 с.</td></tr>
-   <tr><td><b>Righteous Bastion</b></td><td>Guard на 4 с = 25% заблокированного урона.</td></tr>
-  </tbody></table></div>
- </div>
- <div class="box">
-  <h4 style="margin-top:0">Master-at-Arms</h4>
-  <p>Есть в патчноутах 1.0.0, но его дерева в них нет — картинки только у Knight, Assassin и Infiltrator. Переоценим, когда появятся ноды. <span class="tg f">Факт</span></p>
  </div>
 </section>
 
-<!-- ============ TREE ============ -->
-<section id="tree">
- <div class="sh"><span class="no">9</span><h2>Пассивы</h2></div>
- <p>JSON дерева 1.0 GGG обещали «shortly before release», поэтому здесь направления, а не ноды. Известно точно: 140 новых пассивов Дуэлянта в зоне Duelist / Mercenary; из дерева убраны источники кровотечения и максимума зарядов (кроме нотаблей, которые давали +2 — теперь +1). <span class="tg f">Факт</span></p>
- <div class="tabs" role="tablist" data-group="tr">
-  <button role="tab" aria-selected="true" data-p="tr1">1–30</button>
-  <button role="tab" aria-selected="false" data-p="tr2">30–60</button>
-  <button role="tab" aria-selected="false" data-p="tr3">60+</button>
+<!-- ============ ASCENDANCY + TREE ============ -->
+<section id="asc">
+ <div class="sh"><span class="no">5</span><h2>Восхождение и пассивы по порядку</h2></div>
+ <div class="grid2">
+  <div class="box">
+   <h4 style="margin-top:0">Восхождение (Knight)</h4>
+   <ol class="l">
+    <li><b>Esteemed Mentor</b> — оруженосец. В его камень Summon Squire вставить [[Haemorrhage]], [[Engage]], [[Intimidate]]; дать старый меч и броню.</li>
+    <li><b>Bannerlord</b> → Vaal Standard. Нужен камень знамени (War Banner).</li>
+    <li><b>Lead the Crusade</b> → вариант «15% больше урона в окружении».</li>
+    <li><b>Honourbound</b>.</li>
+   </ol>
+  </div>
+  <div class="box">
+   <h4 style="margin-top:0">Пассивы</h4>
+   <ol class="l">
+    <li>Физический урон / мечи и здоровье рядом со стартом.</li>
+    <li>Сила и Ловкость до 86 / 86 (Циклон 20 уровня).</li>
+    <li>Максимум ярости.</li>
+    <li>Порог оглушения.</li>
+    <li>Броня и уклонение.</li>
+    <li>+1 к максимуму Frenzy Charge и кейстоун Emergency Aid — если по пути.</li>
+   </ol>
+   <p class="note">Дерево 1.0 ещё не опубликовано — названия нод добавим после релиза.</p>
+  </div>
  </div>
- <div class="pane" id="tr1"><ul class="l">
-  <li>Физический урон и урон мечами ближайшими к старту кластерами; парирование, пока на двух мечах.</li>
-  <li>Здоровье — каждый кластер «по пути».</li>
-  <li>Сила и Ловкость: Циклону 20 уровня нужно 86 / 86.</li>
- </ul></div>
- <div class="pane" id="tr2" hidden><ul class="l">
-  <li>Ярость: максимум ярости = больше Frenzy Charge от [[Blood Rage]].</li>
-  <li>Сила кровотечения и урон по кровоточащим (сам шанс на дереве убран).</li>
-  <li>Порог оглушения — чтобы не прерывали канал.</li>
-  <li>Броня и уклонение; {{Iron_Reflexes}} — если удобнее одна броня.</li>
- </ul></div>
- <div class="pane" id="tr3" hidden><ul class="l">
-  <li>Нотабль на +1 к максимуму Frenzy Charge, если окажется по пути: запас зарядов на две петли.</li>
-  <li>Флаконы: заряды в секунду и восстановление флаконов маны.</li>
-  <li>Кейстоун Emergency Aid рядом со стартом Дуэлянта: оруженосец пьёт ваши флаконы здоровья на низком здоровье.</li>
-  <li>Скорость атаки — только в связке с уроном: она удорожает Циклон.</li>
- </ul></div>
 </section>
 
 <!-- ============ GEAR ============ -->
 <section id="gear">
- <div class="sh"><span class="no">10</span><h2>Шмот по этапам</h2></div>
+ <div class="sh"><span class="no">6</span><h2>Шмот по этапам</h2></div>
  <p class="note">Наведите на ячейку, чтобы увидеть нужные свойства. Цены уников до старта лиги неизвестны.</p>
  <div class="tabs" role="tablist" data-group="gr">
   <button role="tab" aria-selected="true" data-p="gr1">Кампания (с пола)</button>
@@ -674,12 +451,12 @@ footer a{color:var(--ink)}
 
 <!-- ============ MANA ============ -->
 <section id="mana">
- <div class="sh"><span class="no">11</span><h2>Мана: чтобы Циклон не останавливался</h2></div>
+ <div class="sh"><span class="no">7</span><h2>Мана</h2></div>
  <div class="grid2">
   <div class="box">
    <h4 style="margin-top:0">Как Циклон тратит ману</h4>
    <ul class="l">
-    <li>49,3 маны в секунду на 20 уровне. «Other modifiers to Attack speed also affect this Skill's cost»: каждый процент скорости атаки — дороже. <span class="tg f">Факт</span></li>
+    <li>49,3 маны в секунду на 20 уровне. «Модификаторы скорости атаки также влияют на стоимость умения»: каждый процент скорости атаки — дороже. <span class="tg f">Факт</span></li>
     <li>Базовые 330% скорости самого камня на расход в 1.0 не влияют (исправлено). <span class="tg f">Факт</span></li>
     <li>Каждая поддержка умножает стоимость (обычно 110–130%).</li>
     <li>[[Heavy Swing]] режет скорость атаки на 10% — Циклон дешевле в секунду, а удар крупнее.</li>
@@ -695,66 +472,8 @@ footer a{color:var(--ink)}
    </ul>
   </div>
  </div>
- <h3>Калькулятор баланса маны</h3>
- <div class="presets" id="presets">
-  <button type="button" data-p="0">Акт 2, первый Циклон</button>
-  <button type="button" data-p="1">Карты</button>
-  <button type="button" data-p="2">Карты, Blood Magic</button>
- </div>
- <div class="calc">
-  <div class="fields">
-   <label>Расход Циклона в секунду (камень 20: 49,3)<input type="number" id="f_base" step="0.1" min="0" value="49.3"></label>
-   <label>Повышение скорости атаки, %<input type="number" id="f_as" step="1" value="40"></label>
-   <label>Множитель стоимости поддержек, %<input type="number" id="f_sup" step="1" min="1" value="173"></label>
-   <label>Повышение эффективности расхода, %<input type="number" id="f_eff" step="1" min="0" value="0"></label>
-   <label>Максимум маны (или здоровья)<input type="number" id="f_max" step="10" min="1" value="900"></label>
-   <label>Регенерация, % от максимума в секунду<input type="number" id="f_rg" step="0.1" min="0" value="4"></label>
-   <label>Повышение скорости регенерации, %<input type="number" id="f_irg" step="1" value="60"></label>
-   <label>Физический урон одного удара<input type="number" id="f_hit" step="10" min="0" value="2000"></label>
-   <label>Суммарный лич, % физ. урона<input type="number" id="f_lp" step="0.5" min="0" value="12"></label>
-   <label>Сопротивление монстров личу, % (оценка)<input type="number" id="f_lr" step="5" min="0" max="100" value="40"></label>
-   <label>Флаконы, в среднем в секунду<input type="number" id="f_fl" step="1" min="0" value="15"></label>
-   <label>Ситуация<select id="f_sit"><option value="pack">в пачке (бьём)</option><option value="empty">пустой коридор</option></select></label>
-  </div>
-  <div class="out" id="out" aria-live="polite"></div>
- </div>
- <p class="note" style="margin-top:8px">Лич считается от одного удара в секунду, как в правилах лича. Пресеты — грубые примеры. <span class="tg c">Расчёт</span></p>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="faq">
- <div class="sh"><span class="no">12</span><h2>Вопросы</h2></div>
- <details><summary>Можно ли стоять в Blood Stance всё время?</summary><div><p>Нет: стойка — это удержание клавиши, и Циклон её прерывает. Усиление переносится на сам Циклон на 8 секунд. Поэтому петля всегда «стойка → 8 с Циклона → стойка». Даже с [[Hiltless]] (если он работает как заявлено) входить нужно заново — просто без заряда.</p></div></details>
- <details><summary>Почему у меня Ready Stance, а не Blood?</summary><div><p>Удар [[Bloodied Blade]] не наложил кровотечение. Проверьте: был ли Frenzy Charge (значок заряда в полосе эффектов), парирован ли враг. Без них кровотечение даст только мод на оружии или [[Hiltless]].</p></div></details>
- <details><summary>Что делать до 31 уровня, пока нет Blood Rage?</summary><div><p>Играть на двух мечах: они дают парирование. Парирование → Bloodied Blade = стойка; [[Engage]] по парированной цели даёт заряд, которым Bloodied Blade потом накроет пачку.</p></div></details>
- <details><summary>Двуручник или два меча?</summary><div><p>Кампания — два меча (парирование). С 31 уровня — двуручник: у Циклона нет штрафа −35% скорости, удар крупнее. Парирование на двуручнике даёт [[Glyph Scratch]].</p></div></details>
- <details><summary>Почему не Master-at-Arms?</summary><div><p>Его ноды не опубликованы. Как только появятся — гайд обновится.</p></div></details>
-</section>
-
-<!-- ============ CHECK ============ -->
-<section id="check">
- <div class="sh"><span class="no">13</span><h2>Проверить 11 декабря</h2></div>
- <ol class="chk">
-  <li>[[Hiltless]]: правда ли любое удержание стойки = Blood Stance.</li>
-  <li>[[Hiltless]]: 8% здоровья за «использование атаки» — у Циклона один раз за канал или за каждый удар.</li>
-  <li>[[Blood Rage]]: нужно ли оружие и сколько зарядов в среднем при 30 ярости.</li>
-  <li>Даёт ли Bloodied Blade Blood Stance от мода «chance to cause Bleeding on Hit» на оружии.</li>
-  <li>Есть ли мод на кровотечение на редких мечах в 1.0.</li>
-  <li>Сохраняет ли [[Rending Dash]] именно Blood Stance (написано — Ready).</li>
-  <li>Стоимость Циклона на уровнях 7–19; цифры Mana Leech, Bounty, Defy II.</li>
-  <li>Финальные ноды Knight; Master-at-Arms; дерево 1.0; когда проходятся испытания Восхождения.</li>
- </ol>
-</section>
-
-<section id="sources">
- <div class="sh"><span class="no">✦</span><h2>Источники</h2></div>
- <ul class="l">
-  <li><a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">Официальные патчноуты Path of Exile 2 1.0.0</a> (Grinding Gear Games).</li>
-  <li>poe2db: <a href="https://poe2db.tw/us/Ready_Stance" target="_blank" rel="noopener">Ready Stance</a>, <a href="https://poe2db.tw/us/Hiltless" target="_blank" rel="noopener">Hiltless</a>, <a href="https://poe2db.tw/us/Swords" target="_blank" rel="noopener">Swords</a>, <a href="https://poe2db.tw/us/Blood_Rage" target="_blank" rel="noopener">Blood Rage</a>, <a href="https://poe2db.tw/us/Keywords" target="_blank" rel="noopener">Keywords</a>.</li>
-  <li><a href="https://www.youtube.com/watch?v=l1ivuWBCQEA" target="_blank" rel="noopener">Kondyss — «AUTOMATYCZNY BLOOD STANCE!» (Hiltless)</a>, <a href="https://exile-watch.com/en/articles/2026-12-03-hiltless-duelist" target="_blank" rel="noopener">ExileWatch — Hiltless</a> (до релиза, неофициально).</li>
-  <li><a href="https://poecaddy.com/blog/path-of-exile-2-duelist-1-0" target="_blank" rel="noopener">poecaddy — Duelist 1.0</a> (ноды Knight со скриншота, неофициально).</li>
- </ul>
-</section>
 
 </div></main>
 
@@ -849,39 +568,7 @@ document.addEventListener('click', e => {
     const grp = tb.parentElement;
     grp.querySelectorAll('button').forEach(b => { const on = b === tb; b.setAttribute('aria-selected', on); document.getElementById(b.dataset.p).hidden = !on; });
   }
-  const pb = e.target.closest('#presets button'); if (pb) setPreset(+pb.dataset.p);
 });
-
-/* mana calculator */
-const F = ['base','as','sup','eff','max','rg','irg','hit','lp','lr','fl'];
-const PRESETS = [
-  {base: 30, as: 10, sup: 140, eff: 0, max: 400, rg: 4, irg: 20, hit: 250, lp: 6, lr: 15, fl: 5},
-  {base: 49.3, as: 40, sup: 173, eff: 25, max: 900, rg: 4, irg: 60, hit: 2000, lp: 12, lr: 40, fl: 15},
-  {base: 49.3, as: 40, sup: 173, eff: 0, max: 4500, rg: 1, irg: 0, hit: 2000, lp: 14, lr: 40, fl: 25}
-];
-const costOf = (base, as, sup, eff) => base * (1 + as / 100) * (sup / 100) / (1 + eff / 100);
-function setPreset(i) {
-  const p = PRESETS[i]; F.forEach(k => { $('#f_' + k).value = p[k]; });
-  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === i));
-  calc();
-}
-function calc() {
-  const v = {}; F.forEach(k => { v[k] = parseFloat($('#f_' + k).value) || 0; });
-  const empty = $('#f_sit').value === 'empty';
-  const cost = costOf(v.base, v.as, Math.max(1, v.sup), Math.max(0, v.eff));
-  const regen = v.max * v.rg / 100 * (1 + v.irg / 100);
-  const leech = empty ? 0 : v.hit * v.lp / 100 * (1 - Math.min(100, v.lr) / 100);
-  const net = regen + leech + v.fl - cost;
-  const f1 = x => x.toFixed(1).replace('.', ',');
-  const mx = Math.max(cost, regen + leech + v.fl, 1);
-  const bar = (lab, val, col) => '<div class="barr"><span>' + lab + '</span><span class="tr"><span class="fl" style="width:' + (val / mx * 100).toFixed(1) + '%;background:' + col + '"></span></span><span class="vv">' + f1(val) + '</span></div>';
-  $('#out').innerHTML = '<div class="big ' + (net >= 0 ? 'ok' : 'bad') + '">' + (net >= 0 ? 'Сустейн есть · +' + f1(net) + ' в с' : 'Кончится за ' + f1(v.max / -net) + ' с') + '</div>' +
-    '<div class="sub">' + (net >= 0 ? 'Баланс в секунду: здесь можно крутиться бесконечно.' : 'С полного запаса до нуля во время вращения.') + (empty ? ' Нет ударов — нет лича.' : '') + '</div>' +
-    '<div class="bars">' + bar('Циклон тратит', cost, 'var(--was)') + bar('Регенерация', regen, 'var(--gem)') + bar('Лич', leech, 'var(--aug)') + bar('Флаконы', v.fl, 'var(--gold)') + '</div>';
-}
-F.forEach(k => $('#f_' + k).addEventListener('input', () => { document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', 'false')); calc(); }));
-$('#f_sit').addEventListener('change', calc);
-setPreset(1);
 
 const navLinks = [...document.querySelectorAll('#nav a')];
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
