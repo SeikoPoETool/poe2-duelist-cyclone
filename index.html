@@ -207,7 +207,7 @@ footer a{color:var(--ink)}
      <dt>Умение</dt><dd>[[Cyclone]], на боссах ещё [[Worldcutter]]</dd>
      <dt>Оружие</dt><dd>два меча до 22 уровня, потом двуручный</dd>
      <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
-     <dt>Заряды</dt><dd>[[Engage]] (1), [[Rending Dash]] (14), [[Blood Rage]] (22)</dd>
+     <dt>Заряды</dt><dd>[[Engage]] (1), [[Rending Dash]] (14), [[Blood Rage]] (22), [[Combat Frenzy]] (26)</dd>
      <dt>Восхождение</dt><dd>Master-at-Arms</dd>
     </dl>
     <p class="status">Обновлено 11 декабря по данным релиза: патчноуты, дерево GGG и карточки poe2db. В игре ещё не проверено. Метки: <span class="tg f">Факт</span> — текст игры, <span class="tg c">Расчёт</span> — наша арифметика, <span class="tg g">Догадка</span> — проверить в игре.</p>
@@ -260,6 +260,7 @@ footer a{color:var(--ink)}
    <tr><td>[[Engage]] по парированному врагу</td><td>1 заряд. {{Parry}} даёт второй меч в левой руке или двуручная база [[Flourished Longsword]].</td><td>1</td></tr>
    <tr><td><b>[[Rending Dash]]</b></td><td>За каждого убитого рывком: обычный и магический — 1, редкий — 2, уникальный — 3. Добивает раненых (Culling Strike). Главный источник на картах.</td><td>14</td></tr>
    <tr><td><b>[[Blood Rage]]</b></td><td>Тратит всю ярость: 5% шанса за единицу. 30 ярости = 1 заряд точно + 50% на второй. Перезарядка 9,3–8 с. Главный источник на боссах.</td><td>22</td></tr>
+   <tr><td><b>[[Combat Frenzy]]</b></td><td>Бафф за 30 духа, кнопку жать не надо: 1 заряд раз в 6–7 с, когда вы кого-то пините. Пинят взрывы [[Herald of Blood]] с саппортом [[Pin]]. На картах с ним и рывком Blood Rage обычно не нужен.</td><td>26</td></tr>
    <tr><td>Нода Defensive Styles</td><td>1 заряд за отклонённый удар, если 4 с не было других отклонений.</td><td>Восхождение</td></tr>
   </tbody>
  </table></div>
@@ -278,13 +279,18 @@ footer a{color:var(--ink)}
  <p class="note">С [[Blood Reave]] на рывке шаг 1 не нужен: убили рывком кровоточащего врага → сразу [[Cyclone]]. Заряды остаются в запасе.</p>
  <h4>Босс</h4>
  <div class="rot">
-  <div class="step"><b>1</b>[[Cyclone]] ~3 с: копим ярость</div><span class="arrow">→</span>
-  <div class="step"><b>2</b>[[Blood Rage]] → заряд</div><span class="arrow">→</span>
-  <div class="step"><b>3</b>[[Bloodied Blade]], держать → Blood Stance</div><span class="arrow">→</span>
-  <div class="step"><b>4</b>[[Worldcutter]] в босса: урон + кровавая земля на 8 с</div><span class="arrow">→</span>
-  <div class="step"><b>5</b>[[Cyclone]] по этой земле</div>
+  <div class="step"><b>1</b>[[Bloodhound's Mark]] и [[Blade Conduit]]: метка и шок</div><span class="arrow">→</span>
+  <div class="step"><b>2</b>[[Cyclone]] ~3 с: копим ярость</div><span class="arrow">→</span>
+  <div class="step"><b>3</b>[[Blood Rage]] → заряд</div><span class="arrow">→</span>
+  <div class="step"><b>4</b>[[Bloodied Blade]], держать → Blood Stance</div><span class="arrow">→</span>
+  <div class="step"><b>5</b>[[Worldcutter]] в босса: урон + кровавая земля на 8 с</div><span class="arrow">→</span>
+  <div class="step"><b>6</b>[[Cyclone]] по этой земле</div>
  </div>
- <p class="note">До 41 уровня шаг 4 пропускаем. С ним одного заряда хватает до ~14 с волн вместо 6: 8 с лежит земля и ещё 6 с держится усиление. <span class="tg c">Расчёт</span></p>
+ <ul class="l">
+  <li>До 41 уровня шаг 5 пропускаем. С ним одного заряда хватает до ~14 с волн вместо 6. <span class="tg c">Расчёт</span></li>
+  <li>[[Blade Conduit]] повторять раз в ~8 с: шок — это +20% урона по боссу, и от кровотечения тоже.</li>
+  <li>Метка превращает кровопотерю в тяжёлое оглушение. Оглушили босса: он ничего не делает, метка взрывается, а вы бьёте. Pin на боссе не нужен.</li>
+ </ul>
 </section>
 
 <!-- ============ LEVELING ============ -->
@@ -300,9 +306,10 @@ footer a{color:var(--ink)}
    <tr><td class="n">10</td><td>[[Herald of Blood]]</td><td>Как только есть 30 духа. Враги с кровопотерей взрываются.</td></tr>
    <tr><td class="n">14</td><td><b>[[Rending Dash]]</b></td><td>Перемещение и заряды за убийства. Engage можно убрать.</td></tr>
    <tr><td class="n">22</td><td><b>[[Cyclone]]</b> и <b>[[Blood Rage]]</b></td><td>Два камня 7 уровня. Сменить два меча на двуручный, убрать Charged Slash и Haemorrhage.</td></tr>
+   <tr><td class="n">26</td><td><b>[[Combat Frenzy]]</b></td><td>Когда есть 60 духа вместе с Herald of Blood. В Herald вставить [[Pin]].</td></tr>
    <tr><td class="n">27</td><td>[[Hiltless]]</td><td>Если выпал: Циклон кровавый без стойки.</td></tr>
+   <tr><td class="n">31</td><td>[[Blade Conduit]], [[Bloodhound's Mark]]</td><td>Только для боссов. Метке нужно 57 ловкости.</td></tr>
    <tr><td class="n">41</td><td>[[Worldcutter]]</td><td>Боссы и кровавая земля.</td></tr>
-   <tr><td class="n">60 духа</td><td>[[War Banner]]</td><td>25% больше урона атак на 10 с, ставить на боссах.</td></tr>
   </tbody>
  </table></div>
  <h3>Какие камни качать первыми</h3>
@@ -312,6 +319,7 @@ footer a{color:var(--ink)}
   <li>[[Herald of Blood]]: сильнее кровотечение.</li>
   <li>[[Bloodied Blade]]: больше Guard от [[Defensive Stance]].</li>
   <li>[[Blood Rage]] и [[Rending Dash]] — в последнюю очередь: уровень почти только сокращает перезарядку.</li>
+  <li>[[Combat Frenzy]], [[Blade Conduit]], [[Bloodhound's Mark]] не качать: нужный эффект от уровня почти не растёт, а ловкости просят до 157.</li>
  </ol>
 </section>
 
@@ -336,8 +344,11 @@ footer a{color:var(--ink)}
    <ul class="l">
     <li><b>[[Bloodied Blade]]:</b> 1. [[Defensive Stance]] (УП 16) — Guard при входе в стойку. 2. [[Cleaving Stance]] (УП 33) — Циклон из стойки на 25% шире.</li>
     <li><b>[[Rending Dash]]:</b> 1. [[Magnified Area I]]. 2. [[Blood Reave]] (УП 45).</li>
+    <li><b>[[Herald of Blood]]:</b> 1. [[Pin]]. 2. [[Stun I]] (УП 16) → [[Stun II]] (УП 45): бонусы к оглушению ускоряют Pin. 3. [[Breaking Pin]] — ломает броню запиненных.</li>
+    <li><b>[[Combat Frenzy]]:</b> 1. [[Charge Profusion I]].</li>
     <li><b>[[Blood Rage]]:</b> 1. [[Charge Profusion I]] — 30% шанс на лишний заряд. 2. [[Cooldown Recovery I]] (УП 33).</li>
-    <li><b>[[Worldcutter]]:</b> 1. [[Brutality II]]. 2. [[Heavy Swing]]. 3. [[Close Combat I]].</li>
+    <li><b>[[Worldcutter]]:</b> 1. [[Brutality II]]. 2. [[Heavy Swing]]. 3. [[Stun II]] — быстрее оглушить босса.</li>
+    <li><b>[[Blade Conduit]], [[Bloodhound's Mark]]:</b> без поддержек.</li>
     <li><b>[[Charged Slash]]</b> (до 22): 1. [[Rage I]].</li>
     <li><b>[[Haemorrhage]]</b> (до 22): 1. [[Brutality I]].</li>
    </ul>
@@ -375,13 +386,15 @@ footer a{color:var(--ink)}
      <tr><td>Heavy Weaponry</td><td>урон, +15 силы</td><td class="n">42</td></tr>
      <tr><td><b>Perpetual Motion</b></td><td>Циклон дешевле на мане, 50% избежать оглушения</td><td class="n">50</td></tr>
      <tr><td><b>Battle Trance</b></td><td>+14 ярости с малыми нодами: Blood Rage даёт 2 заряда точно</td><td class="n">55</td></tr>
-     <tr><td>Initiative</td><td>урон и площадь из стойки</td><td class="n">61</td></tr>
-     <tr><td>Singular Purpose</td><td>+40% урона двуручным</td><td class="n">70</td></tr>
-     <tr><td>Titan's Determination</td><td>порог оглушения</td><td class="n">73</td></tr>
-     <tr><td>Bleeding Out</td><td>кровотечение быстрее</td><td class="n">79</td></tr>
-     <tr><td>Champion of Theopolis</td><td>бафф на 8 с при входе в Blood Stance</td><td class="n">85</td></tr>
-     <tr><td>Heavy Blade</td><td>площадь мечей за убийства</td><td class="n">91</td></tr>
-     <tr><td><b>Strike Fast</b></td><td>до +50% силы кровотечения</td><td class="n">104</td></tr>
+     <tr><td><b>Fearful Paralysis</b></td><td>запинили или оглушили: враг 4 с получает на 10% больше урона и слабее бьёт</td><td class="n">62</td></tr>
+     <tr><td>Initiative</td><td>урон и площадь из стойки</td><td class="n">68</td></tr>
+     <tr><td>Singular Purpose</td><td>+40% урона двуручным</td><td class="n">77</td></tr>
+     <tr><td>Titan's Determination</td><td>порог оглушения</td><td class="n">80</td></tr>
+     <tr><td>Bleeding Out</td><td>кровотечение быстрее</td><td class="n">86</td></tr>
+     <tr><td>Lockdown</td><td>+60% урона по запиненным и оглушённым</td><td class="n">92</td></tr>
+     <tr><td>Champion of Theopolis</td><td>бафф на 8 с при входе в Blood Stance</td><td class="n">98</td></tr>
+     <tr><td>Heavy Blade</td><td>площадь мечей за убийства</td><td class="n">104</td></tr>
+     <tr><td><b>Strike Fast</b></td><td>до +50% силы кровотечения</td><td class="n">115</td></tr>
     </tbody>
    </table></div>
    <p class="note" style="margin-top:10px">Путь проверен по файлу дерева 1.0 и обходит ноды с дефлектом. Ноды атрибутов по дороге берите в Силу и Ловкость: Циклону 20 уровня нужно 86 / 86. Мана кончается раньше 50 очков — Perpetual Motion берите сразу после Overwhelm.</p>
@@ -413,7 +426,7 @@ footer a{color:var(--ink)}
     <tr><td class="n">79</td><td><b>[[Balanced Longsword]]</b></td><td>Почти такой же урон, но с Parry.</td></tr>
    </tbody>
   </table></div>
-  <p class="note" style="margin-top:10px">На любом мече ищите добавленный и повышенный физический урон. Скорость атаки нужна меньше: она удорожает Циклон. В гнёзда — [[Mind Rune]].</p>
+  <p class="note" style="margin-top:10px">На любом мече ищите добавленный и повышенный физический урон. Бонусы к накоплению оглушения или Pin тоже полезны. Скорость атаки нужна меньше: она удорожает Циклон. В гнёзда — [[Mind Rune]].</p>
  </div>
  <div class="pane" id="gr2" hidden>
   <ul class="l">
