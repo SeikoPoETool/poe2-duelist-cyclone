@@ -1,22 +1,34 @@
-# Path of Exile 2 1.0 — Duelist Cyclone theorycraft
+# Path of Exile 2 1.0 — Duelist Cyclone build
 
-A one-page leveling and endgame plan for a blood Cyclone Duelist (Master-at-Arms) in Path of Exile 2 1.0.0. Russian only.
-Covers how to keep Cyclone blood-enhanced (Blood Stance, Blood Ground, Blood-Soaked), where Frenzy Charges come from,
-leveling, support order, ascendancy, passive route and gear.
+A blood Cyclone Duelist (Master-at-Arms) for Path of Exile 2 1.0.0, planned act by act. Russian only.
+Each act tab shows which uncut gems the campaign guarantees, what to cut from them, supports in socket order,
+the passive route, gear and the rotation. Hover a gem, item or passive to see its card.
 
-Hover a gem, unique or game term to see its card.
+The build can be imported into the game: `cyclone-duelist.build` goes to
+`Documents\My Games\Path of Exile 2\BuildPlanner` on Windows.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | the page: layout, styles, drawing code |
+| `acts.js` | the plan itself, edit this one |
+| `tree.js` | passive route and node positions |
+| `cards.json` | hover cards |
+| `cyclone-duelist.build` | in-game Build Planner file (GGG format, version 1) |
+| `img/` | gem and item icons |
+
+`cyclone-duelist.build` is a separate file: after changing gems or supports in `acts.js`, change it too.
 
 ## Run it
 
-Static site: `index.html` + `cards.json`, no build step.
+Static site, no build step.
 
 - **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / root.
-- **Locally:** `python3 -m http.server` in this folder, then open http://localhost:8000
-  (opening the file directly works, but hover cards need `cards.json`, which the browser only loads over http).
+- **Locally:** open `index.html`. Hover cards for gems need a local server: `python3 -m http.server`.
 
 ## Sources
 
-Numbers: the official [Path of Exile 2 1.0.0 patch notes](https://pathofexile2.com/community/patch-notes)
-© Grinding Gear Games. Gem, item and game-term cards in `cards.json`: [poe2db.tw](https://poe2db.tw/us/)
-(CC BY-NC-SA 3.0, data from before 1.0). Theorycraft and the Russian text are unofficial.
-Fan project, not affiliated with Grinding Gear Games.
+Quest rewards and gems: [poe2db.tw](https://poe2db.tw/us/) (CC BY-NC-SA 3.0). Secrets and bosses: Maxroll campaign guides.
+Passive tree: [GGG tree export](https://github.com/grindinggear/poe2-skilltree-export).
+Game text and icons © Grinding Gear Games. Fan project, not affiliated with Grinding Gear Games.

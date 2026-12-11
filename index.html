@@ -3,164 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Циклон Дуэлянт — PoE2 1.0: Blood Stance, левелинг</title>
-<meta name="description" content="Path of Exile 2 1.0: Дуэлянт через кровавый Циклон. Как держать Blood Stance, откуда Frenzy Charge, левелинг, саппорты, Master-at-Arms и дерево по порядку.">
+<title>Циклон Дуэлянт — PoE2 1.0: билд по актам</title>
+<meta name="description" content="Path of Exile 2 1.0: Дуэлянт через кровавый Циклон. По актам: какие камни дают гарантированно, что из них резать, какие саппорты вставлять, дерево, вещи. Есть файл для импорта в игру.">
+<link rel="icon" href="img/cyclone.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Forum&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* in-game look: warm black, worn gold plates, gem teal, unique orange, augmented blue */
-:root{color-scheme:dark;--bg:#0d0b09;--bg2:#16120e;--bg3:#1e1812;--ink:#e3dccd;--mute:#a1978a;--line:#3a3026;--gold:#c9a86a;--gold2:#e6cd98;--uq:#d4843f;--gem:#3cc2b5;--aug:#9d9dff;--was:#e0705f;--ok:#7cc95a;--warn:#e0a83c;--blood:#d0504a;--sand:#d9b35c}
+:root{color-scheme:dark;--bg:#0d0b09;--bg2:#16120e;--bg3:#1e1812;--ink:#e3dccd;--mute:#a1978a;--line:#3a3026;--gold:#c9a86a;--gold2:#e6cd98;--uq:#d4843f;--gem:#3cc2b5;--aug:#9d9dff;--was:#e0705f;--ok:#7cc95a;--warn:#e0a83c;--blood:#d0504a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1f14 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2f1713 0,transparent 50%),var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--gold2)}
-button,input,select{font:inherit;color:inherit}
-.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3,h4,.cin{font-family:Cinzel,Forum,Georgia,serif;letter-spacing:-.005em}
-header.top{padding-top:clamp(22px,3.5vw,44px);padding-bottom:10px}
-.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:start}
-.crumb{margin:0 0 10px;font-size:15px;color:var(--mute)}
-h1{margin:0 0 10px;font-size:clamp(30px,4.2vw,48px);line-height:1.08;color:var(--gold2);font-weight:700;text-wrap:balance}
-.lead{margin:0 0 14px;font-size:19px;max-width:64ch}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:2px 11px;font-size:14px;color:var(--mute)}
-.chip b{color:var(--ink);font-weight:600}
+button{font:inherit;color:inherit}
+.band{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-family:Cinzel,Forum,Georgia,serif;letter-spacing:-.005em}
+header.top{padding-top:clamp(20px,3vw,36px);padding-bottom:18px}
+.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+.crumb{margin:0 0 8px;font-size:15px;color:var(--mute)}
+h1{margin:0 0 10px;font-size:clamp(30px,4vw,46px);line-height:1.08;color:var(--gold2);font-weight:700;text-wrap:balance}
+.lead{margin:0 0 16px;font-size:18px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--gold);border-radius:5px;background:linear-gradient(#4a3620,#2a1d11);color:var(--gold2);font-family:Cinzel,Forum,serif;font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{background:linear-gradient(#5d4529,#352516)}
+.btns{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .facts-box{border:1px solid #6b5536;border-radius:4px;background:linear-gradient(#17120d,#100d0a)}
-.facts-box h3{margin:0;padding:9px 14px;font-size:16px;color:var(--gold2);background:linear-gradient(#3a2a19,#1d150e);border-bottom:1px solid #6b5536}
-.facts-box dl{margin:0;padding:10px 14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:5px 12px;font-size:15px}
+.facts-box dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:5px 12px;font-size:15px}
 .facts-box dt{color:var(--mute)}
 .facts-box dd{margin:0}
-.status{margin:10px 0 0;padding:9px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.orn{height:14px;margin:18px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent) center/100% 1px no-repeat;position:relative}
-.orn::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;rotate:45deg;background:var(--bg);border:1px solid var(--gold2)}
-nav.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+nav.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:7px;padding-bottom:7px}
 nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
-nav.bar a{flex:none;border:1px solid var(--line);background:linear-gradient(#1d1711,#120f0b);border-radius:5px;padding:0 12px;min-height:38px;display:inline-flex;align-items:center;font-family:Cinzel,Forum,serif;font-weight:600;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav.bar a{flex:none;border:1px solid transparent;border-radius:5px;padding:0 12px;min-height:38px;display:inline-flex;align-items:center;font-family:Cinzel,Forum,serif;font-weight:600;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
 nav.bar a:hover,nav.bar a.on{color:var(--gold2);border-color:var(--gold)}
-main{padding-top:26px;padding-bottom:40px}
-section{margin:0 0 52px}
-.sh{display:flex;align-items:center;gap:14px;margin:0 0 14px}
-.sh h2{margin:0;font-size:clamp(22px,2.4vw,28px);color:var(--gold2);font-weight:700}
-.sh .no{font:700 14px Cinzel,Forum,serif;color:var(--bg);background:var(--gold);border-radius:3px;padding:1px 8px}
-.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-h3{margin:24px 0 8px;font-size:19px;color:var(--gold2);font-weight:700}
-h4{margin:14px 0 6px;font-size:16px;color:var(--gold2)}
+main{padding-top:24px;padding-bottom:30px}
+section{margin:0 0 48px}
+h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px);color:var(--gold2);font-weight:700;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h3{margin:22px 0 8px;font-size:19px;color:var(--gold2);font-weight:700}
 p{margin:0 0 12px;max-width:80ch}
 ul.l,ol.l{margin:0 0 12px;padding-left:20px;max-width:82ch}
-ul.l li,ol.l li{margin:4px 0}
+ul.l li,ol.l li{margin:5px 0}
 ul.l li::marker,ol.l li::marker{color:var(--gold)}
 .note{color:var(--mute);font-size:15px}
-.tg{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;border-radius:3px;padding:0 6px;vertical-align:1px;white-space:nowrap;border:1px solid}
-.tg.f{color:var(--gem);border-color:#1f6a63;background:#3cc2b514}
+.tg{display:inline-block;font-size:12.5px;font-weight:700;border-radius:3px;padding:0 6px;white-space:nowrap;border:1px solid}
 .tg.c{color:var(--aug);border-color:#4b4b99;background:#9d9dff14}
 .tg.g{color:var(--warn);border-color:#7a5a20;background:#e0a83c14}
 .box{border:1px solid var(--line);border-radius:4px;background:var(--bg2);padding:14px 18px;margin:0 0 14px}
 .box>:last-child{margin-bottom:0}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pc .box h4{margin-top:0}
-.pc .p h4{color:var(--ok)}.pc .m h4{color:var(--was)}
-.quote{border-left:3px solid var(--gem);background:#3cc2b50d;padding:10px 14px;margin:0 0 12px;font-size:15.5px;max-width:86ch}
-.quote cite{display:block;font-style:normal;color:var(--mute);font-size:13.5px;margin-top:4px}
-/* engines */
-.eng{border:1px solid var(--line);border-radius:4px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
-.eng .hd{padding:11px 16px;border-bottom:1px solid var(--line);background:linear-gradient(#2c2115,#17120c)}
-.eng .hd b{display:block;font-family:Cinzel,Forum,serif;font-size:18px;color:var(--gold2)}
-.eng .hd span{font-size:14px;color:var(--mute)}
-.eng.sand .hd{box-shadow:inset 0 3px 0 var(--sand)}.eng.blood .hd{box-shadow:inset 0 3px 0 var(--blood)}.eng.parry .hd{box-shadow:inset 0 3px 0 var(--gem)}
-.eng .bd{padding:12px 16px;font-size:15px;flex:1}
-.eng .bd p{margin:0 0 8px}
-.eng .bd ol{margin:0 0 8px;padding-left:20px}
-.eng .ft{padding:8px 16px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
-/* rotation */
-.rot{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:0 0 10px}
-.step{border:1px solid #5a4630;background:#0006;border-radius:4px;padding:7px 11px;font-size:14.5px;max-width:230px}
-.step b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.arrow{align-self:center;color:var(--gold);font-size:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg2);border:1px solid var(--line)}
 .tbl th,.tbl td{border-top:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .tbl th{font-family:Cinzel,Forum,serif;font-weight:600;color:var(--gold2);font-size:14px;background:linear-gradient(#2a2016,#1a140e)}
 .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl tr:nth-child(even) td{background:#ffffff05}
 .scroll{overflow-x:auto}
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 -1px;position:relative;z-index:1}
-.tabs button{border:1px solid var(--line);border-bottom-color:transparent;background:linear-gradient(#1d1711,#120f0b);border-radius:5px 5px 0 0;padding:0 14px;min-height:40px;cursor:pointer;font-family:Cinzel,Forum,serif;font-weight:600;font-size:14px;color:var(--mute)}
-.tabs button small{font:600 12.5px "Source Sans 3",sans-serif;color:var(--mute);margin-left:4px}
-.tabs button[aria-selected=true]{color:var(--gold2);border-color:var(--gold);border-bottom-color:var(--bg2);background:var(--bg2)}
-.pane{border:1px solid var(--gold);border-radius:0 4px 4px 4px;background:var(--bg2);padding:16px 18px}
-.pane[hidden]{display:none}
-.pane>:last-child{margin-bottom:0}
-/* starter skills */
-.sk{border:1px solid var(--line);border-radius:4px;background:#0004;padding:12px 14px}
-.sk .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px}
-.sk .top a{font-weight:700;font-size:17px}
-.sk .tier{font-size:13px;color:var(--mute);white-space:nowrap}
-.sk p{font-size:15px;margin:0 0 6px}
-.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
-.stars i{color:#4a3d2c;font-style:normal}
-/* gem setups */
-.gs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
-.gs:first-child{border-top:0;padding-top:2px}
-.gs .main a{font-weight:700}
-.gs .main small{display:block;color:var(--mute);font-size:13px}
-.sups{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sups .t{border:1px solid #1f514c;background:#0004;border-radius:3px;padding:2px 8px;text-decoration:none;font-weight:600;font-size:14.5px}
-.sups .alt{font-size:13.5px;color:var(--mute)}
-.gs .why{grid-column:2;font-size:14.5px;color:var(--mute);margin:0}
+
+/* steps: rotation and stance */
+.rot{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:0 0 8px;padding:0;list-style:none;font-size:15px}
+.rot li{display:flex;align-items:center;gap:4px}
+.rot li>span{border:1px solid #5a4630;background:#0006;border-radius:4px;padding:5px 11px}
+.rot li+li::before{content:"→";color:var(--gold);font-size:18px}
+.rotrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.rotrow>b{color:var(--mute);font-size:15px}
+
+/* act tabs */
+.acts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 -1px;position:relative;z-index:1}
+.acts button{border:1px solid var(--line);border-bottom-color:transparent;background:linear-gradient(#1d1711,#120f0b);border-radius:6px 6px 0 0;padding:8px 10px;min-height:56px;cursor:pointer;font-family:Cinzel,Forum,serif;font-weight:700;font-size:17px;color:var(--mute);text-align:center;line-height:1.2}
+.acts button small{display:block;font:600 13.5px "Source Sans 3",sans-serif;margin-top:2px}
+.acts button:hover{color:var(--ink)}
+.acts button[aria-selected=true]{color:var(--gold2);border-color:var(--gold);border-bottom-color:var(--bg2);background:var(--bg2)}
+.act{border:1px solid var(--gold);border-radius:0 0 6px 6px;background:var(--bg2);padding:20px 22px 22px}
+.act[hidden]{display:none}
+.act{scroll-margin-top:130px}
+.act .hd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+.act .hd h3{margin:0;font-size:clamp(20px,2.2vw,25px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--ink)}
+.act .goal{margin:8px 0 14px;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.cols>div{display:grid;gap:18px}
+.pan{border:1px solid var(--line);border-radius:5px;background:#100d0a}
+.pan>h4{margin:0;padding:9px 14px;font-size:16px;color:var(--gold2);background:linear-gradient(#2c2115,#17120c);border-bottom:1px solid var(--line);border-radius:5px 5px 0 0}
+.pan .sub{margin:0;padding:9px 14px 0;font-size:14px;color:var(--mute);max-width:none}
+.pan .gh{margin:14px 14px 2px;font:700 14px "Source Sans 3",sans-serif;color:var(--mute);display:flex;align-items:center;gap:8px}
+.pan .gh img{width:26px;height:26px;object-fit:contain}
+
+/* gem rows */
+.gem{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 14px;padding:12px 14px;border-top:1px solid var(--line)}
+.pan>h4+.gem,.gh+.gem,.sub+.gem{border-top:0}
+.gm{display:grid;grid-template-columns:24px 50px minmax(0,1fr);gap:10px;align-items:center;align-self:start}
+.pr{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--bg);font:700 14px/24px Cinzel,serif;text-align:center}
+.pr.no{background:none;border:1px solid var(--line);color:var(--mute);line-height:22px}
+.gm img{width:50px;height:50px;display:block;border-radius:50%;border:2px solid #6b5536;background:#000;object-fit:cover}
+.gm .nm{font-weight:700;font-size:17px;line-height:1.2}
+.gm small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.sups{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,112px));gap:6px;margin:0;padding:0;list-style:none}
+.sup{text-align:center;line-height:1.2;font-size:14px}
+.sup a{display:block;text-decoration:none;font-weight:600}
+.sup img{width:38px;height:38px;display:block;margin:0 auto 4px;border-radius:50%;border:1px solid #1f6a63;background:#000;object-fit:cover}
+.sup small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sup.lock img{border-style:dashed;border-color:var(--mute);filter:saturate(.35) brightness(.75)}
+.sup.lock a{color:var(--mute)}
+.sup.none{grid-column:1/-1;text-align:left;color:var(--mute);align-self:center}
+.gem .gn{grid-column:2;margin:0;font-size:14.5px;color:var(--mute);max-width:none}
+
+/* guaranteed gems */
+.dr{display:grid;grid-template-columns:20px 34px minmax(0,1fr);gap:8px;padding:7px 14px;align-items:center;line-height:1.3}
+.dr input{width:18px;height:18px;margin:0;accent-color:var(--gold);cursor:pointer}
+.dr img{width:34px;height:34px;border-radius:50%;background:#000;object-fit:cover}
+.dr .w{font-weight:600}
+.dr .w i{font-style:normal;font-weight:400;color:var(--mute)}
+.dr small{display:block;font-size:14px;color:var(--mute)}
+.dr small b{color:var(--ink);font-weight:600}
+.dr.hot{background:linear-gradient(90deg,#c9a86a1f,transparent);box-shadow:inset 3px 0 0 var(--gold)}
+.dr:has(input:checked) img,.dr:has(input:checked)>div{opacity:.4}
+.dr .gd{font-size:12.5px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--mute)}
+.dr .kp{color:var(--warn)}
+.pan .foot{margin:10px 0 0;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px;max-width:none}
+.pan .foot+.foot{margin:0}
+.ord{list-style:none;margin:0;padding:6px 0}
+.ord li{display:grid;grid-template-columns:24px 40px minmax(0,1fr);gap:10px;padding:8px 14px;align-items:center;line-height:1.3;font-size:15px}
+.ord img{width:40px;height:40px;border-radius:50%}
+.ord small{display:block;color:var(--mute);font-size:14px}
+
 /* gear doll */
-.doll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"wpn helm amul ring1" "wpn body belt ring2" "glov boot fl ch";gap:8px}
-.slot{position:relative;border:1px solid #5a4630;border-radius:3px;background:linear-gradient(#141009,#0c0a07);padding:9px 11px;min-height:86px;cursor:default;outline:none}
-.slot .sn{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.slot .it{font-weight:700;line-height:1.3;margin-top:2px}
-.slot .it.u{color:var(--uq)}.slot .it.r{color:#e9d46e}.slot .it.m{color:#8888ff}.slot .it.n{color:#c8c8c8}
-.slot .mods{display:none;position:absolute;z-index:30;left:0;top:calc(100% + 4px);width:max(100%,280px);background:#070605f5;border:1px solid #5a4630;box-shadow:0 10px 30px #000c;padding:9px 12px;font-size:14px;color:#8f8fff}
-.slot .mods div{margin:2px 0}
-.slot .mods .h{color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
-.slot:hover .mods,.slot:focus .mods,.slot:focus-within .mods{display:block}
-.slot:hover,.slot:focus{border-color:var(--gold)}
-.slot .hint{font-size:12.5px;color:var(--mute);margin-top:3px}
+.dollw{--u:min(42px,calc((100vw - 110px)/8.8));padding:14px;display:grid;gap:10px;justify-items:center}
+.doll{display:grid;grid-template-columns:repeat(8,var(--u));grid-template-rows:repeat(6,var(--u));gap:4px}
+.belt2{display:flex;gap:4px;justify-content:center}
+.belt2 .slot{width:var(--u);height:calc(var(--u)*1.9)}
+.slot{border:1px solid #5a4630;border-radius:3px;background:radial-gradient(circle at 50% 55%,#2b241b,#0c0a07 75%);padding:3px;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.slot img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+.slot:hover,.slot:focus-visible{border-color:var(--gold2);box-shadow:0 0 10px #d4ae6459;outline:none}
+.slot.ghost{opacity:.28;cursor:default;box-shadow:none;border-color:var(--line)}
+.gl{margin:0;padding:0 14px 14px;font-size:14.5px;display:grid;gap:6px;list-style:none}
+.gl b{color:var(--gold2)}
+
+/* passive tree */
+.tree{display:block;width:100%;height:auto;max-height:520px;background:radial-gradient(circle,#1a1510,#0a0806)}
+.tree .ce{stroke:#2a231b}.tree .cn{fill:#2a231b}
+.tree .e{stroke:#7d6439}.tree .e.new{stroke:var(--gold2)}
+.tree .nd{fill:#5b4a2c;stroke:#0a0806;cursor:help}.tree .nd.new{fill:var(--gold2)}
+.tree .nd.k{fill:#8a6d3a}.tree .nd.k.new{fill:var(--blood);stroke:var(--gold2)}
+.tree .nd.s{fill:var(--gem)}
+.tree text{fill:var(--mute);paint-order:stroke;stroke:#0a0806;stroke-linejoin:round;font-family:"Source Sans 3",sans-serif;font-weight:600;pointer-events:none}
+.tree text.new{fill:#fff3d8}
+.ntb{margin:0;padding:10px 14px 12px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:14.5px;line-height:1.35}
+.ntb li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px}
+.ntb .p{color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ntb small{display:block;font-size:14px;color:var(--mute)}
+
 .uq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.uq .box{margin:0;padding:11px 14px}
-.uq .box p{font-size:14.5px;margin:4px 0 0}
-.uq .box .when{font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.uq .box{margin:0;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.uq .box>img{width:52px;height:72px;object-fit:contain}
+.uq .box.noimg{grid-template-columns:minmax(0,1fr)}
+.uq p{font-size:14.5px;margin:3px 0 0}
+.uq .when{font-size:13.5px;color:var(--mute)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#0008;border:1px solid var(--line);border-radius:3px;padding:1px 6px;overflow-wrap:anywhere}
+
 .t{color:#efe4cc;text-decoration:underline dotted color-mix(in srgb,var(--gold) 70%,transparent);text-underline-offset:3px;cursor:help}
 .t.g{color:var(--gem)}.t.u{color:var(--uq)}
-.t.k{color:inherit;text-decoration-color:color-mix(in srgb,var(--gold) 50%,transparent)}
-.faq details{border:1px solid var(--line);border-radius:4px;background:var(--bg2);margin:0 0 8px}
-.faq summary{cursor:pointer;padding:11px 16px;font-weight:700;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"+";display:inline-block;width:18px;color:var(--gold)}
-.faq details[open] summary::before{content:"−"}
-.faq details>div{padding:0 16px 12px 34px;font-size:15.5px}
-.faq details>div p{margin:0 0 8px}
-.chk{counter-reset:c;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
-.chk li{counter-increment:c;position:relative;padding:8px 12px 8px 42px;border:1px solid var(--line);border-radius:4px;background:var(--bg2);font-size:15px}
-.chk li::before{content:counter(c);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--bg);font:700 13px/22px Cinzel,serif;text-align:center}
-/* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-.fields label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
-.fields input,.fields select{background:var(--bg);border:1px solid #5a4630;border-radius:3px;padding:7px 9px;min-height:40px;color:var(--ink);font-size:16px;width:100%}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.presets button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;font-size:14px}
-.presets button:hover,.presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
-.out{border:1px solid #6b5536;border-radius:3px;background:#0006;padding:14px 16px}
-.out .big{font:700 clamp(24px,3vw,32px)/1.1 Cinzel,Forum,serif}
-.out .big.ok{color:var(--ok)}.out .big.bad{color:var(--was)}
-.out .sub{color:var(--mute);font-size:14.5px;margin:4px 0 12px}
-.bars{display:grid;gap:7px}
-.barr{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
-.barr .tr{height:14px;background:#ffffff0d;border-radius:2px;overflow:hidden}
-.barr .fl{display:block;height:100%;border-radius:2px}
-.barr .vv{text-align:right;font-variant-numeric:tabular-nums}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:30px}
+.t.k{color:inherit}
+.gm a.t,.sup a.t,.dr a.t,.ord a.t{text-decoration:none}
+.gm a.t:hover .nm,.sup a.t:hover,.dr a.t:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-top:18px;padding-bottom:28px}
 footer a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
 /* hover card */
 #card{position:fixed;z-index:60;width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;display:none;background:#070605f2;border:1px solid #5a4630;box-shadow:0 10px 30px #000c;font-size:14.5px;line-height:1.4;text-align:center;scrollbar-width:thin}
 .ih{padding:8px 12px 7px;border-bottom:1px solid #5a4630;background:linear-gradient(#2c2014,#140f0a)}
@@ -171,6 +180,7 @@ footer a{color:var(--ink)}
 .ic-i .ih{background:linear-gradient(#26231f,#12110f)}.ic-i .in,.ic-i .ib{color:#e8e4dc}
 .ic-k .ih{background:linear-gradient(#272019,#120e0a)}.ic-k .in{color:var(--gold2)}.ic-k .ib{color:var(--mute);font-family:"Source Sans 3",sans-serif;font-size:13.5px}
 .kd{padding:10px 14px 8px;text-align:left;color:#d8d0c0}
+.kd p{margin:0 0 6px}.kd ul{margin:0;padding-left:18px}
 .ibody{padding:8px 14px 6px}
 .ibody .st{margin:8px -14px 6px;padding:2px 0;background:linear-gradient(90deg,transparent,#2a3a39,transparent);color:#b8c9c6;font-family:Cinzel,Forum,serif;font-size:13px}
 .ln{margin:1px 0}
@@ -185,318 +195,305 @@ footer a{color:var(--ink)}
 .ich p{margin:0 0 6px;font-size:14px}
 .ich ul{margin:0 0 6px;padding-left:16px;font-size:14px}
 .ich .was{color:var(--was)}
-.ifoot{border-top:1px solid #2c241b;padding:6px 14px 8px;font-size:12.5px;color:var(--mute);text-align:left}
+.ifoot{border-top:1px solid #2c241b;padding:6px 14px 8px;font-size:13px;color:var(--mute);text-align:left}
 .ifoot a{color:var(--gold2)}
-@media(max-width:1000px){.grid3,.uq{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.hg,.grid2,.pc,.chk{grid-template-columns:minmax(0,1fr)}.gs{grid-template-columns:minmax(0,1fr)}.gs .why{grid-column:1}.doll{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"wpn helm" "body glov" "boot belt" "amul ring1" "ring2 fl" "ch ch"}}
-@media(max-width:560px){.grid3,.uq,.fields{grid-template-columns:minmax(0,1fr)}.facts-box dl{grid-template-columns:minmax(0,1fr)}.barr{grid-template-columns:90px minmax(0,1fr) 60px}.slot .mods{width:100%}}
+
+@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{display:contents}.cols>div:last-child>.pan:first-child{order:1}.cols>div:first-child>.pan:last-child{order:2}.cols>div:last-child>.pan:last-child{order:3}.uq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hg,.grid2{grid-template-columns:minmax(0,1fr)}.gem{grid-template-columns:minmax(0,1fr)}.gem .gn{grid-column:1}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.acts button{border-radius:5px;border-bottom-color:var(--line)}.acts button[aria-selected=true]{border-bottom-color:var(--gold)}.act{border-radius:6px;margin-top:8px;padding:16px 12px}.rotrow{grid-template-columns:minmax(0,1fr)}.ntb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.uq{grid-template-columns:minmax(0,1fr)}.sups{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.facts-box dl{grid-template-columns:96px minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="top band">
- <div class="wrap">
-  <div class="hg">
-   <div>
-    <p class="crumb">Path of Exile 2 · 1.0.0 · гайд на билд</p>
-    <h1>Циклон Дуэлянт: Blood Stance</h1>
-    <p class="lead">Двуручный меч, кровавый Циклон, Master-at-Arms. Циклон из Blood Stance 6 секунд выпускает кровавые волны: 115–218% урона оружия раз в 0,62 с, каждая накладывает кровотечение. Весь билд держит Циклон в этом состоянии.</p>
-   </div>
-   <div class="facts-box">
-    <h3>Коротко о билде</h3>
-    <dl>
-     <dt>Умение</dt><dd>[[Cyclone]], на боссах ещё [[Worldcutter]]</dd>
-     <dt>Оружие</dt><dd>до 22 уровня любой сильный меч, потом двуручный</dd>
-     <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
-     <dt>Заряды</dt><dd>[[Rending Dash]] (14), [[Blood Rage]] (22), [[Combat Frenzy]] (26)</dd>
-     <dt>Восхождение</dt><dd>Master-at-Arms</dd>
-    </dl>
-    <p class="status">Обновлено 11 декабря по данным релиза: патчноуты, дерево GGG и карточки poe2db. В игре ещё не проверено. Метки: <span class="tg f">Факт</span> — текст игры, <span class="tg c">Расчёт</span> — наша арифметика, <span class="tg g">Догадка</span> — проверить в игре.</p>
-   </div>
+ <div class="wrap hg">
+  <div>
+   <p class="crumb">Path of Exile 2 · 1.0.0 · Дуэлянт, Master-at-Arms</p>
+   <h1>Кровавый Циклон</h1>
+   <p class="lead">Двуручный меч и [[Cyclone]] из {{Blood_Stance}}: 6 секунд он выпускает кровавые волны, каждая вешает кровотечение. Ниже билд по актам: какие камни вы точно получите, что из них резать и куда вставлять.</p>
+   <div class="btns"><a class="btn" href="cyclone-duelist.build" download>Скачать билд для игры</a><a href="#import">как подключить</a></div>
   </div>
-  <div class="orn"></div>
+  <div class="facts-box">
+   <dl>
+    <dt>Урон</dt><dd>[[Cyclone]], на боссах ещё [[Worldcutter]]</dd>
+    <dt>До 22 уровня</dt><dd>[[Charged Slash]], молния</dd>
+    <dt>Оружие</dt><dd>с 22 уровня двуручный меч</dd>
+    <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
+    <dt>Заряды</dt><dd>[[Rending Dash]], [[Blood Rage]], с Акта 3 [[Combat Frenzy]]</dd>
+   </dl>
+  </div>
  </div>
 </header>
 
 <nav class="bar band" aria-label="Разделы">
  <div class="wrap" id="nav">
+  <a href="#acts">Билд по актам</a>
   <a href="#stance">Кровавый Циклон</a>
-  <a href="#play">Ротация</a>
-  <a href="#leveling">Левелинг</a>
-  <a href="#supports">Саппорты</a>
-  <a href="#asc">Восхождение и дерево</a>
-  <a href="#gear">Шмот</a>
+  <a href="#asc">Восхождение</a>
+  <a href="#swords">Мечи и уники</a>
   <a href="#mana">Мана</a>
+  <a href="#import">Импорт в игру</a>
  </div>
 </nav>
 
 <main class="band"><div class="wrap" id="main">
 
-<!-- ============ STANCE ============ -->
-<section id="stance">
- <div class="sh"><span class="no">1</span><h2>Как сделать Циклон кровавым</h2></div>
- <p>Есть три способа. Первый работает с первого уровня, остальные добавляются позже и экономят заряды. <span class="tg f">Факт</span></p>
- <div class="scroll"><table class="tbl">
-  <thead><tr><th>Способ</th><th>Что сделать</th><th>С какого уровня</th></tr></thead>
-  <tbody>
-   <tr><td><b>1. {{Blood_Stance}}</b></td><td>[[Bloodied Blade]] тратит Frenzy Charge <b>или</b> бьёт парированного врага. Клавишу держать: вы в стойке. Затем Циклон.</td><td>1</td></tr>
-   <tr><td><b>2. {{Blood_Ground}}</b></td><td>Провести Циклон по кровавой земле. Её на 8 с оставляет [[Worldcutter]] из Blood Stance.</td><td>41</td></tr>
-   <tr><td><b>3. {{Blood-Soaked}}</b></td><td>Бафф, с которым Циклон ведёт себя так, будто вы в стойке. Его даёт [[Blood Reave]] на [[Rending Dash]] за убийство кровоточащего врага, а [[Hiltless]] даёт постоянно.</td><td>27 с Hiltless, иначе предметы 45 уровня</td></tr>
-  </tbody>
- </table></div>
-
- <h3>Как встать в стойку</h3>
- <div class="rot">
-  <div class="step"><b>1</b>Есть Frenzy Charge или враг парирован</div><span class="arrow">→</span>
-  <div class="step"><b>2</b>[[Bloodied Blade]] рядом с врагами</div><span class="arrow">→</span>
-  <div class="step"><b>3</b>Не отпускать клавишу: появился бафф «Blood Stance»</div><span class="arrow">→</span>
-  <div class="step"><b>4</b>[[Cyclone]]: 6 с волн</div>
- </div>
- <p class="note">Без заряда и парирования будет обычная {{Ready_Stance}}, Циклону она ничего не даёт. Стойку не сбивают [[Rending Dash]] и боевые кличи.</p>
-
- <h3>Откуда Frenzy Charge</h3>
- <div class="scroll"><table class="tbl">
-  <thead><tr><th>Источник</th><th>Сколько</th><th>Ур.</th></tr></thead>
-  <tbody>
-   <tr><td>[[Engage]] по парированному врагу</td><td>1 заряд. Нужен, только если хотите кровь раньше 22 уровня. {{Parry}} даёт второй меч в левой руке или двуручная база [[Flourished Longsword]].</td><td>1</td></tr>
-   <tr><td><b>[[Rending Dash]]</b></td><td>За каждого убитого рывком: обычный и магический — 1, редкий — 2, уникальный — 3. Добивает раненых (Culling Strike). Главный источник на картах.</td><td>14</td></tr>
-   <tr><td><b>[[Blood Rage]]</b></td><td>Тратит всю ярость: 5% шанса за единицу. 30 ярости = 1 заряд точно + 50% на второй. Перезарядка 9,3–8 с. Главный источник на боссах.</td><td>22</td></tr>
-   <tr><td><b>[[Combat Frenzy]]</b></td><td>Бафф за 30 духа, кнопку жать не надо: 1 заряд раз в 6–7 с, когда вы кого-то пините. Пинят взрывы [[Herald of Blood]] с саппортом [[Pin]]. На картах с ним и рывком Blood Rage обычно не нужен.</td><td>26</td></tr>
-   <tr><td>Нода Defensive Styles</td><td>1 заряд за отклонённый удар, если 4 с не было других отклонений.</td><td>Восхождение</td></tr>
-  </tbody>
- </table></div>
+<section id="acts">
+ <div class="acts" role="tablist" aria-label="Этап" id="tabs"></div>
+ <div id="panes"></div>
 </section>
 
-<!-- ============ ROTATION ============ -->
-<section id="play">
- <div class="sh"><span class="no">2</span><h2>Ротация</h2></div>
- <h4 style="margin-top:0">Карты</h4>
- <div class="rot">
-  <div class="step"><b>1</b>[[Bloodied Blade]] (держать) → Blood Stance</div><span class="arrow">→</span>
-  <div class="step"><b>2</b>[[Cyclone]] ~6 с по пачке</div><span class="arrow">→</span>
-  <div class="step"><b>3</b>[[Rending Dash]] по раненым: убийства дают Frenzy Charge</div><span class="arrow">→</span>
-  <div class="step"><b>4</b>Следующая пачка: снова с шага 1</div>
+<section id="stance">
+ <h2>Как сделать Циклон кровавым</h2>
+ <ol class="rot">
+  <li><span>Есть Frenzy Charge или враг парирован</span></li>
+  <li><span>[[Bloodied Blade]] рядом с врагами</span></li>
+  <li><span>Держать клавишу: появился бафф Blood Stance</span></li>
+  <li><span>[[Cyclone]]: 6 с волн</span></li>
+ </ol>
+ <p class="note">Без заряда и парирования будет обычная {{Ready_Stance}}, Циклону она ничего не даёт. Стойку не сбивают [[Rending Dash]] и боевые кличи.</p>
+ <div class="grid2">
+  <div>
+   <h3>Три способа</h3>
+   <div class="scroll"><table class="tbl">
+    <thead><tr><th>Способ</th><th>Что сделать</th><th>Когда</th></tr></thead>
+    <tbody>
+     <tr><td><b>{{Blood_Stance}}</b></td><td>[[Bloodied Blade]] тратит Frenzy Charge или бьёт парированного врага. Клавишу держать.</td><td>всегда</td></tr>
+     <tr><td><b>{{Blood_Ground}}</b></td><td>Провести Циклон по кровавой земле. Её на 8 с оставляет [[Worldcutter]] из Blood Stance.</td><td>с 41 уровня</td></tr>
+     <tr><td><b>{{Blood-Soaked}}</b></td><td>[[Blood Reave]] на [[Rending Dash]]: убейте рывком кровоточащего врага. С [[Hiltless]] этот бафф постоянный.</td><td>Акт 4, с Hiltless — 27 уровень</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div>
+   <h3>Откуда Frenzy Charge</h3>
+   <div class="scroll"><table class="tbl">
+    <thead><tr><th>Источник</th><th>Сколько</th><th>Когда</th></tr></thead>
+    <tbody>
+     <tr><td><b>[[Rending Dash]]</b></td><td>За каждого убитого рывком: обычный и магический — 1, редкий — 2, уникальный — 3.</td><td>14 ур.</td></tr>
+     <tr><td><b>[[Blood Rage]]</b></td><td>Тратит всю ярость. 30 ярости — 1 заряд точно и 50% на второй. Перезарядка 9,3–8 с.</td><td>22 ур.</td></tr>
+     <tr><td><b>[[Combat Frenzy]]</b></td><td>Сам даёт 1 заряд раз в 7 с, когда вы кого-то пините. Пинят взрывы [[Herald of Blood]] с саппортом [[Pin]].</td><td>Акт 3</td></tr>
+     <tr><td>{{Parry}}</td><td>Парированный враг заменяет заряд. Есть у двух мечей и у [[Flourished Longsword]].</td><td>1 ур.</td></tr>
+     <tr><td>Defensive Styles</td><td>1 заряд за отклонённый удар, если 4 с не было других отклонений.</td><td>карты</td></tr>
+    </tbody>
+   </table></div>
+  </div>
  </div>
- <p class="note">С [[Blood Reave]] на рывке шаг 1 не нужен: убили рывком кровоточащего врага → сразу [[Cyclone]]. Заряды остаются в запасе.</p>
- <h4>Босс</h4>
- <div class="rot">
-  <div class="step"><b>1</b>[[Bloodhound's Mark]] и [[Blade Conduit]]: метка и шок</div><span class="arrow">→</span>
-  <div class="step"><b>2</b>[[Cyclone]] ~3 с: копим ярость</div><span class="arrow">→</span>
-  <div class="step"><b>3</b>[[Blood Rage]] → заряд</div><span class="arrow">→</span>
-  <div class="step"><b>4</b>[[Bloodied Blade]], держать → Blood Stance</div><span class="arrow">→</span>
-  <div class="step"><b>5</b>[[Worldcutter]] в босса: урон + кровавая земля на 8 с</div><span class="arrow">→</span>
-  <div class="step"><b>6</b>[[Cyclone]] по этой земле</div>
- </div>
+ <h3>Босс</h3>
  <ul class="l">
-  <li>До 41 уровня шаг 5 пропускаем. С ним одного заряда хватает до ~14 с волн вместо 6. <span class="tg c">Расчёт</span></li>
-  <li>[[Blade Conduit]] повторять раз в ~8 с: шок — это +20% урона по боссу, и от кровотечения тоже.</li>
-  <li>Метка превращает кровопотерю в тяжёлое оглушение. Оглушили босса: он ничего не делает, метка взрывается, а вы бьёте. Pin на боссе не нужен.</li>
+  <li>С [[Worldcutter]] одного заряда хватает до ~14 с волн вместо 6: 6 с из стойки и 8 с по кровавой земле. <span class="tg c">Расчёт</span></li>
+  <li>[[Blade Conduit]] повторяйте раз в ~8 с: шок — это +20% урона по боссу, и от кровотечения тоже.</li>
+  <li>[[Bloodhound's Mark]] превращает кровопотерю в тяжёлое оглушение. Оглушили — метка взрывается, а босс стоит.</li>
  </ul>
 </section>
 
-<!-- ============ LEVELING ============ -->
-<section id="leveling">
- <div class="sh"><span class="no">3</span><h2>Левелинг</h2></div>
- <div class="scroll"><table class="tbl">
-  <thead><tr><th class="n">Ур.</th><th>Получить</th><th>Что делать</th></tr></thead>
-  <tbody>
-   <tr><td class="n">1</td><td>[[Bloodied Blade]]</td><td>Нужен, чтобы вставать в стойку: ударить и держать клавишу.</td></tr>
-   <tr><td class="n">1–2</td><td><b>[[Charged Slash]]</b></td><td>Главный урон до Циклона. Из стойки выпускает 5 цепных молний. Хватает обычной Ready Stance, заряды не нужны.</td></tr>
-   <tr><td class="n">6</td><td>[[Earthrend]]</td><td>По желанию: ставит клинки, Charged Slash их заряжает, и они сами бьют молнией.</td></tr>
-   <tr><td class="n">10</td><td><b>[[Herald of Ash]]</b></td><td>Как только есть 30 духа. Сильный добивающий удар поджигает соседей. Кровь для него не нужна.</td></tr>
-   <tr><td class="n">14</td><td><b>[[Rending Dash]]</b></td><td>Перемещение. Убийства рывком дают Frenzy Charge.</td></tr>
-   <tr><td class="n">22</td><td><b>[[Cyclone]]</b> и <b>[[Blood Rage]]</b></td><td>Два камня 7 уровня. Взять двуручный меч, убрать Charged Slash и Earthrend.</td></tr>
-   <tr><td class="n">22</td><td><b>[[Herald of Blood]]</b></td><td>Заменить им Herald of Ash: теперь кровотечение есть на каждой пачке.</td></tr>
-   <tr><td class="n">26</td><td><b>[[Combat Frenzy]]</b></td><td>Когда есть 60 духа вместе с Herald of Blood. В Herald вставить [[Pin]].</td></tr>
-   <tr><td class="n">27</td><td>[[Hiltless]]</td><td>Если выпал: Циклон кровавый без стойки.</td></tr>
-   <tr><td class="n">31</td><td>[[Blade Conduit]], [[Bloodhound's Mark]]</td><td>Только для боссов. Метке нужно 57 ловкости.</td></tr>
-   <tr><td class="n">41</td><td>[[Worldcutter]]</td><td>Боссы и кровавая земля.</td></tr>
-  </tbody>
- </table></div>
- <p class="note" style="margin-top:10px"><b>До 22 уровня играем молнией, а не кровью.</b> Пачка: [[Bloodied Blade]], клавишу держать → [[Charged Slash]]. Одна цель: просто Charged Slash, он её шокирует. Blood Stance начинается с Циклона.</p>
- <h3>Какие камни качать первыми</h3>
+<section id="asc">
+ <h2>Восхождение: Master-at-Arms</h2>
  <ol class="l">
-  <li>[[Cyclone]] (до 22 — [[Charged Slash]]).</li>
-  <li>[[Worldcutter]], когда появится.</li>
-  <li>[[Herald of Blood]]: сильнее кровотечение.</li>
-  <li>[[Bloodied Blade]]: больше Guard от [[Defensive Stance]].</li>
-  <li>[[Blood Rage]] и [[Rending Dash]] — в последнюю очередь: уровень почти только сокращает перезарядку.</li>
-  <li>[[Combat Frenzy]], [[Blade Conduit]], [[Bloodhound's Mark]] не качать: нужный эффект от уровня почти не растёт, а ловкости просят до 157.</li>
+  <li><b>Formative Years → Blood of the Arena</b> (Акт 2). 20% физ. урона становится кровопотерей, от неё лечитесь.</li>
+  <li><b>Manifold Master → Determination</b> на основной набор оружия (Акт 3). Вампирский буст раз в 6 с и Intimidate за убийство. 6 очков дерева станут очками набора: вложите их в тот же набор.</li>
+  <li><b>Traditions of Combat → Vaal Artefacts</b> (перед картами). 10% шанс усугубить кровотечение: оно бьёт вдвое сильнее. Умираете — возьмите <b>Karui</b>: +200 здоровья и Guard от флакона маны.</li>
+  <li><b>Defensive Styles → Deflect + Frenzy Charge</b> (карты). После неё не берите рейтинг дефлекта ни на дереве, ни на вещах: частые отклонения не дают получать заряд.</li>
  </ol>
 </section>
 
-<!-- ============ SUPPORTS ============ -->
-<section id="supports">
- <div class="sh"><span class="no">4</span><h2>Саппорты: что вставлять по порядку</h2></div>
- <p class="note">УП — уровень предметов, с которого выпадает камень поддержки. Без пометки — с самого начала.</p>
+<section id="swords">
+ <h2>Мечи и уники</h2>
  <div class="grid2">
-  <div class="box">
-   <h4 style="margin-top:0">[[Cyclone]]</h4>
-   <ol class="l">
-    <li>[[Vampirism]]: раз в 6 с удар наносит на 30% больше физ. урона и возвращает 30% здоровьем. Держится ли буст весь спин — проверить. <span class="tg g">Догадка</span></li>
-    <li>[[Brutality I]] → [[Brutality II]] (УП 16).</li>
-    <li>[[Bloodthirst]] (УП 16): 6 ярости за удар по кровоточащим, топливо для Blood Rage.</li>
-    <li>[[Heavy Swing]] (УП 45): +35% физ. урона и Циклон дешевле.</li>
-    <li>[[Burgeon I]] → [[Burgeon II]] (УП 45): до 40% больше урона, пока крутитесь.</li>
-   </ol>
-   <p class="note">После ноды Determination [[Vampirism]] не нужен: буст даёт сама нода. Вместо него [[Close Combat I]] (УП 33) → [[Close Combat II]] (УП 55). Не хватает маны: вместо Burgeon — [[Efficiency II]] или [[Mana Leech]].</p>
-  </div>
-  <div class="box">
-   <h4 style="margin-top:0">Остальные</h4>
-   <ul class="l">
-    <li><b>[[Bloodied Blade]]:</b> 1. [[Defensive Stance]] (УП 16) — Guard при входе в стойку. 2. [[Cleaving Stance]] (УП 33) — Циклон из стойки на 25% шире.</li>
-    <li><b>[[Rending Dash]]:</b> 1. [[Magnified Area I]]. 2. [[Blood Reave]] (УП 45).</li>
-    <li><b>[[Herald of Blood]]:</b> 1. [[Pin]]. 2. [[Stun I]] (УП 16) → [[Stun II]] (УП 45): бонусы к оглушению ускоряют Pin. 3. [[Breaking Pin]] — ломает броню запиненных.</li>
-    <li><b>[[Combat Frenzy]]:</b> 1. [[Charge Profusion I]].</li>
-    <li><b>[[Blood Rage]]:</b> 1. [[Charge Profusion I]] — 30% шанс на лишний заряд. 2. [[Cooldown Recovery I]] (УП 33).</li>
-    <li><b>[[Worldcutter]]:</b> 1. [[Brutality II]]. 2. [[Heavy Swing]]. 3. [[Stun II]] — быстрее оглушить босса.</li>
-    <li><b>[[Blade Conduit]], [[Bloodhound's Mark]]:</b> без поддержек.</li>
-    <li><b>До 22 уровня, [[Charged Slash]]:</b> 1. [[Lightning Attunement]]. 2. [[Rapid Attacks I]]. 3. [[Elemental Armament I]].</li>
-    <li><b>До 22 уровня, [[Bloodied Blade]]:</b> [[Rapid Attacks I]] — быстрее встать в стойку.</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<!-- ============ ASCENDANCY + TREE ============ -->
-<section id="asc">
- <div class="sh"><span class="no">5</span><h2>Восхождение и дерево по порядку</h2></div>
- <div class="grid2" style="align-items:start">
-  <div class="box">
-   <h4 style="margin-top:0">Master-at-Arms (по 2 очка)</h4>
-   <ol class="l">
-    <li><b>Formative Years → Blood of the Arena</b>. 20% физ. урона становится кровопотерей, от неё лечитесь.</li>
-    <li><b>Manifold Master → Determination</b> на основной набор оружия. Вампирский буст раз в 6 с и Intimidate за убийство. 6 очков дерева станут очками набора: вложите их в тот же набор.</li>
-    <li><b>Traditions of Combat → Vaal Artefacts</b>. 10% шанс усугубить кровотечение: оно бьёт вдвое сильнее. Умираете — возьмите <b>Karui</b>: +200 здоровья и Guard от флакона маны.</li>
-    <li><b>Defensive Styles → Deflect + Frenzy Charge</b>.</li>
-   </ol>
-   <p class="note">Из-за последней ноды не берите рейтинг дефлекта ни на дереве, ни на вещах: частые отклонения не дают получать заряд.</p>
-  </div>
-  <div class="box">
-   <h4 style="margin-top:0">Дерево: нотабли по порядку</h4>
-   <div class="scroll"><table class="tbl">
-    <thead><tr><th>Нотабль</th><th>Что даёт</th><th class="n">Очков всего</th></tr></thead>
-    <tbody>
-     <tr><td>Guts and Glory</td><td>урон атак</td><td class="n">5</td></tr>
-     <tr><td>Effortless Grace</td><td>атаки дешевле, порог оглушения</td><td class="n">7</td></tr>
-     <tr><td>Armed to the Teeth</td><td>урон, +15% площади с двуручным</td><td class="n">10</td></tr>
-     <tr><td><b>Slicing Stance</b></td><td>+40% силы кровотечения из стойки</td><td class="n">21</td></tr>
-     <tr><td>Overwhelm</td><td>+25% урона двуручным</td><td class="n">28</td></tr>
-     <tr><td>Hard to Kill</td><td>регенерация, флакон здоровья</td><td class="n">30</td></tr>
-     <tr><td>Bloodletting</td><td>урон по кровоточащим</td><td class="n">35</td></tr>
-     <tr><td>Fortifying Blood</td><td>лич, броня и уклонение</td><td class="n">38</td></tr>
-     <tr><td>Heavy Weaponry</td><td>урон, +15 силы</td><td class="n">42</td></tr>
-     <tr><td><b>Perpetual Motion</b></td><td>Циклон дешевле на мане, 50% избежать оглушения</td><td class="n">50</td></tr>
-     <tr><td><b>Battle Trance</b></td><td>+14 ярости с малыми нодами: Blood Rage даёт 2 заряда точно</td><td class="n">55</td></tr>
-     <tr><td><b>Fearful Paralysis</b></td><td>запинили или оглушили: враг 4 с получает на 10% больше урона и слабее бьёт</td><td class="n">62</td></tr>
-     <tr><td>Initiative</td><td>урон и площадь из стойки</td><td class="n">68</td></tr>
-     <tr><td>Singular Purpose</td><td>+40% урона двуручным</td><td class="n">77</td></tr>
-     <tr><td>Titan's Determination</td><td>порог оглушения</td><td class="n">80</td></tr>
-     <tr><td>Bleeding Out</td><td>кровотечение быстрее</td><td class="n">86</td></tr>
-     <tr><td>Lockdown</td><td>+60% урона по запиненным и оглушённым</td><td class="n">92</td></tr>
-     <tr><td>Champion of Theopolis</td><td>бафф на 8 с при входе в Blood Stance</td><td class="n">98</td></tr>
-     <tr><td>Heavy Blade</td><td>площадь мечей за убийства</td><td class="n">104</td></tr>
-     <tr><td><b>Strike Fast</b></td><td>до +50% силы кровотечения</td><td class="n">115</td></tr>
-    </tbody>
-   </table></div>
-   <p class="note" style="margin-top:10px">Путь проверен по файлу дерева 1.0 и обходит ноды с дефлектом. Ноды атрибутов по дороге берите в Силу и Ловкость: Циклону 20 уровня нужно 86 / 86. Мана кончается раньше 50 очков — Perpetual Motion берите сразу после Overwhelm.</p>
-  </div>
- </div>
-</section>
-
-<!-- ============ GEAR ============ -->
-<section id="gear">
- <div class="sh"><span class="no">6</span><h2>Шмот по этапам</h2></div>
- <div class="tabs" role="tablist" data-group="gr">
-  <button role="tab" aria-selected="true" data-p="gr1">Мечи по уровням</button>
-  <button role="tab" aria-selected="false" data-p="gr2">Кампания (с пола)</button>
-  <button role="tab" aria-selected="false" data-p="gr3">Карты</button>
-  <button role="tab" aria-selected="false" data-p="gr4">Уники</button>
- </div>
- <div class="pane" id="gr1">
   <div class="scroll"><table class="tbl">
-   <thead><tr><th class="n">Ур.</th><th>База</th><th>Зачем</th></tr></thead>
+   <thead><tr><th class="n">Ур.</th><th>Двуручный меч</th><th>Зачем</th></tr></thead>
    <tbody>
-    <tr><td class="n">1–21</td><td>два одноручных или двуручный</td><td>Что даёт больше урона. Два меча ещё дают Parry.</td></tr>
-    <tr><td class="n">9</td><td>[[Vampiric Longsword]]</td><td>Двуручный, 8–12% лича здоровья. Хорош уже с 9 уровня.</td></tr>
-    <tr><td class="n">16</td><td>[[Rippled Longsword]]</td><td>10–15% шанс обновить кровотечение.</td></tr>
-    <tr><td class="n">33</td><td><b>[[Flourished Longsword]]</b></td><td>Двуручный с Parry: стойка и без заряда.</td></tr>
-    <tr><td class="n">37</td><td><b>[[Saw Blade]]</b></td><td>+20–25% площади умениям из стойки.</td></tr>
-    <tr><td class="n">51</td><td>[[Claymore]]</td><td>Добивает боссов (Culling Strike).</td></tr>
-    <tr><td class="n">56</td><td>[[Montante]]</td><td>+15–20% площади атак.</td></tr>
-    <tr><td class="n">73</td><td><b>[[Greatsword]]</b></td><td>Самый крупный удар: лучшее кровотечение и лич.</td></tr>
-    <tr><td class="n">79</td><td><b>[[Balanced Longsword]]</b></td><td>Почти такой же урон, но с Parry.</td></tr>
+    <tr><td class="n">9</td><td>[[Vampiric Longsword]]</td><td>8–12% лича здоровья</td></tr>
+    <tr><td class="n">16</td><td>[[Rippled Longsword]]</td><td>10–15% шанс обновить кровотечение</td></tr>
+    <tr><td class="n">33</td><td><b>[[Flourished Longsword]]</b></td><td>Parry: стойка и без заряда</td></tr>
+    <tr><td class="n">37</td><td><b>[[Saw Blade]]</b></td><td>+20–25% площади умениям из стойки</td></tr>
+    <tr><td class="n">51</td><td>[[Claymore]]</td><td>добивает боссов (Culling Strike)</td></tr>
+    <tr><td class="n">56</td><td>[[Montante]]</td><td>+15–20% площади атак</td></tr>
+    <tr><td class="n">73</td><td><b>[[Greatsword]]</b></td><td>самый крупный удар: кровотечение и лич</td></tr>
+    <tr><td class="n">79</td><td><b>[[Balanced Longsword]]</b></td><td>почти такой же урон, но с Parry</td></tr>
    </tbody>
   </table></div>
-  <p class="note" style="margin-top:10px">На любом мече ищите добавленный и повышенный физический урон. Бонусы к накоплению оглушения или Pin тоже полезны. Скорость атаки нужна меньше: она удорожает Циклон. В гнёзда — [[Mind Rune]].</p>
- </div>
- <div class="pane" id="gr2" hidden>
-  <ul class="l">
-   <li><b>Броня:</b> базы на броню/уклонение. Здоровье, сопротивления, Сила и Ловкость.</li>
-   <li><b>Ботинки:</b> сначала скорость передвижения.</li>
-   <li><b>Перчатки и кольца:</b> добавленный физический урон к атакам, сопротивления, мана.</li>
-   <li><b>Амулет и пояс:</b> здоровье, Сила / Ловкость, мана.</li>
-   <li><b>Флаконы:</b> один здоровья и один маны, менять у торговца на более высокий уровень.</li>
-  </ul>
- </div>
- <div class="pane" id="gr3" hidden>
-  <ul class="l">
-   <li><b>Меч:</b> [[Greatsword]] или [[Balanced Longsword]] с максимальным физическим уроном.</li>
-   <li><b>Шлем, нательник:</b> здоровье, % брони и уклонения, сопротивления до 75%, порог оглушения.</li>
-   <li><b>Перчатки:</b> добавленный физический урон, здоровье, сопротивления.</li>
-   <li><b>Ботинки:</b> 30% скорости передвижения, здоровье, сопротивления.</li>
-   <li><b>Амулет:</b> уровни умений ближнего боя, здоровье, атрибуты.</li>
-   <li><b>Кольца:</b> добавленный физический урон, сопротивления, мана.</li>
-   <li><b>Флакон маны</b> (если взяли Karui): Ultimate, 20% качества, мод на количество восстановления. Guard равен этому количеству.</li>
-  </ul>
- </div>
- <div class="pane" id="gr4" hidden>
-  <p class="note" style="margin-top:0">Не обязательны. Берите, если выпали или дёшево стоят.</p>
-  <div class="uq">
-   <div class="box"><div class="when">ур. 27 · двуручный меч</div>[[Hiltless]]<p>Постоянный Blood-Soaked: Циклон кровавый без стойки и зарядов. Каждая атака бьёт вас на 8% здоровья, нужен лич. Считается ли Циклон одной атакой за канал — проверить. <span class="tg g">Догадка</span></p></div>
-   <div class="box"><div class="when">ур. 1 · одноручный меч</div>[[Redbeak]]<p>Сильный меч на первый акт.</p></div>
-   <div class="box"><div class="when">ур. 1 · нательник</div>[[Bristleboar]]<p>+15–20 к максимуму ярости: больше зарядов от Blood Rage.</p></div>
-   <div class="box"><div class="when">ур. 8 · амулет</div>[[Stone of Lazhwar]]<p>Мана расходуется на 20–30% эффективнее.</p></div>
-   <div class="box"><div class="when">ур. 9 · двуручный меч</div>[[Agnar]]<p>Добавляет холод за уровень персонажа, лич работает и от холода.</p></div>
-   <div class="box"><div class="when">ур. 16 · ботинки</div>[[Darkray Vectors]]<p>+1 к максимуму Frenzy Charge и скорость за каждый заряд.</p></div>
+  <div class="box">
+   <p><b>Что искать на мече:</b> повышенный и добавленный физический урон, потом накопление оглушения (оно же ускоряет Pin).</p>
+   <p>Скорость атаки нужна меньше: она удорожает Циклон. В гнёзда — [[Mind Rune]].</p>
+   <p class="note">Урон меча важнее базы: сильный редкий меч прошлого этапа не меняйте на слабый новый.</p>
   </div>
+ </div>
+ <h3>Уники: если выпали или дёшево стоят</h3>
+ <div class="uq">
+  <div class="box noimg"><div>[[Hiltless]]<div class="when">ур. 27 · двуручный меч</div><p>Циклон кровавый без стойки и зарядов. Каждая атака бьёт вас на 8% здоровья, нужен лич. Считается ли Циклон одной атакой за канал — проверить. <span class="tg g">Догадка</span></p></div></div>
+  <div class="box"><img src="img/redbeak.webp" alt=""><div>[[Redbeak]]<div class="when">ур. 1 · одноручный меч</div><p>Сильный меч на первый акт.</p></div></div>
+  <div class="box"><img src="img/bristleboar.webp" alt=""><div>[[Bristleboar]]<div class="when">ур. 1 · нательник</div><p>+15–20 к максимуму ярости: больше зарядов от Blood Rage.</p></div></div>
+  <div class="box"><img src="img/stone-of-lazhwar.webp" alt=""><div>[[Stone of Lazhwar]]<div class="when">ур. 8 · амулет</div><p>Мана расходуется на 20–30% эффективнее.</p></div></div>
+  <div class="box noimg"><div>[[Agnar]]<div class="when">ур. 9 · двуручный меч</div><p>Добавляет холод за уровень персонажа, лич работает и от холода.</p></div></div>
+  <div class="box"><img src="img/darkray-vectors.webp" alt=""><div>[[Darkray Vectors]]<div class="when">ур. 16 · ботинки</div><p>+1 к максимуму Frenzy Charge и скорость за каждый заряд.</p></div></div>
  </div>
 </section>
 
-<!-- ============ MANA ============ -->
 <section id="mana">
- <div class="sh"><span class="no">7</span><h2>Мана</h2></div>
+ <h2>Мана</h2>
  <ul class="l">
-  <li>Циклон стоит 15,5 маны в секунду на 7 уровне камня и 49,3 на 20-м. Скорость атаки и большинство саппортов делают его дороже. <span class="tg f">Факт</span></li>
-  <li>Что брать по порядку: [[Mind Rune]] в меч → Effortless Grace → Perpetual Motion → [[Mana Leech]] (8% физ. урона) или [[Efficiency II]] (на 40% дешевле).</li>
+  <li>Циклон стоит 15,5 маны в секунду на 7 уровне камня и 49,3 на 20-м. Скорость атаки и большинство саппортов делают его дороже.</li>
+  <li>Не хватает — по порядку: [[Mind Rune]] в меч → нода Effortless Grace → нода Perpetual Motion → [[Mana Leech]] (8% физ. урона) или [[Efficiency II]] (на 40% дешевле) вместо Burgeon.</li>
   <li>На картах не крутитесь между пачками: там нет лича. Для перехода есть [[Rending Dash]].</li>
-  <li>Канал прервался — отпустите клавишу и нажмите снова, сам он не продолжится. <span class="tg f">Факт</span></li>
+  <li>Канал прервался — отпустите клавишу и нажмите снова, сам он не продолжится.</li>
  </ul>
+</section>
+
+<section id="import">
+ <h2>Импорт в игру</h2>
+ <p>Файл для встроенного Build Planner. Игра подсветит ноды дерева, покажет камни, саппорты и вещи для вашего уровня: план разбит по тем же этапам, что и здесь.</p>
+ <p><a class="btn" href="cyclone-duelist.build" download>Скачать cyclone-duelist.build</a></p>
+ <ol class="l">
+  <li>Нажмите <b>Win + R</b>, вставьте путь и нажмите Enter:<br><code>%USERPROFILE%\Documents\My Games\Path of Exile 2\BuildPlanner</code><br>Папки нет — создайте <code>BuildPlanner</code> сами. Если «Документы» у вас в OneDrive, ищите <code>My Games</code> там.</li>
+  <li>Положите туда скачанный <code>cyclone-duelist.build</code>. Расширение должно остаться <code>.build</code>, без <code>.txt</code> или <code>.json</code>.</li>
+  <li>В игре откройте дерево пассивных умений, нажмите синюю иконку Build Planner слева вверху и выберите «Кровавый Циклон». Нет в списке — перезапустите игру.</li>
+ </ol>
+ <p class="note">Файл собран по описанию формата GGG версии 1. В самой игре его ещё не открывали. <span class="tg g">Догадка</span></p>
 </section>
 
 </div></main>
 
 <footer class="band"><div class="wrap">
- <p>Теорикрафт по данным релиза 1.0 — проверяйте в игре. Идеи Determination, Burgeon и Worldcutter на боссах — из гайда Ronarray на Mobalytics. Текст патча © Grinding Gear Games; карточки — <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0). Фанатская страница, не связана с Grinding Gear Games.</p>
+ <p>Теорикрафт по данным релиза 1.0 от 11 декабря 2026, в игре ещё не проверен. Награды квестов и камни — <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0), тайники и боссы — <a href="https://maxroll.gg/poe2/getting-started/act-1-campaign-secrets" target="_blank" rel="noopener">Maxroll</a>, дерево — файл GGG. Идеи Determination, Burgeon и Worldcutter на боссах — из гайда Ronarray на Mobalytics. Тексты игры и иконки © Grinding Gear Games. Фанатская страница, не связана с Grinding Gear Games.</p>
 </div></footer>
 <div id="card" role="tooltip"></div>
 
+<script src="tree.js"></script>
+<script src="acts.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C = {pv: {}, ch: {}, kw: {}, ty: {}, ru: {}, slug: {}};
 const TY = {skill:'Камень умения', support:'Камень поддержки', unique:'Уникальный предмет', item:'Предмет', passive:'Пассивное умение'};
+const A = ACTS, T = TREE;
 
+/* ---------- build by acts ---------- */
+const img = n => 'img/' + n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
+const nb = n => esc(n).replace(/ (I{1,3})$/, '\u00a0$1');
+const pic = n => '<img src="' + img(n) + '" alt="" loading="lazy">';
+const lnk = (n, inner) => '<a class="t n" data-n="' + esc(n) + '" tabindex="0">' + (inner || nb(n)) + '</a>';
+/* Acts 5-6 and maps reuse the previous setup with small changes */
+function setup(a) {
+  if (!a.like) return {gems: a.gems, spirit: a.spirit};
+  const c = JSON.parse(JSON.stringify(setup(A.find(x => x.id === a.like))));
+  for (const n in a.patch || {}) c.gems.find(g => g.n === n).s[4] = a.patch[n].s4;
+  if (a.allOpen) c.gems.concat(c.spirit).forEach(g => g.open = 5);
+  return c;
+}
+function gemRow(g) {
+  const sup = g.s.map(([n, why], i) => '<li class="sup' + (i >= g.open ? ' lock' : '') + '">' + lnk(n, pic(n) + nb(n)) + '<small>' + esc(why) + '</small></li>').join('') || '<li class="sup none">без саппортов</li>';
+  return '<div class="gem"><div class="gm"><span class="pr' + (g.up ? '' : ' no') + '" title="' + (g.up ? 'порядок прокачки' : 'не качать') + '">' + (g.up || '–') + '</span>' +
+    lnk(g.n, pic(g.n)) + '<div>' + lnk(g.n, '<span class="nm">' + esc(g.n) + '</span>') + '<small>' + esc(g.r) + '</small></div></div><ol class="sups">' + sup + '</ol>' + (g.note ? '<p class="gn">' + g.note + '</p>' : '') + '</div>';
+}
+const GR = {skill: ['Камни умений', 'Uncut Skill Gem'], support: ['Камни поддержки', 'Uncut Support Gem'], spirit: ['Камни духа', 'Uncut Spirit Gem'], orb: ['Lesser Jeweller\'s Orb', 'Jeweller\'s Orb']};
+function dropRow(a, k, d, i) {
+  const what = d.text ? d.text : d.up ? '<i>поднять</i> ' + lnk(d.cut) + (typeof d.lv === 'number' ? ' <i>до ' + d.lv + '</i>' : '') : lnk(d.cut) + (d.to ? ' <i>в ' + esc(d.to) + '</i>' : '');
+  return '<div class="dr' + (d.hot ? ' hot' : '') + '"><input type="checkbox" data-c="' + a.id + '-' + k + i + '" aria-label="Получено: ' + esc(d.at) + '">' + (d.text ? pic('Jeweller\'s Orb') : lnk(d.cut, pic(d.cut))) +
+    '<div><div class="w">' + what + (d.keep ? ' <i class="kp">· отложить</i>' : '') + '</div><small>' + (d.lv ? '<b>' + (typeof d.lv === 'number' ? 'ур. ' + d.lv : d.lv) + '</b> · ' : '') + esc(d.at) + (d.note ? ' · ' + esc(d.note) : '') + (d.src === 'g' ? ' <span class="gd">гайд</span>' : '') + '</small></div></div>';
+}
+function dropsHtml(a) {
+  if (a.order) {
+    return '<div class="pan"><h4>' + a.order.title + '</h4><ol class="ord">' + a.order.list.map(([n, t], i) => '<li><span class="pr">' + (i + 1) + '</span>' + pic(n) + '<div>' + lnk(n) + '<small>' + t + '</small></div></li>').join('') + '</ol><p class="foot">' + a.order.no + '</p></div>';
+  }
+  let h = '<div class="pan"><h4>Гарантированные камни</h4><p class="sub">Что из чего резать, сверху вниз. Галочка — уже получили.</p>';
+  for (const k in GR) {
+    const l = a.drops[k]; if (!l) continue;
+    const sure = l.filter(d => d.src).length;
+    h += '<div class="gh">' + pic(GR[k][1]) + GR[k][0] + (sure ? ': ' + sure : '') + '</div>';
+    if (k === 'support' && a.supNone) h += '<p class="sub" style="padding-top:2px">' + a.supNone + '</p>';
+    h += l.map((d, i) => dropRow(a, k, d, i)).join('');
+  }
+  return h + '<p class="foot">' + a.rnd + '</p>' + (a.guess ? '<p class="foot"><span class="tg g">Догадка</span> ' + a.guess + '</p>' : '') + '</div>';
+}
+const AREA = {weapon: '1/1/5/3', helm: '1/4/3/6', body: '3/4/6/6', belt: '6/4/7/6', gloves: '5/1/7/3', boots: '5/7/7/9', ring1: '4/3/5/4', amulet: '3/6/4/7', ring2: '4/6/5/7'};
+function gearHtml(a) {
+  const g = a.gear, slot = (k, st) => '<button type="button" class="t slot" data-s="' + a.id + ':' + k + '" style="' + (st || '') + '" aria-label="' + MODS[k][0] + '">' + pic(g[k][0]) + '</button>';
+  const hints = Object.keys(g).filter(k => g[k][2]).map(k => '<li><b>' + MODS[k][0] + ':</b> ' + esc(g[k][2]) + '</li>').join('');
+  return '<div class="pan"><h4>Вещи</h4><div class="dollw"><div class="doll">' + Object.keys(AREA).map(k => slot(k, 'grid-area:' + AREA[k])).join('') +
+    '<span class="slot ghost" style="grid-area:1/7/5/9" aria-hidden="true">' + pic(g.weapon[0]) + '</span></div><div class="belt2">' + ['life', 'mana', 'charm'].map(k => slot(k)).join('') + '</div></div><ul class="gl">' + hints + '<li class="note">Наведите на вещь: база, уровень и нужные моды.</li></ul></div>';
+}
+function treeHtml(a, prev) {
+  const n = a.tree, R = T.r, nt = [];
+  for (let i = prev + 1; i <= n; i++) if (R[i][2] === 1) nt.push('<li><span class="p">' + i + '</span><div><b>' + esc(R[i][3]) + '</b><small>' + esc(R[i][4]) + '</small></div></li>');
+  return '<div class="pan"><h4>Дерево: ' + (prev ? 'очки ' + (prev + 1) + '–' + n : 'первые ' + n + ' очков') + '</h4><div class="tw" data-n="' + n + '" data-p="' + prev + '"></div><ol class="ntb">' + nt.join('') + '</ol>' + (a.asc ? '<p class="foot">Восхождение. ' + a.asc + '</p>' : '') + '</div>';
+}
+/* tree picture: drawn when the tab is first opened, zoomed to the part that is taken by then */
+function drawTree(w) {
+  if (w.firstChild || !w.clientWidth) return;
+  const n = +w.dataset.n, p = +w.dataset.p, R = T.r, xs = R.slice(0, n + 1).map(r => r[0]), ys = R.slice(0, n + 1).map(r => r[1]);
+  const W = w.clientWidth, H = Math.min(520, Math.max(W * .72, 360)), pad = 55;
+  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const s = Math.max((x1 - x0) / W, (y1 - y0) / H), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  x0 = cx - W * s / 2; y0 = cy - H * s / 2; x1 = x0 + W * s; y1 = y0 + H * s;
+  const inV = q => q[0] > x0 - 60 && q[0] < x1 + 60 && q[1] > y0 - 60 && q[1] < y1 + 60;
+  const z = Math.min(1.5, 1 / s), px = v => (v * s).toFixed(1), at = i => i < 0 ? R[-1 - i] : T.c[i];
+  let h = '<svg class="tree" viewBox="' + [x0, y0, W * s, H * s].map(v => v.toFixed(1)).join(' ') + '" role="img" aria-label="Путь по дереву до ' + n + ' очков">';
+  const line = (q, r, c, wd) => '<line class="' + c + '" x1="' + q[0] + '" y1="' + q[1] + '" x2="' + r[0] + '" y2="' + r[1] + '" stroke-width="' + px(wd) + '"/>';
+  T.d.forEach(([i, j]) => { const q = at(i), r = at(j); if (inV(q) && inV(r)) h += line(q, r, 'ce', 1.4); });
+  T.c.forEach(q => { if (inV(q)) h += '<circle class="cn" cx="' + q[0] + '" cy="' + q[1] + '" r="' + px(q[2] ? 6 * z : 3.2 * z) + '"/>'; });
+  T.e.forEach(([i, j]) => { const m = Math.max(i, j); if (m <= n) h += line(R[i], R[j], 'e' + (m > p ? ' new' : ''), m > p ? 3 : 2.4); });
+  for (let i = 0; i <= n; i++) {
+    const q = R[i], k = q[2] === 1;
+    h += '<circle class="t nd' + (q[2] === 3 ? ' s' : k ? ' k' : '') + (i > p ? ' new' : '') + '" data-t="' + i + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + px(q[2] === 3 ? 9 : k ? 8.5 : 5) + '" stroke-width="' + px(1.4) + '"/>';
+  }
+  /* each label takes the side that covers the fewest nodes and other labels */
+  let tx = ''; const used = [];
+  for (let i = n; i > 0; i--) {
+    const q = R[i], nw = i > p; if (q[2] !== 1) continue;
+    const f = (nw ? 14 : 12.5) * s, tw = q[3].length * f * .52, o = 13 * s;
+    const opt = [['start', q[0] + o, q[1] + f * .35, q[0] + o], ['end', q[0] - o, q[1] + f * .35, q[0] - o - tw], ['middle', q[0], q[1] - o, q[0] - tw / 2], ['middle', q[0], q[1] + o + f * .8, q[0] - tw / 2]].map(([an, x, y, l], j) => {
+      const b = [l, y - f * .85, l + tw, y + f * .25]; let c = j * .1;
+      if (b[0] < x0 || b[2] > x1 || b[1] < y0 || b[3] > y1) c += 50;
+      for (let m = 0; m <= n; m++) if (m !== i && R[m][0] > b[0] - 5 * s && R[m][0] < b[2] + 5 * s && R[m][1] > b[1] - 5 * s && R[m][1] < b[3] + 5 * s) c += 2;
+      used.forEach(u => { if (u[0] < b[2] && u[2] > b[0] && u[1] < b[3] && u[3] > b[1]) c += 9; });
+      return {an, x, y, b, c};
+    }).sort((u, v) => u.c - v.c)[0];
+    if (!nw && opt.c >= 9) continue;
+    used.push(opt.b);
+    tx += '<text class="' + (nw ? 'new' : '') + '" x="' + opt.x.toFixed(1) + '" y="' + opt.y.toFixed(1) + '" text-anchor="' + opt.an + '" font-size="' + px(nw ? 14 : 12.5) + '" stroke-width="' + px(4) + '">' + esc(q[3]) + '</text>';
+  }
+  w.innerHTML = h + tx + '</svg>';
+}
+$('#tabs').innerHTML = A.map(a => '<button role="tab" id="t-' + a.id + '" data-a="' + a.id + '" aria-controls="' + a.id + '" aria-selected="false">' + a.tab + '<small>ур. ' + a.lv + '</small></button>').join('');
+$('#panes').innerHTML = A.map((a, i) => {
+  const s = setup(a);
+  return '<div class="act" role="tabpanel" id="' + a.id + '" aria-labelledby="t-' + a.id + '" hidden>' +
+    '<div class="hd"><h3>' + a.title + '</h3><div class="chips">' + a.chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div></div><p class="goal">' + a.goal + '</p>' +
+    a.rot.map(([n, l]) => '<div class="rotrow"><b>' + n + '</b><ol class="rot">' + l.map(x => '<li><span>' + x + '</span></li>').join('') + '</ol></div>').join('') +
+    '<div class="cols" style="--n:' + Math.max(...s.gems.concat(s.spirit).map(g => g.s.length)) + '"><div><div class="pan"><h4>Умения и саппорты</h4><p class="sub">Цифра — в каком порядке поднимать уровень, прочерк — не качать. Саппорты вставляйте слева направо' + (a.allOpen ? '.' : '; бледные — когда откроется гнездо.') + '</p>' + s.gems.map(gemRow).join('') +
+    '<div class="gh">' + pic('Uncut Spirit Gem') + 'Баффы за дух</div>' + s.spirit.map(gemRow).join('') + '</div>' + treeHtml(a, i ? A[i - 1].tree : 0) + '</div><div>' + dropsHtml(a) + gearHtml(a) + '</div></div></div>';
+}).join('');
+const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
+function openAct(id) {
+  if (!A.some(a => a.id === id)) return false;
+  A.forEach(a => { const on = a.id === id; document.getElementById(a.id).hidden = !on; document.getElementById('t-' + a.id).setAttribute('aria-selected', on); });
+  document.querySelectorAll('#' + id + ' .tw').forEach(drawTree); store.set('cyc-act', id); return true;
+}
+let done = {}; try { done = JSON.parse(store.get('cyc-done') || '{}') || {}; } catch (e) {}
+document.querySelectorAll('[data-c]').forEach(c => { c.checked = !!done[c.dataset.c]; });
+document.addEventListener('change', e => { const k = e.target.dataset.c; if (!k) return; if (e.target.checked) done[k] = 1; else delete done[k]; store.set('cyc-done', JSON.stringify(done)); });
+const fromHash = () => openAct(location.hash.slice(1));
+if (!fromHash() && !openAct(store.get('cyc-act'))) openAct(A[0].id);
+addEventListener('hashchange', fromHash);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => document.querySelectorAll('.tw').forEach(w => { if (w.clientWidth) { w.innerHTML = ''; drawTree(w); } }), 200); });
+
+/* ---------- links and hover cards ---------- */
 /* [[Name|text]] -> card link, {{Slug|text}} -> game-term link */
 function linkify(root) {
-  root.innerHTML = root.innerHTML
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, n, t) => '<a class="t n" data-n="' + n + '" tabindex="0">' + (t || n) + '</a>')
-    .replace(/\{\{([A-Za-z_-]+)(?:\|([^}]+))?\}\}/g, (m, s, t) => '<a class="t k" data-k="' + s + '" tabindex="0">' + (t || s.replace(/_/g, ' ')) + '</a>');
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = [];
+  while (w.nextNode()) if (/\[\[|\{\{/.test(w.currentNode.data)) l.push(w.currentNode);
+  l.forEach(x => {
+    const s = document.createElement('span');
+    s.innerHTML = esc(x.data)
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, n, t) => '<a class="t n" data-n="' + n + '" tabindex="0">' + (t || n) + '</a>')
+      .replace(/\{\{([A-Za-z_-]+)(?:\|([^}]+))?\}\}/g, (m, s, t) => '<a class="t k" data-k="' + s + '" tabindex="0">' + (t || s.replace(/_/g, ' ')) + '</a>');
+    x.replaceWith(...s.childNodes);
+  });
 }
-linkify($('#main')); linkify($('header .facts-box'));
+linkify($('#main')); linkify($('header'));
 
 const tyOf = n => (C.pv[n] && C.pv[n].ty) || C.ty[n] || '';
-const slugOf = n => (C.pv[n] && C.pv[n].u) || C.slug[n] || n.replace(/ /g, '_');
+const slugOf = n => (C.pv[n] && C.pv[n].u) || C.slug[n] || n.replace(/'/g, '').replace(/ /g, '_');
 const pdb = s => 'https://poe2db.tw/ru/' + encodeURIComponent(s);
 function decorate() {
   document.querySelectorAll('a.t.n').forEach(a => {
@@ -539,10 +536,20 @@ function kwHtml(s) {
   return '<div class="ic ic-k"><div class="ih"><div class="in">' + esc(k[2] || k[0]) + '</div><div class="ib">' + (k[2] && k[2] !== k[0] ? esc(k[0]) + ' · ' : '') + 'Игровой термин</div></div><div class="kd">' + esc(k[3] || k[1] || '') + '</div>' +
     '<div class="ifoot">' + (k[4] ? 'Краткое пояснение для этого гайда по тексту игры 1.0.' : '<a href="' + pdb(s) + '" target="_blank" rel="noopener">Открыть на poe2db ↗</a>') + '</div></div>';
 }
+function slotHtml(v) {
+  const [id, k] = v.split(':'), a = A.find(x => x.id === id), g = a.gear[k], m = MODS[k];
+  const fl = k === 'life' || k === 'mana' || k === 'charm';
+  return '<div class="ic ic-i"><div class="ih"><div class="in">' + esc(fl ? m[0] : g[0]) + '</div><div class="ib">' + (fl ? a.tab : m[0] + (g[1] > 1 ? ' · уровень ' + g[1] : '')) + '</div></div><div class="kd"><p><b>Что искать, по порядку:</b></p><ul>' +
+    (g[3] || m[id === 'maps' ? 2 : 1]).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (g[2] ? '<p style="margin-top:8px">' + esc(g[2]) + '</p>' : '') + '</div>' + (fl ? '' : '<div class="ifoot">' + (k === 'weapon' ? 'Урон важнее базы: сильный редкий меч не меняйте на слабый.' : 'База — ориентир. Подойдёт любая с нужными модами.') + '</div>') + '</div>';
+}
+function nodeHtml(i) {
+  const q = T.r[i];
+  return '<div class="ic ic-k"><div class="ih"><div class="in">' + esc(q[3]) + '</div><div class="ib">' + (+i ? 'очко ' + i + ' по порядку' : '') + '</div></div>' + (q[4] ? '<div class="kd">' + esc(q[4]) + '</div>' : '') + '</div>';
+}
 const card = $('#card'); let tipFor = null, hideT = 0, lastPT = 'mouse';
 function show(el) {
   clearTimeout(hideT);
-  const html = el.dataset.n ? cardHtml(el.dataset.n) : kwHtml(el.dataset.k);
+  const d = el.dataset, html = d.n ? cardHtml(d.n) : d.s ? slotHtml(d.s) : d.t ? nodeHtml(d.t) : kwHtml(d.k);
   if (!html) return;
   card.innerHTML = html; card.style.display = 'block'; card.scrollTop = 0;
   const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
@@ -560,12 +567,9 @@ document.addEventListener('focusout', e => { if (e.target.closest('.t')) hide();
 addEventListener('scroll', () => { if (tipFor && lastPT === 'mouse') { card.style.display = 'none'; tipFor = null; } }, {passive: true});
 document.addEventListener('click', e => {
   const t = e.target.closest('.t');
-  if (t && (lastPT !== 'mouse' && tipFor !== t || t.getAttribute('href') === '#')) { e.preventDefault(); show(t); return; }
-  const tb = e.target.closest('.tabs button');
-  if (tb) {
-    const grp = tb.parentElement;
-    grp.querySelectorAll('button').forEach(b => { const on = b === tb; b.setAttribute('aria-selected', on); document.getElementById(b.dataset.p).hidden = !on; });
-  }
+  if (t && (lastPT !== 'mouse' && tipFor !== t || t.getAttribute('href') === '#' || !t.dataset.n)) { e.preventDefault(); show(t); return; }
+  const tb = e.target.closest('#tabs button');
+  if (tb) { openAct(tb.dataset.a); history.replaceState(null, '', '#' + tb.dataset.a); }
 });
 
 const navLinks = [...document.querySelectorAll('#nav a')];
