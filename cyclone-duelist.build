@@ -942,15 +942,15 @@
                 65,
                 100
             ],
-            "additional_text": "<grey>{4-е испытание. Выбор: Vaal Artefacts. Умираете — Karui Artefacts}"
+            "additional_text": "<grey>{4-е испытание. Выбор: Karui Artefacts}"
         },
         {
-            "id": "AscendancyDuelist1Style3Choice1Notable1",
+            "id": "AscendancyDuelist1Style3Choice3Notable1",
             "level_interval": [
                 65,
                 100
             ],
-            "additional_text": "<grey>{10% шанс усугубить кровотечение. Умираете — возьмите Karui Artefacts}"
+            "additional_text": "<grey>{+200 здоровья, 15% цены атак в здоровье добавляется к урону}"
         }
     ],
     "skills": [
@@ -960,7 +960,7 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым. Сапоги Wake of Destruction дают ему +50% урона без кнопки.}",
+            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым. Сапоги Wake of Destruction дают ему +50% урона без кнопки. С Lifetap тратит здоровье вместо маны.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemBloodRage",
@@ -995,6 +995,14 @@
                     "additional_text": "<grey>{до +40% урона за 2 с канала}"
                 },
                 {
+                    "id": "Metadata/Items/Gems/SupportGemLifetap",
+                    "level_interval": [
+                        45,
+                        100
+                    ],
+                    "additional_text": "<grey>{тратит здоровье вместо маны}"
+                },
+                {
                     "id": "Metadata/Items/Gems/SupportGemCloseCombat",
                     "level_interval": [
                         50,
@@ -1009,14 +1017,6 @@
                         100
                     ],
                     "additional_text": "<grey>{+30% урона вплотную}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemHeavySwing",
-                    "level_interval": [
-                        56,
-                        100
-                    ],
-                    "additional_text": "<grey>{+35% физ. урона}"
                 }
             ]
         },

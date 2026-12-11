@@ -101,7 +101,7 @@ window.ACTS = [
     ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]], пока не вернётся Blood Rage']]
   ],
   gems: [
-    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']]},
+    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']], note: 'Мана кончается — третьим ставьте [[Lifetap]]: Циклон тратит здоровье, около 3% в секунду. Лучше после второго испытания, когда кровопотеря уже лечит.'},
     {n: 'Worldcutter', r: 'Урон по боссу, с 41 уровня. Третья стадия бьёт вчетверо сильнее', up: 2, open: 2, s: [['Brutality II', '+30% физ. урона'], ['Burgeon I', 'урон растёт, пока держите']]},
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
@@ -120,6 +120,7 @@ window.ACTS = [
     ],
     support: [
       {at: 'Случайный, из зон 33+', cut: 'Cleaving Stance', to: 'Bloodied Blade'},
+      {at: 'Случайный, из зон 16+', cut: 'Lifetap', to: 'Cyclone', note: 'если мана кончается'},
       {at: 'Случайный, из зон 16+', cut: 'Stun I', to: 'Herald of Blood'},
       {at: 'Случайный, из зон 33+', cut: 'Cooldown Recovery I', to: 'Blood Rage'},
       {at: 'Случайный, из зон 16+', cut: 'Brutality II', to: 'Worldcutter'}
@@ -146,7 +147,7 @@ window.ACTS = [
     ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]], пока не вернётся Blood Rage']]
   ],
   gems: [
-    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon II', 'до +40% урона за 2 с канала'], ['Lightning Attunement', '+25% урона молнией, шок'], ['Close Combat I', '+20% урона вплотную'], ['Heavy Swing', '+35% физ. урона, меньше маны']], note: 'Ronarray вместо Heavy Swing ставит [[Ancestral Call I]]: раз в 5 с два духа повторяют удар. Повторяют ли они весь спин — проверить. <span class="tg g">Догадка</span>'},
+    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon II', 'до +40% урона за 2 с канала'], ['Lightning Attunement', '+25% урона молнией, шок'], ['Lifetap', 'тратит здоровье вместо маны'], ['Close Combat I', '+20% урона вплотную']], note: 'Нашли шлем [[Blood Price]] — вместо Lifetap ставьте [[Heavy Swing]]: шлем сам переводит цену в здоровье.'},
     {n: 'Worldcutter', r: 'Урон по боссу', up: 2, open: 3, s: [['Ancestral Call I', 'два духа повторяют удар'], ['Heavy Swing', '+35% физ. урона'], ['Burgeon II', 'до +40% урона за 2 с канала'], ['Brutality II', '+30% физ. урона']]},
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
@@ -173,7 +174,8 @@ window.ACTS = [
       {at: 'Случайный, из зон 45+', cut: 'Heavy Swing', to: 'Worldcutter'},
       {at: 'Случайный, из зон 45+', cut: 'Burgeon II', to: 'Cyclone'},
       {at: 'Случайный, из зон 45+', cut: 'Stun II', to: 'Herald of Blood'},
-      {at: 'Случайный, из зон 33+', cut: 'Close Combat I', to: 'Cyclone', note: 'четвёртое гнездо'}
+      {at: 'Случайный, из зон 16+', cut: 'Lifetap', to: 'Cyclone', note: 'четвёртое гнездо'},
+      {at: 'Случайный, из зон 33+', cut: 'Close Combat I', to: 'Cyclone', note: 'пятое гнездо'}
     ],
     orb: [
       {at: 'Isle of Kin: Fossilised Formation', src: 'g', text: 'Третье гнездо в [[Worldcutter]]'}
@@ -186,7 +188,7 @@ window.ACTS = [
   id: 'act5', tab: 'Акты 5–6', lv: '54–64', title: 'Последние саппорты перед картами',
   goal: 'Набор умений уже финальный. Растут уровень Циклона и саппорты T5 из зон 55+.',
   chips: ['Дух: 60', 'Саппорты T5 из зон 55+'],
-  like: 'act4', patch: {Cyclone: [3, ['Close Combat II', '+30% урона вплотную']]},
+  like: 'act4', patch: {Cyclone: [4, ['Close Combat II', '+30% урона вплотную']]},
   drops: {
     skill: [
       {lv: 14, at: 'Акт 5, Blighted Crypt: Heart of the Blight, квест The Blighted', src: 'q', cut: 'Cyclone', up: 1, note: 'нужен 58 уровень', hot: 1}
@@ -217,7 +219,7 @@ window.ACTS = [
     ],
     no: 'Не качать: [[Combat Frenzy]], [[Herald of Ash]], [[Blade Conduit]]. Нужный эффект от уровня почти не растёт.'
   },
-  asc: 'Четвёртое испытание: <b>Traditions of Combat → Vaal Artefacts</b>. Умираете — вместо них Karui.',
+  asc: 'Четвёртое испытание: <b>Traditions of Combat → Karui Artefacts</b>: +200 здоровья и урон от цены в здоровье.',
   tree: 117
 }
 ];

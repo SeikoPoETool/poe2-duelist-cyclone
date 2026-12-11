@@ -243,7 +243,7 @@ footer a{color:var(--ink)}
   <a href="#stance">Кровавый Циклон</a>
   <a href="#asc">Восхождение</a>
   <a href="#swords">Мечи и уники</a>
-  <a href="#mana">Мана</a>
+  <a href="#mana">Мана и здоровье</a>
   <a href="#import">Импорт в игру</a>
  </div>
 </nav>
@@ -326,7 +326,7 @@ footer a{color:var(--ink)}
   <li><b>Manifold Master → Determination</b> на основной набор оружия (Акт 2). Раз в 6 с удар на 30% сильнее и лечит, убийство вешает Intimidate. Освобождает гнездо от Vampirism. 6 очков дерева станут очками набора: вложите их в тот же набор.</li>
   <li><b>Formative Years → Pit Fighter</b> (Акт 3). Даёт Blood of the Arena: 20% физ. урона становится кровопотерей, от неё лечитесь.</li>
   <li><b>Defensive Styles → Bait and Switch</b> (перед картами). Отклонённый удар сам даёт Frenzy Charge. После неё не берите рейтинг дефлекта ни на дереве, ни на вещах: частые отклонения не дают получать заряд.</li>
-  <li><b>Traditions of Combat → Vaal Artefacts</b> (карты). 10% шанс усугубить кровотечение: оно бьёт вдвое сильнее. Умираете — возьмите <b>Karui</b>: +200 здоровья и Guard от флакона маны.</li>
+  <li><b>Traditions of Combat → Karui Artefacts</b> (карты). +200 здоровья, а 15% цены атак в здоровье добавляется к их урону: с Lifetap или Blood Price это работает само.</li>
  </ol>
 </section>
 
@@ -357,6 +357,7 @@ footer a{color:var(--ink)}
  <div class="uq">
   <div class="box"><img src="img/wake-of-destruction.webp" alt=""><div>[[Wake of Destruction]]<div class="when">ур. 16 · ботинки · ищите в первую очередь</div><p>Сами оставляют шоковую землю: Циклон +50% урона и шок без кнопки. Минус — всего 10% скорости бега. Нужно 14 интеллекта.</p></div></div>
   <div class="box"><img src="img/bereks-grip.webp" alt=""><div>[[Berek's Grip]]<div class="when">ур. 42 · кольцо</div><p>Циклон всегда считается стоящим на шоковой земле. С ним сапоги можно вернуть обычные.</p></div></div>
+  <div class="box"><img src="img/blood-price.webp" alt=""><div>[[Blood Price]]<div class="when">ур. 51 · шлем</div><p>Все умения тратят здоровье, маны больше нет. +180–220 здоровья, а 25–33% цены добавляется к урону атак. Нужно 73 силы.</p></div></div>
   <div class="box"><img src="img/birth-of-fury.webp" alt=""><div>[[Birth of Fury]]<div class="when">ур. 33 · ботинки</div><p>То же, но земля огненная. Здоровье и 20% скорости бега. Вместе с Berek's Grip — уже +100% урона.</p></div></div>
   <div class="box noimg"><div>[[Hiltless]]<div class="when">ур. 27 · двуручный меч</div><p>Циклон кровавый без стойки и зарядов. Каждая атака бьёт вас на 8% здоровья, нужен лич. Считается ли Циклон одной атакой за канал — проверить. <span class="tg g">Догадка</span></p></div></div>
   <div class="box"><img src="img/redbeak.webp" alt=""><div>[[Redbeak]]<div class="when">ур. 1 · одноручный меч</div><p>Сильный меч на первый акт.</p></div></div>
@@ -368,12 +369,21 @@ footer a{color:var(--ink)}
 </section>
 
 <section id="mana">
- <h2>Мана</h2>
- <ul class="l">
-  <li>Циклон стоит 15,5 маны в секунду на 7 уровне камня и 49,3 на 20-м. Скорость атаки и большинство саппортов делают его дороже.</li>
-  <li>Не хватает — по порядку: [[Mind Rune]] в меч → нода Effortless Grace → нода Perpetual Motion → [[Mana Leech]] (8% физ. урона) или [[Efficiency II]] (на 40% дешевле) вместо Burgeon.</li>
-  <li>На картах не крутитесь между пачками: там нет лича. Для перехода есть [[Rending Dash]].</li>
-  <li>Канал прервался — отпустите клавишу и нажмите снова, сам он не продолжится.</li>
+ <h2>Мана: платим здоровьем</h2>
+ <div class="scroll"><table class="tbl">
+  <thead><tr><th>Когда</th><th>Что делать</th></tr></thead>
+  <tbody>
+   <tr><td><b>Акт 2</b></td><td>Флакон маны и [[Mind Rune]] в меч. Не хватает — саппорт [[Mana Leech]] в Циклон. Здоровьем платить рано: его мало и почти нечем лечиться.</td></tr>
+   <tr><td><b>Акт 3</b></td><td>После второго испытания (Pit Fighter) можно ставить [[Lifetap]] в Циклон: он тратит здоровье вместо маны. Мана остаётся на остальные умения.</td></tr>
+   <tr><td><b>Акт 4 и дальше</b></td><td>[[Lifetap]] стоит постоянно, в четвёртом гнезде.</td></tr>
+   <tr><td><b>С 51 уровня</b></td><td>Шлем [[Blood Price]]: все умения за здоровье, +180–220 здоровья и урон от цены. Lifetap тогда не нужен, гнездо освобождается.</td></tr>
+  </tbody>
+ </table></div>
+ <ul class="l" style="margin-top:12px">
+  <li>Спин на 6 с забирает 50–70% всей маны, но только 12–16% здоровья: около 2,5–3,5% в секунду. <span class="tg c">Расчёт</span></li>
+  <li>Что возвращает здоровье: убийства кровоточащих (Pit Fighter), удар Determination раз в 6 с, регенерация на дереве. На боссе нажмите [[Rending Dash]]: он поедает кровопотерю и лечит.</li>
+  <li>Мало здоровья — отпустите Циклон. Бить автоатакой можно бесплатно.</li>
+  <li>Нода Blood Magic на дереве делает то же, но до неё 13 очков, 12 из них — атрибуты. Не берём.</li>
  </ul>
 </section>
 
