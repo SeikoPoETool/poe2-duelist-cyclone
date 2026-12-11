@@ -1,9 +1,8 @@
 # Path of Exile 2 1.0 — Duelist Cyclone theorycraft
 
-A one-page leveling and endgame plan for a Cyclone Duelist in Path of Exile 2 1.0.0, written before launch.
-The focus is how to sustain Cyclone's mana cost: what drives the cost, every way to get mana back,
-and when to switch to paying with life (Blood Magic). Includes a mana balance calculator. English and Russian
-(add `?l=ru` to the URL to open in Russian).
+A one-page leveling and endgame plan for a blood Cyclone Duelist (Master-at-Arms) in Path of Exile 2 1.0.0. Russian only.
+Covers how to keep Cyclone blood-enhanced (Blood Stance, Blood Ground, Blood-Soaked), where Frenzy Charges come from,
+leveling, support order, ascendancy, passive route and gear.
 
 Hover a gem, unique or game term to see its card.
 
