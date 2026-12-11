@@ -889,7 +889,7 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{1-е испытание. Выбор: Pit Fighter, он даёт Blood of the Arena. Убийства лечат, на боссе лечит Rending Dash}"
+            "additional_text": "<grey>{1-е испытание. Выбор № 2: Pit Fighter, он даёт Blood of the Arena. Убийства лечат, на боссе лечит Rending Dash}"
         },
         {
             "id": "AscendancyDuelist1Style1Choice1Small3",
@@ -927,7 +927,7 @@
                 55,
                 100
             ],
-            "additional_text": "<grey>{3-е испытание. Выбор: Bait and Switch, отклонённый удар сам даёт Frenzy Charge. После этого не берите рейтинг дефлекта}"
+            "additional_text": "<grey>{3-е испытание. Выбор № 3: Bait and Switch, раз в 4 с удар отклоняется сам и даёт Frenzy Charge. После этого не берите рейтинг дефлекта}"
         },
         {
             "id": "AscendancyDuelist1Style1Choice2Small1",

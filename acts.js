@@ -88,7 +88,7 @@ window.ACTS = [
     ]
   },
   rnd: 'Первый случайный камень 7+ — это [[Blood Rage]], остальные в Циклон. Если [[Charged Slash]] уже 7 уровня, The Hooded One за золото вернёт его в неогранённый камень: режьте из него Blood Rage. Выпали сапоги [[Wake of Destruction]] (16 уровень) — надевайте: они сами дают Циклону +50% урона.',
-  asc: 'Trial of the Sekhemas: <b>Formative Years → Pit Fighter</b> (даёт Blood of the Arena): убийства лечат, а на боссе лечит Rending Dash.',
+  asc: 'Trial of the Sekhemas: <b>Formative Years → № 2, Pit Fighter</b> (Blood of the Arena): убийства лечат, а на боссе лечит Rending Dash.',
   tree: 38
 },
 {
@@ -133,7 +133,7 @@ window.ACTS = [
   },
   supNone: 'Гарантированных саппортов в акте нет. Режьте случайные в таком порядке:',
   rnd: 'Случайные камни 9+ — в Циклон. Сапоги [[Wake of Destruction]] так и не выпали — один камень пустите на [[Blade Conduit]]: шоковая земля даёт Циклону +50% урона.',
-  asc: 'Trial of Chaos: <b>Manifold Master → Conviction</b> на основной набор оружия.',
+  asc: 'Trial of Chaos: <b>Manifold Master → Weapon Mastery: Conviction</b> на основной набор оружия.',
   tree: 55
 },
 {
@@ -198,7 +198,7 @@ window.ACTS = [
   supNone: 'Гарантированных саппортов в данных Актов 5–6 нет. Из случайных:',
   rnd: 'Случайные камни 14+ — в Циклон (15 уровень камня требует 64), потом в Worldcutter. В Акте 6 наград-камней в данных игры нет.',
   guess: 'Раньше ещё +40 духа и камень духа 14 уровня давала Lythara в интерлюдии. Интерлюдии убрали, новое место не подтверждено. Найдёте — это место под третий бафф, [[Herald of Ash]].',
-  asc: 'Третье испытание: <b>Defensive Styles → Bait and Switch</b>. Отклонённый удар сам даёт Frenzy Charge.',
+  asc: 'Третье испытание: <b>Defensive Styles → № 3, Bait and Switch</b>. Раз в 4 с удар по вам отклоняется сам и даёт Frenzy Charge.',
   tree: 82
 },
 {
