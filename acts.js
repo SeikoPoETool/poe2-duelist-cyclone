@@ -9,7 +9,7 @@ window.ACTS = [
   chips: ['Дух: 30', 'Гнёзд в камне: 2'],
   rot: [
     ['Пачка', ['[[Bloodied Blade]], клавишу держать', '[[Charged Slash]]: 5 цепных молний']],
-    ['Босс', ['[[War Banner]], как накопилась слава', '[[Bloodied Blade]], клавишу держать', '[[Sword Slash|Обычный удар]]: удар и две волны', 'повторять']]
+    ['Босс', ['[[Bloodied Blade]], клавишу держать', '[[Sword Slash|Обычный удар]]: удар и две волны', 'повторять']]
   ],
   gems: [
     {n: 'Charged Slash', r: 'Пачки', up: 1, open: 2, s: [['Lightning Attunement', '+25% урона молнией'], ['Rapid Attacks I', '+15% скорости атаки']]},
@@ -18,8 +18,7 @@ window.ACTS = [
     {n: 'Sword Slash', r: 'Обычный удар мечом. Камень не нужен: растёт с вашим уровнем', up: 0, open: 2, s: [['Brutality I', '+25% физ. урона'], ['Vampirism', 'раз в 6 с удар на 30% сильнее и лечит']]}
   ],
   spirit: [
-    {n: 'War Banner', r: '30 духа, с 10 уровня. Ставим на боссе: 10 с +25% урона и +25% скорости атаки', up: 0, open: 2, s: [['Prolonged Duration I', 'знамя стоит на 30% дольше']]},
-    {n: 'Herald of Ash', r: 'Вместо знамени, если не хотите лишнюю кнопку: добитые поджигают соседей', up: 0, open: 2, alt: 1, s: [['Magnified Area I', 'шире взрыв']]}
+    {n: 'Herald of Ash', r: '30 духа, с 10 уровня. Работает сам: добитые сильным ударом поджигают соседей', up: 0, open: 2, s: [['Magnified Area I', 'шире взрыв']]}
   ],
   drops: {
     skill: [
@@ -35,11 +34,11 @@ window.ACTS = [
       {at: 'Tomb of the Consort: сундук-засада', src: 'g', cut: 'Lightning Attunement', to: 'Charged Slash'},
       {at: 'Квест Sorrow Among Stones: ключи для Lachlann', src: 'q', cut: 'Vampirism', to: 'Sword Slash'},
       {at: 'Hunting Grounds: ритуал Dryadic Ritual', src: 'g', cut: 'Rapid Attacks I', to: 'Charged Slash'},
-      {at: 'Manor Ramparts: виселица (The Gallows)', src: 'g', cut: 'Prolonged Duration I', to: 'War Banner'},
+      {at: 'Manor Ramparts: виселица (The Gallows)', src: 'g', cut: 'Magnified Area I', to: 'Herald of Ash'},
       {at: 'Ogham Manor: граф Геонор', src: 'q', cut: 'Charge Profusion I', to: 'Blood Rage', keep: 1}
     ],
     spirit: [
-      {lv: 4, at: 'Freythorn: The King in the Mists. Ещё +30 духа', src: 'g', cut: 'War Banner', note: 'нужен 10 уровень'}
+      {lv: 4, at: 'Freythorn: The King in the Mists. Ещё +30 духа', src: 'g', cut: 'Herald of Ash', note: 'нужен 10 уровень'}
     ]
   },
   rnd: 'Умираете — [[Vampirism]] берите раньше, вторым. Случайный камень умения выше уровнем — в Charged Slash.',
@@ -49,12 +48,13 @@ window.ACTS = [
 },
 {
   id: 'act2', tab: 'Акт 2', lv: '16–31', title: 'Двуручный меч, с 22 уровня — Циклон',
-  goal: 'Взяли Overwhelm (~16 уровень) — меняем два меча на двуручный, а старые вешаем на второй набор: они дают {{Parry}}. Джаманра даёт камень 7 уровня: это [[Cyclone]], дальше играем через {{Blood_Stance}}.',
+  goal: 'Взяли Overwhelm (~16 уровень) — меняем два меча на двуручный. Джаманра даёт камень 7 уровня: это [[Cyclone]], дальше играем через {{Blood_Stance}}.',
   chips: ['Дух: 30', 'Гнёзд в камне: 2'],
   rot: [
     ['До 22', ['как в Акте 1, только мечом в две руки']],
     ['Пачка', ['[[Rending Dash]] по раненым: заряд', '[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с']],
-    ['Босс', ['[[War Banner]]', '[[Bloodied Blade]] → [[Sword Slash|удар]]: копим ярость', '[[Blood Rage]] или {{Parry}}', '[[Bloodied Blade]], держать', '[[Cyclone]] 6 с']]
+    ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с']],
+    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]]: копит ярость для Blood Rage']]
   ],
   gems: [
     {n: 'Charged Slash', r: 'Пачки до 22 уровня', up: 1, open: 2, s: [['Lightning Attunement', '+25% урона молнией'], ['Rapid Attacks I', '+15% скорости атаки']]},
@@ -65,8 +65,8 @@ window.ACTS = [
     {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 2, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона']]}
   ],
   spirit: [
-    {n: 'War Banner', r: '30 духа. +25% урона и +25% скорости атаки на 10 с', up: 0, open: 2, s: [['Prolonged Duration I', 'знамя стоит на 30% дольше']]},
-    {n: 'Herald of Blood', r: 'Ещё 30 духа: мод на нагруднике или амулете, иначе Акт 3. Убитые взрываются', up: 1, open: 2, s: [['Magnified Area I', 'шире взрывы']]}
+    {n: 'Herald of Ash', r: '30 духа, до 22 уровня', up: 0, open: 2, s: [['Magnified Area I', 'шире взрыв']]},
+    {n: 'Herald of Blood', r: '30 духа. Ставим вместе с Циклоном вместо Herald of Ash: убитые кровоточащие взрываются', up: 1, open: 2, s: [['Magnified Area I', 'шире взрывы'], ['Pin', 'прибивает врагов, нужен в Акте 3']]}
   ],
   drops: {
     skill: [
@@ -80,25 +80,24 @@ window.ACTS = [
       {at: 'The Bone Pits: Iktab, квест A Theft of Ivory', src: 'q', cut: 'Defensive Stance', to: 'Bloodied Blade'},
       {at: 'Buried Shrines: Azarian, квест The City of Seven Waters', src: 'q', cut: 'Burgeon I', to: 'Cyclone'},
       {at: 'The Titan Grotto: Zalmarath, квест A Crown of Stone', src: 'q', cut: 'Mana Leech', to: 'Cyclone', note: 'если не хватает маны, иначе в запас'},
-      {at: 'The Path of Mourning: вазы (Shifting Vases)', src: 'g', cut: 'Magnified Area I', to: 'Blade Conduit', keep: 1}
+      {at: 'The Path of Mourning: вазы (Shifting Vases)', src: 'g', cut: 'Pin', to: 'Herald of Blood'}
     ],
     spirit: [
       {lv: 6, at: 'The Lost City: золотой саркофаг (Golden Chest)', src: 'g', cut: 'Herald of Blood', hot: 1},
       {at: 'Trial of the Sekhemas: Rattlecage, первое убийство', src: 'q', cut: 'Herald of Blood', up: 1}
     ]
   },
-  rnd: 'Первый случайный камень 7+ — это [[Blood Rage]], остальные в Циклон. Если [[Charged Slash]] уже 7 уровня, The Hooded One за золото вернёт его в неогранённый камень: режьте из него Blood Rage.',
+  rnd: 'Первый случайный камень 7+ — это [[Blood Rage]], остальные в Циклон. Если [[Charged Slash]] уже 7 уровня, The Hooded One за золото вернёт его в неогранённый камень: режьте из него Blood Rage. Выпали сапоги [[Wake of Destruction]] (16 уровень) — надевайте: они сами дают Циклону +50% урона.',
   asc: 'Trial of the Sekhemas: <b>Manifold Master → Determination</b> на основной набор оружия.',
   tree: 38
 },
 {
-  id: 'act3', tab: 'Акт 3', lv: '32–44', title: 'Шоковая земля под Циклон',
-  goal: 'Камень 9 уровня с Rootdredge — это [[Blade Conduit]]. Он оставляет шоковую землю: Циклон, проехав по ней, получает +50% урона молнией и сам шокирует. С 41 уровня главный урон по боссу даёт [[Worldcutter]].',
+  id: 'act3', tab: 'Акт 3', lv: '32–44', title: 'Заряды идут сами, по боссу — Worldcutter',
+  goal: 'Игнагдук доводит дух до 60: рядом с [[Herald of Blood]] встаёт [[Combat Frenzy]], и на пачках заряды капают без кнопки. Камень 11 уровня от Oswald — это [[Worldcutter]], главный урон по боссу.',
   chips: ['Дух: 60', 'Третье гнездо в Циклоне'],
   rot: [
-    ['Пачка', ['[[Blade Conduit]] в пачку', '[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] по шоковой земле, 6 с', '[[Rending Dash]] по раненым']],
-    ['Босс до 41', ['[[War Banner]]', '[[Blood Rage]] или {{Parry}}', '[[Blade Conduit]]', '[[Bloodied Blade]], держать', '[[Cyclone]] 6 с']],
-    ['Босс с 41', ['[[War Banner]]', '[[Blood Rage]] или {{Parry}}', '[[Bloodied Blade]], держать', '[[Echoing Strikes]]: копии за заряды', '[[Worldcutter]] до третьей стадии', '[[Blade Conduit]]', '[[Cyclone]]']],
+    ['Пачка', ['[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с', '[[Rending Dash]] по раненым']],
+    ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать', '[[Worldcutter]] до третьей стадии (с 41)', '[[Cyclone]] по кровавой земле']],
     ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]], пока не вернётся Blood Rage']]
   ],
   gems: [
@@ -107,34 +106,33 @@ window.ACTS = [
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
     {n: 'Rending Dash', r: 'Рывок и заряды', up: 4, open: 2, s: [['Magnified Area I', 'шире рывок']]},
-    {n: 'Blade Conduit', r: 'Шоковая земля на 4 с: +50% урона Циклона. С 31 уровня', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]},
-    {n: 'Echoing Strikes', r: 'Копии повторяют Worldcutter. Стойку не сбивает. С 31 уровня', up: 0, open: 2, s: [['Perpetual Charge', '25% шанс не потратить заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
-    {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 2, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона']]}
+    {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 2, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона']]},
+    {n: 'Blade Conduit', r: 'Только если нет сапог Wake of Destruction: перед Циклоном на редких и боссах', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]}
   ],
   spirit: [
-    {n: 'War Banner', r: '30 духа. +25% урона и +25% скорости атаки на 10 с', up: 0, open: 2, s: [['Prolonged Duration I', 'знамя стоит на 30% дольше']]},
-    {n: 'Herald of Blood', r: '30 духа. Сильнее кровотечение, убитые взрываются', up: 1, open: 2, s: [['Magnified Area I', 'шире взрывы']]}
+    {n: 'Herald of Blood', r: '30 духа. Убитые взрываются, взрывы прибивают врагов', up: 1, open: 2, s: [['Pin', 'прибивает врагов: от этого идут заряды'], ['Stun I', 'на 50% быстрее копит Pin'], ['Magnified Area I', 'шире взрывы']]},
+    {n: 'Combat Frenzy', r: '30 духа. Сам даёт заряд раз в 7 с за Pin. Нужно 65 ловкости', up: 0, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд']]}
   ],
   drops: {
     skill: [
-      {lv: 9, at: 'Sandswept Marsh: босс Rootdredge', src: 'g', cut: 'Blade Conduit', hot: 1},
+      {lv: 9, at: 'Sandswept Marsh: босс Rootdredge', src: 'g', cut: 'Cyclone', up: 1},
       {lv: 11, at: 'The Molten Vault: Mektul, потом Oswald', src: 'q', cut: 'Worldcutter', note: 'нужен 41 уровень', hot: 1}
     ],
     support: [
       {at: 'Случайный, из зон 33+', cut: 'Cleaving Stance', to: 'Bloodied Blade'},
-      {at: 'Случайный, любой уровень', cut: 'Perpetual Charge', to: 'Echoing Strikes'},
-      {at: 'Случайный, из зон 16+', cut: 'Brutality II', to: 'Worldcutter'},
-      {at: 'Случайный, из зон 33+', cut: 'Cooldown Recovery I', to: 'Blood Rage'}
+      {at: 'Случайный, из зон 16+', cut: 'Stun I', to: 'Herald of Blood'},
+      {at: 'Случайный, из зон 33+', cut: 'Cooldown Recovery I', to: 'Blood Rage'},
+      {at: 'Случайный, из зон 16+', cut: 'Brutality II', to: 'Worldcutter'}
     ],
     spirit: [
-      {lv: 10, at: 'The Azak Bog: Игнагдук. Ещё +30 духа', src: 'g', cut: 'Herald of Blood', up: 1, hot: 1}
+      {lv: 10, at: 'The Azak Bog: Игнагдук. Ещё +30 духа', src: 'g', cut: 'Combat Frenzy', note: 'нужен 36 уровень', hot: 1}
     ],
     orb: [
       {at: 'Sandswept Marsh: лагерь Orok Campfire', src: 'g', text: 'Третье гнездо в [[Cyclone]]'}
     ]
   },
   supNone: 'Гарантированных саппортов в акте нет. Режьте случайные в таком порядке:',
-  rnd: 'Первый случайный камень 9+ — это [[Echoing Strikes]], остальные в Циклон.',
+  rnd: 'Случайные камни 9+ — в Циклон. Сапоги [[Wake of Destruction]] так и не выпали — один камень пустите на [[Blade Conduit]]: шоковая земля даёт Циклону +50% урона.',
   asc: 'Trial of Chaos: <b>Formative Years → Pit Fighter</b> (даёт Blood of the Arena).',
   tree: 55
 },
@@ -143,8 +141,8 @@ window.ACTS = [
   goal: 'Острова дают четыре камня 12 уровня, Dark Mists — камень 13-го. Порядок островов любой: первый камень всегда в Циклон, дальше по списку.',
   chips: ['Дух: 60', 'Саппорты T4 из зон 45+'],
   rot: [
-    ['Пачка', ['[[Rending Dash]] добивает кровоточащего: {{Blood-Soaked}}', '[[Blade Conduit]] в следующую пачку', '[[Cyclone]] 6 с, без Bloodied Blade']],
-    ['Босс', ['[[War Banner]]', '[[Blood Rage]] или {{Parry}}', '[[Bloodied Blade]], держать', '[[Echoing Strikes]]: копии за заряды', '[[Worldcutter]] до третьей стадии', '[[Blade Conduit]]', '[[Cyclone]]']],
+    ['Пачка', ['[[Rending Dash]] добивает кровоточащего: {{Blood-Soaked}}', '[[Cyclone]] 6 с, без Bloodied Blade']],
+    ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать', '[[Worldcutter]] до третьей стадии', '[[Cyclone]] по кровавой земле']],
     ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]], пока не вернётся Blood Rage']]
   ],
   gems: [
@@ -153,14 +151,13 @@ window.ACTS = [
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
     {n: 'Rending Dash', r: 'Рывок, заряды, Blood-Soaked', up: 4, open: 2, s: [['Blood Reave', 'убийство даёт Blood-Soaked'], ['Magnified Area I', 'шире рывок']]},
-    {n: 'Blade Conduit', r: 'Шоковая земля на 4 с: +50% урона Циклона', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]},
-    {n: 'Echoing Strikes', r: 'Копии повторяют Worldcutter. Стойку не сбивает', up: 0, open: 2, s: [['Perpetual Charge', '25% шанс не потратить заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
-    {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 3, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона'], ['Rapid Attacks I', '+15% скорости атаки']]}
+    {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 3, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона'], ['Rapid Attacks I', '+15% скорости атаки']]},
+    {n: 'Blade Conduit', r: 'Только если нет сапог Wake of Destruction: перед Циклоном на редких и боссах', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]}
   ],
   spirit: [
-    {n: 'War Banner', r: '30 духа. +25% урона и +25% скорости атаки на 10 с', up: 0, open: 2, s: [['Prolonged Duration I', 'знамя стоит на 30% дольше']]},
-    {n: 'Herald of Blood', r: '30 духа. Сильнее кровотечение, убитые взрываются', up: 1, open: 2, s: [['Magnified Area I', 'шире взрывы'], ['Pin', 'прибивает врагов, нужен для Combat Frenzy'], ['Stun II', 'на 70% быстрее копит Pin']]},
-    {n: 'Combat Frenzy', r: 'Третьим, если на вещах ещё 30 духа. Заряд раз в 7 с за Pin. Нужно 65 ловкости', up: 0, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд']]}
+    {n: 'Herald of Blood', r: '30 духа. Убитые взрываются, взрывы прибивают врагов', up: 1, open: 2, s: [['Pin', 'прибивает врагов: от этого идут заряды'], ['Stun II', 'на 70% быстрее копит Pin'], ['Magnified Area I', 'шире взрывы']]},
+    {n: 'Combat Frenzy', r: '30 духа. Сам даёт заряд раз в 7 с за Pin', up: 0, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд']]},
+    {n: 'Herald of Ash', r: 'Третьим, если на нагруднике или амулете есть ещё 30 духа', up: 0, open: 2, s: [['Magnified Area I', 'шире взрыв']]}
   ],
   drops: {
     skill: [
@@ -175,13 +172,14 @@ window.ACTS = [
       {lv: 'T4', at: 'Whakapanu Island: краб в Crabshell Cavern', src: 'g', cut: 'Blood Reave', to: 'Rending Dash', hot: 1},
       {at: 'Случайный, из зон 45+', cut: 'Heavy Swing', to: 'Worldcutter'},
       {at: 'Случайный, из зон 45+', cut: 'Burgeon II', to: 'Cyclone'},
+      {at: 'Случайный, из зон 45+', cut: 'Stun II', to: 'Herald of Blood'},
       {at: 'Случайный, из зон 33+', cut: 'Close Combat I', to: 'Cyclone', note: 'четвёртое гнездо'}
     ],
     orb: [
       {at: 'Isle of Kin: Fossilised Formation', src: 'g', text: 'Третье гнездо в [[Worldcutter]]'}
     ]
   },
-  rnd: 'Случайные камни 12+ — в Циклон, потом в Worldcutter. Камень духа 8+ — [[Combat Frenzy]], если набрали 90 духа. Greater Jeweller\'s Orb открывает четвёртое гнездо: сразу в Циклон.',
+  rnd: 'Случайные камни 12+ — в Циклон, потом в Worldcutter. Greater Jeweller\'s Orb открывает четвёртое гнездо: сразу в Циклон.',
   tree: 68
 },
 {
@@ -199,8 +197,8 @@ window.ACTS = [
   },
   supNone: 'Гарантированных саппортов в данных Актов 5–6 нет. Из случайных:',
   rnd: 'Случайные камни 14+ — в Циклон (15 уровень камня требует 64), потом в Worldcutter. В Акте 6 наград-камней в данных игры нет.',
-  guess: 'Раньше ещё +40 духа и камень духа 14 уровня давала Lythara в интерлюдии. Интерлюдии убрали, новое место не подтверждено. Найдёте — это готовое место под [[Combat Frenzy]].',
-  asc: 'Третье испытание: <b>Traditions of Combat → Vaal Artefacts</b>. Умираете — вместо них Karui.',
+  guess: 'Раньше ещё +40 духа и камень духа 14 уровня давала Lythara в интерлюдии. Интерлюдии убрали, новое место не подтверждено. Найдёте — это место под третий бафф, [[Herald of Ash]].',
+  asc: 'Третье испытание: <b>Defensive Styles → Bait and Switch</b>. Отклонённый удар сам даёт Frenzy Charge.',
   tree: 82
 },
 {
@@ -217,9 +215,9 @@ window.ACTS = [
       ['Bloodied Blade', 'Уровень даёт больше Guard от Defensive Stance.'],
       ['Blood Rage', 'Последним, вместе с Rending Dash: уровень почти только сокращает перезарядку.']
     ],
-    no: 'Не качать: [[War Banner]], [[Blade Conduit]], [[Echoing Strikes]], [[Combat Frenzy]]. Нужный эффект от уровня почти не растёт.'
+    no: 'Не качать: [[Combat Frenzy]], [[Herald of Ash]], [[Blade Conduit]]. Нужный эффект от уровня почти не растёт.'
   },
-  asc: 'Четвёртое испытание: <b>Defensive Styles → Bait and Switch</b> (отклонённый удар даёт Frenzy Charge).',
+  asc: 'Четвёртое испытание: <b>Traditions of Combat → Vaal Artefacts</b>. Умираете — вместо них Karui.',
   tree: 117
 }
 ];

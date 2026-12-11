@@ -915,42 +915,42 @@
             "additional_text": "<grey>{2-е испытание. Выбор: Pit Fighter, он даёт Blood of the Arena. От кровопотери врага лечитесь}"
         },
         {
-            "id": "AscendancyDuelist1Style1Choice2Small1",
-            "level_interval": [
-                55,
-                100
-            ]
-        },
-        {
-            "id": "AscendancyDuelist1StyleSelection3",
-            "level_interval": [
-                55,
-                100
-            ],
-            "additional_text": "<grey>{3-е испытание. Выбор: Vaal Artefacts. Умираете — Karui Artefacts}"
-        },
-        {
-            "id": "AscendancyDuelist1Style3Choice1Notable1",
-            "level_interval": [
-                55,
-                100
-            ],
-            "additional_text": "<grey>{10% шанс усугубить кровотечение. Умираете — возьмите Karui Artefacts}"
-        },
-        {
             "id": "AscendancyDuelist1Style1Choice2Small2",
             "level_interval": [
-                65,
+                55,
                 100
             ]
         },
         {
             "id": "AscendancyDuelist1Style3Choice2Notable3",
             "level_interval": [
+                55,
+                100
+            ],
+            "additional_text": "<grey>{3-е испытание. Выбор: Bait and Switch, отклонённый удар сам даёт Frenzy Charge. После этого не берите рейтинг дефлекта}"
+        },
+        {
+            "id": "AscendancyDuelist1Style1Choice2Small1",
+            "level_interval": [
+                65,
+                100
+            ]
+        },
+        {
+            "id": "AscendancyDuelist1StyleSelection3",
+            "level_interval": [
                 65,
                 100
             ],
-            "additional_text": "<grey>{4-е испытание. Выбор: Bait and Switch, отклонённый удар даёт Frenzy Charge. После этого не берите рейтинг дефлекта}"
+            "additional_text": "<grey>{4-е испытание. Выбор: Vaal Artefacts. Умираете — Karui Artefacts}"
+        },
+        {
+            "id": "AscendancyDuelist1Style3Choice1Notable1",
+            "level_interval": [
+                65,
+                100
+            ],
+            "additional_text": "<grey>{10% шанс усугубить кровотечение. Умираете — возьмите Karui Artefacts}"
         }
     ],
     "skills": [
@@ -960,7 +960,7 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым. С 31 уровня крутите по шоковой земле от Blade Conduit: +50% урона.}",
+            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым. Сапоги Wake of Destruction дают ему +50% урона без кнопки.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemBloodRage",
@@ -1042,7 +1042,7 @@
                         1,
                         21
                     ],
-                    "additional_text": "<grey>{+15% скорости атаки}"
+                    "additional_text": "<grey>{быстрее поставить}"
                 }
             ]
         },
@@ -1068,7 +1068,7 @@
                         1,
                         32
                     ],
-                    "additional_text": "<grey>{+15% скорости атаки}"
+                    "additional_text": "<grey>{быстрее поставить}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
@@ -1144,7 +1144,7 @@
                 31,
                 100
             ],
-            "additional_text": "<grey>{Шоковая земля на 4 с: Циклон по ней получает +50% урона молнией. Камень 9 уровня с Rootdredge (Акт 3). Не качать.}",
+            "additional_text": "<grey>{Только если нет сапог Wake of Destruction. Перед стойкой на редких и боссах: Циклон по шоковой земле получает +50% урона. Не качать.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -1152,7 +1152,7 @@
                         31,
                         100
                     ],
-                    "additional_text": "<grey>{+15% скорости атаки}"
+                    "additional_text": "<grey>{быстрее поставить}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -1160,33 +1160,7 @@
                         31,
                         100
                     ],
-                    "additional_text": "<grey>{шире взрывы}"
-                }
-            ]
-        },
-        {
-            "id": "Metadata/Items/Gems/SkillGemEchoingStrikes",
-            "level_interval": [
-                31,
-                100
-            ],
-            "additional_text": "<grey>{Перед Worldcutter: копии повторяют удар, по одной за каждый заряд. Стойку не сбивает. Не качать.}",
-            "support_skills": [
-                {
-                    "id": "Metadata/Items/Gems/SupportGemPerpetualCharge",
-                    "level_interval": [
-                        31,
-                        100
-                    ],
-                    "additional_text": "<grey>{25% шанс не потратить заряд}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemIngenuity",
-                    "level_interval": [
-                        33,
-                        100
-                    ],
-                    "additional_text": "<grey>{чаще нажимать}"
+                    "additional_text": "<grey>{шире взрыв}"
                 }
             ]
         },
@@ -1212,7 +1186,7 @@
                         16,
                         100
                     ],
-                    "additional_text": "<grey>{шире взрывы}"
+                    "additional_text": "<grey>{шире взрыв}"
                 }
             ]
         },
@@ -1243,30 +1217,12 @@
             ]
         },
         {
-            "id": "Metadata/Items/Gem/SkillGemWarBanner",
-            "level_interval": [
-                10,
-                100
-            ],
-            "additional_text": "<grey>{30 духа после The King in the Mists. Ставить на боссе, как накопилась слава: +25% урона и +25% скорости атаки на 10 с. Не качать.}",
-            "support_skills": [
-                {
-                    "id": "Metadata/Items/Gems/SupportGemPersistence",
-                    "level_interval": [
-                        10,
-                        100
-                    ],
-                    "additional_text": "<grey>{знамя стоит на 30% дольше}"
-                }
-            ]
-        },
-        {
             "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
             "level_interval": [
                 10,
                 21
             ],
-            "additional_text": "<grey>{Вместо знамени, если не хотите лишнюю кнопку.}",
+            "additional_text": "<grey>{30 духа после The King in the Mists. На 22 уровне заменить на Herald of Blood. Вернуть третьим баффом, если на вещах есть ещё 30 духа.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -1274,7 +1230,7 @@
                         10,
                         21
                     ],
-                    "additional_text": "<grey>{шире взрывы}"
+                    "additional_text": "<grey>{шире взрыв}"
                 }
             ]
         },
@@ -1284,23 +1240,31 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{Ещё 30 духа: мод на нагруднике или амулете, иначе после Игнагдук (Акт 3). Все камни духа сюда.}",
+            "additional_text": "<grey>{30 духа. Убитые взрываются и прибивают врагов. Все камни духа сюда.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
                     "level_interval": [
                         22,
-                        100
+                        35
                     ],
-                    "additional_text": "<grey>{шире взрывы}"
+                    "additional_text": "<grey>{шире взрыв}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemPin",
                     "level_interval": [
-                        45,
+                        24,
                         100
                     ],
-                    "additional_text": "<grey>{прибивает врагов, нужен для Combat Frenzy}"
+                    "additional_text": "<grey>{прибивает врагов: от этого идут заряды}"
+                },
+                {
+                    "id": "Metadata/Items/Gems/SupportGemOverpower",
+                    "level_interval": [
+                        36,
+                        44
+                    ],
+                    "additional_text": "<grey>{на 50% быстрее копит Pin}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemOverpowerTwo",
@@ -1315,15 +1279,15 @@
         {
             "id": "Metadata/Items/Gem/SkillGemCombatFrenzy",
             "level_interval": [
-                45,
+                36,
                 100
             ],
-            "additional_text": "<grey>{Третий бафф, если на вещах есть ещё 30 духа. Нужно 65 ловкости и Pin в Herald of Blood. Не качать.}",
+            "additional_text": "<grey>{Ещё 30 духа после Игнагдук (Акт 3). Сам даёт заряд раз в 7 с за Pin. Нужно 65 ловкости. Не качать.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemProfusion",
                     "level_interval": [
-                        45,
+                        36,
                         100
                     ],
                     "additional_text": "<grey>{30% шанс на лишний заряд}"
@@ -1354,7 +1318,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Двуручный меч: Saw Blade}\n<blue>{20–25% увеличение области умений из стойки}\n<grey>{Обязательно}\n<silver>{1. 85–109% увеличение физического урона}\n<silver>{2. Добавляет от 10–16 до 18–28 физического урона}\n<silver>{3. +3 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 51–60% повышение накопления оглушения}\n<silver>{5. 35–44% увеличение физического урона и +73–97 к меткости}\n<grey>{С 33 уровня есть Flourished Longsword: у него свой Parry, второй набор не нужен.}"
+            "additional_text": "<gold>{Двуручный меч: Saw Blade}\n<blue>{20–25% увеличение области умений из стойки}\n<grey>{Обязательно}\n<silver>{1. 85–109% увеличение физического урона}\n<silver>{2. Добавляет от 10–16 до 18–28 физического урона}\n<silver>{3. +3 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 51–60% повышение накопления оглушения}\n<silver>{5. 35–44% увеличение физического урона и +73–97 к меткости}\n<grey>{С 33 уровня годится и Flourished Longsword (45–60): урон чуть ниже, без бонуса к области.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1386,7 +1350,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Одноручный меч: Broadsword}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 7–11 физического урона}\n<silver>{2. 50–64% увеличение физического урона}\n<silver>{3. 8–10% повышение скорости атаки}\n<grey>{Хорошо иметь}\n<silver>{4. +9–12 к ловкости}\n<silver>{5. 20–24% увеличение физического урона и +21–46 к меткости}\n<grey>{Второй меч в левую руку. С двумя мечами есть Parry и каждый удар бьёт чаще.}"
+            "additional_text": "<gold>{Одноручный меч: Broadsword}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 7–11 физического урона}\n<silver>{2. 50–64% увеличение физического урона}\n<silver>{3. 8–10% повышение скорости атаки}\n<grey>{Хорошо иметь}\n<silver>{4. +9–12 к ловкости}\n<silver>{5. 20–24% увеличение физического урона и +21–46 к меткости}\n<grey>{Второй меч в левую руку: удары чаще, а из стойки летят сразу две волны.}"
         },
         {
             "inventory_id": "Helm1",
@@ -1650,7 +1614,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Амулет: Jade Amulet}\n<blue>{+10–15 к ловкости}\n<grey>{Обязательно}\n<silver>{1. +2 к уровню всех умений ближнего боя}\n<silver>{2. +38–42 к духу}\n<silver>{3. +80–99 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +14–16 ко всем атрибутам}\n<silver>{5. 3–4% увеличение максимума здоровья}\n<silver>{6. +65–79 к максимуму маны}\n<grey>{Нужна ловкость: 65 для Combat Frenzy, 57 для метки.}"
+            "additional_text": "<gold>{Амулет: Jade Amulet}\n<blue>{+10–15 к ловкости}\n<grey>{Обязательно}\n<silver>{1. +2 к уровню всех умений ближнего боя}\n<silver>{2. +38–42 к духу}\n<silver>{3. +80–99 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +14–16 ко всем атрибутам}\n<silver>{5. 3–4% увеличение максимума здоровья}\n<silver>{6. +65–79 к максимуму маны}\n<grey>{Нужна ловкость: 65 для Combat Frenzy.}"
         },
         {
             "inventory_id": "Amulet1",
@@ -1897,14 +1861,6 @@
                 100
             ],
             "additional_text": "<gold>{Чарм: Stone Charm}\n<blue>{Когда вас оглушают: 3 с иммунитет к оглушению}\n<grey>{Чтобы не сбивали Циклон.}"
-        },
-        {
-            "inventory_id": "Weapon2",
-            "level_interval": [
-                16,
-                100
-            ],
-            "additional_text": "<gold>{Второй набор оружия: Два одноручных меча}\n<blue>{Даёт Parry: парированный враг заменяет Frenzy Charge}\n<grey>{Подойдут мечи из Акта 1, урон не важен. Повесьте на этот набор только Parry. Вместо них можно Targe или баклер.}"
         }
     ]
 }
