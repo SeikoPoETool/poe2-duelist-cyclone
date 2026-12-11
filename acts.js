@@ -4,18 +4,18 @@
    skip: what is not worth the detour. Item cards are in gear.js */
 window.ACTS = [
 {
-  id: 'act1', tab: 'Акт 1', lv: '1–15', title: 'Два меча: молния по пачкам, удар из стойки по боссам',
-  goal: 'Берём два одноручных меча. Пачки убивает [[Charged Slash]]. Редких и боссов бьём обычным ударом из стойки: он бесплатный и по одной цели примерно вдвое сильнее. <span class="tg c">Расчёт</span>',
+  id: 'act1', tab: 'Акт 1', lv: '1–15', title: 'Два меча: Charged Slash по пачкам, автоатака по боссам',
+  goal: 'Берём два одноручных меча. Пачки убивает [[Charged Slash]]. Одиночную цель, редких и боссов бьём автоатакой из стойки: она бесплатная и по одной цели примерно вдвое сильнее. <span class="tg c">Расчёт</span>',
   chips: ['Дух: 30', 'Гнёзд в камне: 2'],
   rot: [
     ['Пачка', ['[[Bloodied Blade]], клавишу держать', '[[Charged Slash]]: 5 цепных молний']],
-    ['Босс', ['[[Bloodied Blade]], клавишу держать', '[[Sword Slash|Обычный удар]]: удар и две волны', 'повторять']]
+    ['Одна цель, босс', ['[[Bloodied Blade]], клавишу держать', '[[Sword Slash|Автоатака]]: удар и две волны', 'повторять']]
   ],
   gems: [
     {n: 'Charged Slash', r: 'Пачки', up: 1, open: 2, s: [['Lightning Attunement', '+25% урона молнией'], ['Rapid Attacks I', '+15% скорости атаки']]},
     {n: 'Bloodied Blade', r: 'Вход в стойку, начинает каждую связку', up: 2, open: 2, s: [['Rage I', 'ярость: до +30% урона всем атакам'], ['Rapid Attacks I', '+15% скорости атаки']]},
     {n: 'Rending Dash', r: 'Рывок, с 14 уровня', up: 3, open: 2, s: []},
-    {n: 'Sword Slash', r: 'Обычный удар мечом. Камень не нужен: растёт с вашим уровнем', up: 0, open: 2, s: [['Brutality I', '+25% физ. урона'], ['Vampirism', 'раз в 6 с удар на 30% сильнее и лечит']]}
+    {n: 'Sword Slash', r: 'Обычный удар мечом, в игре Sword Slash. Камень не нужен: растёт с вашим уровнем', up: 0, open: 2, s: [['Brutality I', '+25% физ. урона'], ['Vampirism', 'раз в 6 с удар на 30% сильнее и лечит']]}
   ],
   spirit: [
     {n: 'Herald of Ash', r: '30 духа, с 10 уровня. Работает сам: добитые сильным ударом поджигают соседей', up: 0, open: 2, s: [['Magnified Area I', 'шире взрыв']]}
@@ -54,7 +54,7 @@ window.ACTS = [
     ['До 22', ['как в Акте 1, только мечом в две руки']],
     ['Пачка', ['[[Rending Dash]] по раненым: заряд', '[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с']],
     ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с']],
-    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]]: копит ярость для Blood Rage']]
+    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]]: копит ярость для Blood Rage']]
   ],
   gems: [
     {n: 'Charged Slash', r: 'Пачки до 22 уровня', up: 1, open: 2, s: [['Lightning Attunement', '+25% урона молнией'], ['Rapid Attacks I', '+15% скорости атаки']]},
@@ -98,7 +98,7 @@ window.ACTS = [
   rot: [
     ['Пачка', ['[[Bloodied Blade]], держать: Blood Stance', '[[Cyclone]] 6 с', '[[Rending Dash]] по раненым']],
     ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать', '[[Worldcutter]] до третьей стадии (с 41)', '[[Cyclone]] по кровавой земле']],
-    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]], пока не вернётся Blood Rage']]
+    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]], пока не вернётся Blood Rage']]
   ],
   gems: [
     {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']]},
@@ -143,7 +143,7 @@ window.ACTS = [
   rot: [
     ['Пачка', ['[[Rending Dash]] добивает кровоточащего: {{Blood-Soaked}}', '[[Cyclone]] 6 с, без Bloodied Blade']],
     ['Босс', ['[[Blood Rage]]: заряд', '[[Bloodied Blade]], держать', '[[Worldcutter]] до третьей стадии', '[[Cyclone]] по кровавой земле']],
-    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|удар]], пока не вернётся Blood Rage']]
+    ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]], пока не вернётся Blood Rage']]
   ],
   gems: [
     {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon II', 'до +40% урона за 2 с канала'], ['Lightning Attunement', '+25% урона молнией, шок'], ['Close Combat I', '+20% урона вплотную'], ['Heavy Swing', '+35% физ. урона, меньше маны']], note: 'Ronarray вместо Heavy Swing ставит [[Ancestral Call I]]: раз в 5 с два духа повторяют удар. Повторяют ли они весь спин — проверить. <span class="tg g">Догадка</span>'},

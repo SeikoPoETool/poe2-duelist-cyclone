@@ -64,7 +64,7 @@ ul.l li::marker,ol.l li::marker{color:var(--gold)}
 .rot li{display:flex;align-items:center;gap:4px}
 .rot li>span{border:1px solid #5a4630;background:#0006;border-radius:4px;padding:5px 11px}
 .rot li+li::before{content:"→";color:var(--gold);font-size:18px}
-.rotrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.rotrow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:baseline}
 .rotrow>b{color:var(--mute);font-size:15px}
 
 /* act tabs */
@@ -227,7 +227,7 @@ footer a{color:var(--ink)}
    <dl>
     <dt>Урон</dt><dd>[[Cyclone]], по боссам [[Worldcutter]]</dd>
     <dt>Усиление</dt><dd>шоковая земля, +50% урона: сапоги [[Wake of Destruction]] или [[Blade Conduit]]</dd>
-    <dt>До 22 уровня</dt><dd>[[Charged Slash]] и обычный удар из стойки</dd>
+    <dt>До 22 уровня</dt><dd>[[Charged Slash]] по пачкам, [[Sword Slash|автоатака]] по боссам</dd>
     <dt>Оружие</dt><dd>два меча, с ~16 уровня двуручный</dd>
     <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
     <dt>Заряды</dt><dd>[[Rending Dash]] по пачкам, [[Blood Rage]] на боссе</dd>
@@ -305,7 +305,7 @@ footer a{color:var(--ink)}
    <ul class="l">
     <li>[[Worldcutter]] держите до третьей стадии: она бьёт вчетверо сильнее первой.</li>
     <li>После него на полу 8 с лежит кровавая земля: Циклон на ней кровавый без нового заряда.</li>
-    <li>Нет заряда — [[Bloodied Blade]] и [[Sword Slash|обычный удар]]: это сильнее, чем крутиться без крови. <span class="tg c">Расчёт</span></li>
+    <li>Нет заряда — [[Bloodied Blade]] и [[Sword Slash|автоатака]]: это сильнее, чем крутиться без крови. <span class="tg c">Расчёт</span></li>
     <li>Заряды от пачек берегите на начало боя.</li>
    </ul>
   </div>
@@ -409,7 +409,8 @@ const A = ACTS, T = TREE;
 
 /* ---------- build by acts ---------- */
 const img = n => 'img/' + n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
-const nb = n => esc(n).replace(/ (I{1,3})$/, '\u00a0$1');
+const SHOW = {'Sword Slash': 'Автоатака'}; /* the game calls the basic attack Sword Slash, too close to Charged Slash */
+const nb = n => esc(SHOW[n] || n).replace(/ (I{1,3})$/, '\u00a0$1');
 const pic = n => '<img src="' + img(n) + '" alt="" loading="lazy">';
 const lnk = (n, inner) => '<a class="t n" data-n="' + esc(n) + '" tabindex="0">' + (inner || nb(n)) + '</a>';
 /* Acts 5-6 and maps reuse the previous setup with small changes */
@@ -423,11 +424,11 @@ function setup(a) {
 function gemRow(g) {
   const sup = g.s.map(([n, why], i) => '<li class="sup' + (i >= g.open ? ' lock' : '') + '">' + lnk(n, pic(n) + nb(n)) + '<small>' + esc(why) + '</small></li>').join('') || '<li class="sup none">без саппортов</li>';
   return '<div class="gem' + (g.alt ? ' alt' : '') + '"><div class="gm"><span class="pr' + (g.up ? '' : ' no') + '" title="' + (g.alt ? 'на выбор' : g.up ? 'порядок прокачки' : 'не качать') + '">' + (g.alt ? 'или' : g.up || '–') + '</span>' +
-    lnk(g.n, pic(g.n)) + '<div>' + lnk(g.n, '<span class="nm">' + esc(g.n) + '</span>') + '<small>' + esc(g.r) + '</small></div></div><ol class="sups">' + sup + '</ol>' + (g.note ? '<p class="gn">' + g.note + '</p>' : '') + '</div>';
+    lnk(g.n, pic(g.n)) + '<div>' + lnk(g.n, '<span class="nm">' + nb(g.n) + '</span>') + '<small>' + esc(g.r) + '</small></div></div><ol class="sups">' + sup + '</ol>' + (g.note ? '<p class="gn">' + g.note + '</p>' : '') + '</div>';
 }
 const GR = {skill: ['Камни умений', 'Uncut Skill Gem'], support: ['Камни поддержки', 'Uncut Support Gem'], spirit: ['Камни духа', 'Uncut Spirit Gem'], orb: ['Lesser Jeweller\'s Orb', 'Jeweller\'s Orb']};
 function dropRow(a, k, d, i) {
-  const what = d.text ? d.text : d.up ? '<i>поднять</i> ' + lnk(d.cut) + (typeof d.lv === 'number' ? ' <i>до ' + d.lv + '</i>' : '') : lnk(d.cut) + (d.to ? ' <i>в ' + esc(d.to) + '</i>' : '');
+  const what = d.text ? d.text : d.up ? '<i>поднять</i> ' + lnk(d.cut) + (typeof d.lv === 'number' ? ' <i>до ' + d.lv + '</i>' : '') : lnk(d.cut) + (d.to ? ' <i>в ' + (d.to === 'Sword Slash' ? 'автоатаку' : esc(d.to)) + '</i>' : '');
   return '<div class="dr' + (d.hot ? ' hot' : '') + '"><input type="checkbox" data-c="' + a.id + '-' + k + i + '" aria-label="Получено: ' + esc(d.at) + '">' + (d.text ? pic('Jeweller\'s Orb') : lnk(d.cut, pic(d.cut))) +
     '<div><div class="w">' + what + (d.keep ? ' <i class="kp">· отложить</i>' : '') + '</div><small>' + (d.lv ? '<b>' + (typeof d.lv === 'number' ? 'ур. ' + d.lv : d.lv) + '</b> · ' : '') + esc(d.at) + (d.note ? ' · ' + esc(d.note) : '') + (d.src === 'g' ? ' <span class="gd">гайд</span>' : '') + '</small></div></div>';
 }

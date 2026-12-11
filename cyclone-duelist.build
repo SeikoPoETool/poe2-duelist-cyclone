@@ -1,7 +1,7 @@
 {
     "name": "Кровавый Циклон",
     "author": "SeikoPoETool",
-    "description": "Дуэлянт, Master-at-Arms, PoE2 1.0. До 22 уровня Charged Slash и обычный удар из стойки, потом Циклон из Blood Stance. Подробно: seikopoetool.github.io/poe2-duelist-cyclone",
+    "description": "Дуэлянт, Master-at-Arms, PoE2 1.0. До 22 уровня Charged Slash и автоатака из стойки, потом Циклон из Blood Stance. Подробно: seikopoetool.github.io/poe2-duelist-cyclone",
     "ascendancy": "Duelist1",
     "passives": [
         {
@@ -1052,7 +1052,7 @@
                 1,
                 100
             ],
-            "additional_text": "<grey>{Вход в стойку: ударить и держать клавишу. Редких и боссов добивайте обычным ударом из стойки. С Frenzy Charge или по парированному врагу даёт Blood Stance.}",
+            "additional_text": "<grey>{Вход в стойку: ударить и держать клавишу. Редких и боссов бейте автоатакой из стойки. С Frenzy Charge или по парированному врагу даёт Blood Stance.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemRage",
