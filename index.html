@@ -106,6 +106,7 @@ ul.l li::marker,ol.l li::marker{color:var(--gold)}
 .sup.lock img{border-style:dashed;border-color:var(--mute);filter:saturate(.35) brightness(.75)}
 .sup.lock a{color:var(--mute)}
 .sup.none{grid-column:1/-1;text-align:left;color:var(--mute);align-self:center}
+.gem.alt{padding-top:4px;border-top:0}.gem.alt .pr{font:600 12.5px "Source Sans 3",sans-serif;line-height:22px;border:0}
 .gem .gn{grid-column:2;margin:0;font-size:14.5px;color:var(--mute);max-width:none}
 
 /* guaranteed gems */
@@ -135,6 +136,8 @@ ul.l li::marker,ol.l li::marker{color:var(--gold)}
 .slot{border:1px solid #5a4630;border-radius:3px;background:radial-gradient(circle at 50% 55%,#2b241b,#0c0a07 75%);padding:3px;cursor:pointer;display:grid;place-items:center;overflow:hidden}
 .slot img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;min-height:0}
 .slot:hover,.slot:focus-visible{border-color:var(--gold2);box-shadow:0 0 10px #d4ae6459;outline:none}
+.s2{align-self:center;margin-left:14px;font:700 15px Cinzel,serif;color:var(--gold)}
+.belt2 .slot.two{width:calc(var(--u)*1.4)}
 .slot.ghost{opacity:.28;cursor:default;box-shadow:none;border-color:var(--line)}
 .gl{margin:0;padding:0 14px 14px;font-size:14.5px;display:grid;gap:6px;list-style:none}
 .gl b{color:var(--gold2)}
@@ -195,6 +198,14 @@ footer a{color:var(--ink)}
 .ich p{margin:0 0 6px;font-size:14px}
 .ich ul{margin:0 0 6px;padding-left:16px;font-size:14px}
 .ich .was{color:var(--was)}
+.rare .ih{background:linear-gradient(#3d3413,#171206);border-color:#7a6a2a}.rare .in,.rare .ib{color:#ffff77}
+.mods{border-top:1px solid #5a4630;padding:4px 14px 10px;text-align:left}
+.mh{margin:8px 0 4px;font:700 13.5px "Source Sans 3",sans-serif;color:#c8bfae}
+.md{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin:4px 0;color:#8888ff;font-size:15px;line-height:1.3}
+.md>span{width:21px;height:21px;border-radius:50%;background:var(--gold);color:#120d08;font:700 13px/21px Cinzel,serif;text-align:center}
+.md.lo>span{background:none;border:1px solid #5a4630;color:var(--mute);line-height:19px}
+.md small{display:block;color:var(--mute);font-size:13.5px}
+.ifoot p{margin:0 0 4px;font-size:14px;color:#d8d0c0}
 .ifoot{border-top:1px solid #2c241b;padding:6px 14px 8px;font-size:13px;color:var(--mute);text-align:left}
 .ifoot a{color:var(--gold2)}
 
@@ -214,11 +225,13 @@ footer a{color:var(--ink)}
   </div>
   <div class="facts-box">
    <dl>
-    <dt>Урон</dt><dd>[[Cyclone]], на боссах ещё [[Worldcutter]]</dd>
-    <dt>До 22 уровня</dt><dd>[[Charged Slash]], молния</dd>
-    <dt>Оружие</dt><dd>с 22 уровня двуручный меч</dd>
-    <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge</dd>
-    <dt>Заряды</dt><dd>[[Rending Dash]], [[Blood Rage]], с Акта 3 [[Combat Frenzy]]</dd>
+    <dt>Урон</dt><dd>[[Cyclone]], по боссам [[Worldcutter]]</dd>
+    <dt>Усиление</dt><dd>[[Blade Conduit]]: шоковая земля, +50% урона Циклона</dd>
+    <dt>До 22 уровня</dt><dd>[[Charged Slash]] и обычный удар из стойки</dd>
+    <dt>Оружие</dt><dd>два меча, с ~16 уровня двуручный</dd>
+    <dt>Вход в стойку</dt><dd>[[Bloodied Blade]] + Frenzy Charge или {{Parry}}</dd>
+    <dt>Заряды</dt><dd>[[Rending Dash]] по пачкам, [[Blood Rage]] на боссе</dd>
+    <dt>Бафф</dt><dd>[[War Banner]]: +25% урона и скорости атаки</dd>
    </dl>
   </div>
  </div>
@@ -270,29 +283,51 @@ footer a{color:var(--ink)}
     <tbody>
      <tr><td><b>[[Rending Dash]]</b></td><td>За каждого убитого рывком: обычный и магический — 1, редкий — 2, уникальный — 3.</td><td>14 ур.</td></tr>
      <tr><td><b>[[Blood Rage]]</b></td><td>Тратит всю ярость. 30 ярости — 1 заряд точно и 50% на второй. Перезарядка 9,3–8 с.</td><td>22 ур.</td></tr>
-     <tr><td><b>[[Combat Frenzy]]</b></td><td>Сам даёт 1 заряд раз в 7 с, когда вы кого-то пините. Пинят взрывы [[Herald of Blood]] с саппортом [[Pin]].</td><td>Акт 3</td></tr>
-     <tr><td>{{Parry}}</td><td>Парированный враг заменяет заряд. Есть у двух мечей и у [[Flourished Longsword]].</td><td>1 ур.</td></tr>
-     <tr><td>Defensive Styles</td><td>1 заряд за отклонённый удар, если 4 с не было других отклонений.</td><td>карты</td></tr>
+     <tr><td>[[Combat Frenzy]]</td><td>Сам даёт 1 заряд раз в 7 с, когда вы кого-то пините. Пинят взрывы [[Herald of Blood]] с саппортом [[Pin]].</td><td>90 духа</td></tr>
+     <tr><td><b>{{Parry}}</b></td><td>Заменяет заряд: парируйте удар и сразу бейте [[Bloodied Blade]]. Нужны два меча на втором наборе оружия.</td><td>1 ур.</td></tr>
+     <tr><td>Bait and Switch</td><td>1 заряд за отклонённый удар, если 4 с не было других отклонений.</td><td>карты</td></tr>
     </tbody>
    </table></div>
   </div>
  </div>
- <h3>Босс</h3>
- <ul class="l">
-  <li>С [[Worldcutter]] одного заряда хватает до ~14 с волн вместо 6: 6 с из стойки и 8 с по кровавой земле. <span class="tg c">Расчёт</span></li>
-  <li>[[Blade Conduit]] повторяйте раз в ~8 с: шок — это +20% урона по боссу, и от кровотечения тоже.</li>
-  <li>[[Bloodhound's Mark]] превращает кровопотерю в тяжёлое оглушение. Оглушили — метка взрывается, а босс стоит.</li>
- </ul>
+ <div class="grid2">
+  <div>
+   <h3>Шоковая земля: +50% урона</h3>
+   <ul class="l">
+    <li>Циклон, проехав по стихийной земле, получает 50% урона этой стихией сверху. Кровавые волны тоже.</li>
+    <li>Шоковую землю на 4 с оставляет [[Blade Conduit]] (31 уровень). Сразу после него — стойка и Циклон.</li>
+    <li>Враги под таким Циклоном в шоке: получают ещё на 20% больше урона.</li>
+    <li>Держится ли стихия, когда съехали с земли, — проверить. <span class="tg g">Догадка</span></li>
+   </ul>
+   <h3>Босс: три ускорителя</h3>
+   <ul class="l">
+    <li><b>[[War Banner]]</b> (10 уровень). Слава копится ударами, на боссе полная примерно за 5 с. Знамя стоит 10 с: держите его всегда.</li>
+    <li><b>[[Worldcutter]]</b> (41 уровень). Держите до третьей стадии: она бьёт вчетверо сильнее первой. Перед ним [[Echoing Strikes]]: по копии удара за каждый заряд и ещё одна, стойку не сбивает.</li>
+    <li>После Worldcutter на полу 8 с лежит кровавая земля. Поверх — [[Blade Conduit]], и Циклон сразу кровавый и шоковый без нового заряда.</li>
+    <li>Нет зарядов — [[Bloodied Blade]] и [[Sword Slash|обычный удар]]: это сильнее, чем крутиться без крови. <span class="tg c">Расчёт</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Как парировать</h3>
+   <ol class="l">
+    <li>На второй набор повесьте два старых меча и назначьте {{Parry}} только на него. Игра сама сменит оружие по кнопке.</li>
+    <li>Держите Parry, когда босс замахнулся. Блок — враг парирован на 2 с.</li>
+    <li>Сразу [[Bloodied Blade]], держать: Blood Stance без заряда.</li>
+   </ol>
+   <p class="note">Отдельный щит (Targe) не нужен: эффект тот же, два меча уже есть. Не парируйте всё подряд: каждый блок копит оглушение на вас.</p>
+  </div>
+ </div>
 </section>
 
 <section id="asc">
  <h2>Восхождение: Master-at-Arms</h2>
  <ol class="l">
-  <li><b>Formative Years → Blood of the Arena</b> (Акт 2). 20% физ. урона становится кровопотерей, от неё лечитесь.</li>
-  <li><b>Manifold Master → Determination</b> на основной набор оружия (Акт 3). Вампирский буст раз в 6 с и Intimidate за убийство. 6 очков дерева станут очками набора: вложите их в тот же набор.</li>
+  <li><b>Manifold Master → Determination</b> на основной набор оружия (Акт 2). Раз в 6 с удар на 30% сильнее и лечит, убийство вешает Intimidate. Освобождает гнездо от Vampirism. 6 очков дерева станут очками набора: вложите их в тот же набор.</li>
+  <li><b>Formative Years → Pit Fighter</b> (Акт 3). Даёт Blood of the Arena: 20% физ. урона становится кровопотерей, от неё лечитесь.</li>
   <li><b>Traditions of Combat → Vaal Artefacts</b> (перед картами). 10% шанс усугубить кровотечение: оно бьёт вдвое сильнее. Умираете — возьмите <b>Karui</b>: +200 здоровья и Guard от флакона маны.</li>
-  <li><b>Defensive Styles → Deflect + Frenzy Charge</b> (карты). После неё не берите рейтинг дефлекта ни на дереве, ни на вещах: частые отклонения не дают получать заряд.</li>
+  <li><b>Defensive Styles → Bait and Switch</b> (карты). Отклонённый удар даёт Frenzy Charge. После неё не берите рейтинг дефлекта ни на дереве, ни на вещах: частые отклонения не дают получать заряд.</li>
  </ol>
+ <p class="note">Вариант из гайда FGKorbyn21: в Акте 2 взять Knight → Bannerlord of the Vaal. Тогда знамя само оставляет кровавую землю, и Циклон под ним кровавый без зарядов. В Акте 3 он меняет Knight на Master-at-Arms, на это нужно около 7000 золота.</p>
 </section>
 
 <section id="swords">
@@ -301,8 +336,9 @@ footer a{color:var(--ink)}
   <div class="scroll"><table class="tbl">
    <thead><tr><th class="n">Ур.</th><th>Двуручный меч</th><th>Зачем</th></tr></thead>
    <tbody>
-    <tr><td class="n">9</td><td>[[Vampiric Longsword]]</td><td>8–12% лича здоровья</td></tr>
-    <tr><td class="n">16</td><td>[[Rippled Longsword]]</td><td>10–15% шанс обновить кровотечение</td></tr>
+    <tr><td class="n">9</td><td>[[Vampiric Longsword]]</td><td>8–12% лича здоровья, если умираете</td></tr>
+    <tr><td class="n">16</td><td><b>[[Rippled Longsword]]</b></td><td>первый хороший двуручный: меняйте на него два меча</td></tr>
+    <tr><td class="n">27</td><td>[[Arced Blade]]</td><td>больше всего урона до Акта 3</td></tr>
     <tr><td class="n">33</td><td><b>[[Flourished Longsword]]</b></td><td>Parry: стойка и без заряда</td></tr>
     <tr><td class="n">37</td><td><b>[[Saw Blade]]</b></td><td>+20–25% площади умениям из стойки</td></tr>
     <tr><td class="n">51</td><td>[[Claymore]]</td><td>добивает боссов (Culling Strike)</td></tr>
@@ -312,7 +348,7 @@ footer a{color:var(--ink)}
    </tbody>
   </table></div>
   <div class="box">
-   <p><b>Что искать на мече:</b> повышенный и добавленный физический урон, потом накопление оглушения (оно же ускоряет Pin).</p>
+   <p><b>Что искать на мече:</b> повышенный и добавленный физический урон, потом уровень умений ближнего боя.</p>
    <p>Скорость атаки нужна меньше: она удорожает Циклон. В гнёзда — [[Mind Rune]].</p>
    <p class="note">Урон меча важнее базы: сильный редкий меч прошлого этапа не меняйте на слабый новый.</p>
   </div>
@@ -353,12 +389,13 @@ footer a{color:var(--ink)}
 </div></main>
 
 <footer class="band"><div class="wrap">
- <p>Теорикрафт по данным релиза 1.0 от 11 декабря 2026, в игре ещё не проверен. Награды квестов и камни — <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0), тайники и боссы — <a href="https://maxroll.gg/poe2/getting-started/act-1-campaign-secrets" target="_blank" rel="noopener">Maxroll</a>, дерево — файл GGG. Идеи Determination, Burgeon и Worldcutter на боссах — из гайда Ronarray на Mobalytics. Тексты игры и иконки © Grinding Gear Games. Фанатская страница, не связана с Grinding Gear Games.</p>
+ <p>Теорикрафт по данным релиза 1.0 от 11 декабря 2026, в игре ещё не проверен. Награды квестов и камни — <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0), тайники и боссы — <a href="https://maxroll.gg/poe2/getting-started/act-1-campaign-secrets" target="_blank" rel="noopener">Maxroll</a>, дерево — файл GGG. Идеи — из гайдов Ronarray и FGKorbyn21 на Mobalytics: Determination, шоковая земля, Worldcutter с Echoing Strikes, обычный удар из стойки. Тексты игры и иконки © Grinding Gear Games. Фанатская страница, не связана с Grinding Gear Games.</p>
 </div></footer>
 <div id="card" role="tooltip"></div>
 
 <script src="tree.js"></script>
 <script src="acts.js"></script>
+<script src="gear.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -374,15 +411,15 @@ const pic = n => '<img src="' + img(n) + '" alt="" loading="lazy">';
 const lnk = (n, inner) => '<a class="t n" data-n="' + esc(n) + '" tabindex="0">' + (inner || nb(n)) + '</a>';
 /* Acts 5-6 and maps reuse the previous setup with small changes */
 function setup(a) {
-  if (!a.like) return {gems: a.gems, spirit: a.spirit};
+  if (!a.like) return {gems: a.gems, spirit: a.spirit, rot: a.rot};
   const c = JSON.parse(JSON.stringify(setup(A.find(x => x.id === a.like))));
-  for (const n in a.patch || {}) c.gems.find(g => g.n === n).s[4] = a.patch[n].s4;
+  for (const n in a.patch || {}) c.gems.find(g => g.n === n).s[a.patch[n][0]] = a.patch[n][1];
   if (a.allOpen) c.gems.concat(c.spirit).forEach(g => g.open = 5);
   return c;
 }
 function gemRow(g) {
   const sup = g.s.map(([n, why], i) => '<li class="sup' + (i >= g.open ? ' lock' : '') + '">' + lnk(n, pic(n) + nb(n)) + '<small>' + esc(why) + '</small></li>').join('') || '<li class="sup none">без саппортов</li>';
-  return '<div class="gem"><div class="gm"><span class="pr' + (g.up ? '' : ' no') + '" title="' + (g.up ? 'порядок прокачки' : 'не качать') + '">' + (g.up || '–') + '</span>' +
+  return '<div class="gem' + (g.alt ? ' alt' : '') + '"><div class="gm"><span class="pr' + (g.up ? '' : ' no') + '" title="' + (g.alt ? 'на выбор' : g.up ? 'порядок прокачки' : 'не качать') + '">' + (g.alt ? 'или' : g.up || '–') + '</span>' +
     lnk(g.n, pic(g.n)) + '<div>' + lnk(g.n, '<span class="nm">' + esc(g.n) + '</span>') + '<small>' + esc(g.r) + '</small></div></div><ol class="sups">' + sup + '</ol>' + (g.note ? '<p class="gn">' + g.note + '</p>' : '') + '</div>';
 }
 const GR = {skill: ['Камни умений', 'Uncut Skill Gem'], support: ['Камни поддержки', 'Uncut Support Gem'], spirit: ['Камни духа', 'Uncut Spirit Gem'], orb: ['Lesser Jeweller\'s Orb', 'Jeweller\'s Orb']};
@@ -403,19 +440,20 @@ function dropsHtml(a) {
     if (k === 'support' && a.supNone) h += '<p class="sub" style="padding-top:2px">' + a.supNone + '</p>';
     h += l.map((d, i) => dropRow(a, k, d, i)).join('');
   }
-  return h + '<p class="foot">' + a.rnd + '</p>' + (a.guess ? '<p class="foot"><span class="tg g">Догадка</span> ' + a.guess + '</p>' : '') + '</div>';
+  return h + '<p class="foot">' + a.rnd + '</p>' + (a.skip ? '<p class="foot"><b>Пропускаем:</b> ' + a.skip + '</p>' : '') + (a.guess ? '<p class="foot"><span class="tg g">Догадка</span> ' + a.guess + '</p>' : '') + '</div>';
 }
 const AREA = {weapon: '1/1/5/3', helm: '1/4/3/6', body: '3/4/6/6', belt: '6/4/7/6', gloves: '5/1/7/3', boots: '5/7/7/9', ring1: '4/3/5/4', amulet: '3/6/4/7', ring2: '4/6/5/7'};
 function gearHtml(a) {
-  const g = a.gear, slot = (k, st) => '<button type="button" class="t slot" data-s="' + a.id + ':' + k + '" style="' + (st || '') + '" aria-label="' + MODS[k][0] + '">' + pic(g[k][0]) + '</button>';
-  const hints = Object.keys(g).filter(k => g[k][2]).map(k => '<li><b>' + MODS[k][0] + ':</b> ' + esc(g[k][2]) + '</li>').join('');
-  return '<div class="pan"><h4>Вещи</h4><div class="dollw"><div class="doll">' + Object.keys(AREA).map(k => slot(k, 'grid-area:' + AREA[k])).join('') +
-    '<span class="slot ghost" style="grid-area:1/7/5/9" aria-hidden="true">' + pic(g.weapon[0]) + '</span></div><div class="belt2">' + ['life', 'mana', 'charm'].map(k => slot(k)).join('') + '</div></div><ul class="gl">' + hints + '<li class="note">Наведите на вещь: база, уровень и нужные моды.</li></ul></div>';
+  const g = GEAR[a.id], slot = (k, st, c) => '<button type="button" class="t slot' + (c || '') + '" data-s="' + a.id + ':' + k + '" style="' + (st || '') + '" aria-label="' + esc(g[k].c + ': ' + g[k].n) + '">' + pic(g[k].p || g[k].n) + '</button>';
+  const hints = [['weapon', 'Меч'], ['set2', 'Второй набор']].filter(x => g[x[0]]).map(([k, n]) => '<li><b>' + n + ':</b> ' + esc(g[k].h) + '</li>').join('');
+  return '<div class="pan"><h4>Вещи</h4><p class="sub">Наведите на вещь: моды по важности, сверху самое нужное.</p><div class="dollw"><div class="doll">' + Object.keys(AREA).map(k => slot(k, 'grid-area:' + AREA[k])).join('') +
+    (g.off ? slot('off', 'grid-area:1/7/5/9') : '<span class="slot ghost" style="grid-area:1/7/5/9" aria-hidden="true">' + pic(g.weapon.n) + '</span>') + '</div><div class="belt2">' + ['life', 'mana', 'charm'].map(k => slot(k)).join('') +
+    (g.set2 ? '<span class="s2">II</span>' + slot('set2', '', ' two') : '') + '</div></div><ul class="gl">' + hints + '</ul></div>';
 }
 function treeHtml(a, prev) {
   const n = a.tree, R = T.r, nt = [];
   for (let i = prev + 1; i <= n; i++) if (R[i][2] === 1) nt.push('<li><span class="p">' + i + '</span><div><b>' + esc(R[i][3]) + '</b><small>' + esc(R[i][4]) + '</small></div></li>');
-  return '<div class="pan"><h4>Дерево: ' + (prev ? 'очки ' + (prev + 1) + '–' + n : 'первые ' + n + ' очков') + '</h4><div class="tw" data-n="' + n + '" data-p="' + prev + '"></div><ol class="ntb">' + nt.join('') + '</ol>' + (a.asc ? '<p class="foot">Восхождение. ' + a.asc + '</p>' : '') + '</div>';
+  return '<div class="pan"><h4>Дерево: ' + (prev ? 'очки ' + (prev + 1) + '–' + n : 'первые ' + n + ' очков') + '</h4><div class="tw" data-n="' + n + '" data-p="' + prev + '"></div><ol class="ntb">' + nt.join('') + '</ol>' + (a.tn ? '<p class="foot">' + a.tn + '</p>' : '') + (a.asc ? '<p class="foot">Восхождение. ' + a.asc + '</p>' : '') + '</div>';
 }
 /* tree picture: drawn when the tab is first opened, zoomed to the part that is taken by then */
 function drawTree(w) {
@@ -459,7 +497,7 @@ $('#panes').innerHTML = A.map((a, i) => {
   const s = setup(a);
   return '<div class="act" role="tabpanel" id="' + a.id + '" aria-labelledby="t-' + a.id + '" hidden>' +
     '<div class="hd"><h3>' + a.title + '</h3><div class="chips">' + a.chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div></div><p class="goal">' + a.goal + '</p>' +
-    a.rot.map(([n, l]) => '<div class="rotrow"><b>' + n + '</b><ol class="rot">' + l.map(x => '<li><span>' + x + '</span></li>').join('') + '</ol></div>').join('') +
+    s.rot.map(([n, l]) => '<div class="rotrow"><b>' + n + '</b><ol class="rot">' + l.map(x => '<li><span>' + x + '</span></li>').join('') + '</ol></div>').join('') +
     '<div class="cols" style="--n:' + Math.max(...s.gems.concat(s.spirit).map(g => g.s.length)) + '"><div><div class="pan"><h4>Умения и саппорты</h4><p class="sub">Цифра — в каком порядке поднимать уровень, прочерк — не качать. Саппорты вставляйте слева направо' + (a.allOpen ? '.' : '; бледные — когда откроется гнездо.') + '</p>' + s.gems.map(gemRow).join('') +
     '<div class="gh">' + pic('Uncut Spirit Gem') + 'Баффы за дух</div>' + s.spirit.map(gemRow).join('') + '</div>' + treeHtml(a, i ? A[i - 1].tree : 0) + '</div><div>' + dropsHtml(a) + gearHtml(a) + '</div></div></div>';
 }).join('');
@@ -536,11 +574,15 @@ function kwHtml(s) {
   return '<div class="ic ic-k"><div class="ih"><div class="in">' + esc(k[2] || k[0]) + '</div><div class="ib">' + (k[2] && k[2] !== k[0] ? esc(k[0]) + ' · ' : '') + 'Игровой термин</div></div><div class="kd">' + esc(k[3] || k[1] || '') + '</div>' +
     '<div class="ifoot">' + (k[4] ? 'Краткое пояснение для этого гайда по тексту игры 1.0.' : '<a href="' + pdb(s) + '" target="_blank" rel="noopener">Открыть на poe2db ↗</a>') + '</div></div>';
 }
+/* item card in the look of the game: base stats, requirements, implicit, then mods by priority */
 function slotHtml(v) {
-  const [id, k] = v.split(':'), a = A.find(x => x.id === id), g = a.gear[k], m = MODS[k];
-  const fl = k === 'life' || k === 'mana' || k === 'charm';
-  return '<div class="ic ic-i"><div class="ih"><div class="in">' + esc(fl ? m[0] : g[0]) + '</div><div class="ib">' + (fl ? a.tab : m[0] + (g[1] > 1 ? ' · уровень ' + g[1] : '')) + '</div></div><div class="kd"><p><b>Что искать, по порядку:</b></p><ul>' +
-    (g[3] || m[id === 'maps' ? 2 : 1]).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (g[2] ? '<p style="margin-top:8px">' + esc(g[2]) + '</p>' : '') + '</div>' + (fl ? '' : '<div class="ifoot">' + (k === 'weapon' ? 'Урон важнее базы: сильный редкий меч не меняйте на слабый.' : 'База — ориентир. Подойдёт любая с нужными модами.') + '</div>') + '</div>';
+  const [id, k] = v.split(':'), g = GEAR[id][k], mods = g.m || [], sep = '<div class="isep"></div>', rare = mods.length ? ' rare' : '';
+  let n = 0;
+  const grp = (f, t) => { const l = mods.filter(m => m[0] === f); return l.length ? '<div class="mh">' + t + '</div>' + l.map(m => '<div class="md' + (f ? '' : ' lo') + '"><span>' + (++n) + '</span><div>' + esc(m[1]) + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</div></div>').join('') : ''; };
+  const parts = [(g.s || []).map(x => '<div class="ln p">' + esc(x[0]) + ': <b>' + esc(x[1]) + '</b></div>').join(''), g.r ? '<div class="ln p">Требуется: <b>' + esc(g.r) + '</b></div>' : '', (g.i || []).map(x => '<div class="ln m">' + esc(x) + '</div>').join('')].filter(Boolean);
+  return '<div class="ic ic-i' + rare + '"><div class="ih"><div class="in">' + esc(g.c) + '</div><div class="ib">' + esc(g.n) + '</div></div><div class="ibody">' + parts.join(sep) + '</div>' +
+    (mods.length ? '<div class="mods">' + grp(1, 'Обязательно') + grp(0, 'Хорошо иметь') + '</div>' : '') +
+    '<div class="ifoot">' + (g.h ? '<p>' + esc(g.h) + '</p>' : '') + (mods.length ? 'Цифры — лучшее, что может выпасть к концу этапа.' : '') + '</div></div>';
 }
 function nodeHtml(i) {
   const q = T.r[i];

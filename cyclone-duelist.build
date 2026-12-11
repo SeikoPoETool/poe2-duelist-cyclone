@@ -1,7 +1,7 @@
 {
     "name": "Кровавый Циклон",
     "author": "SeikoPoETool",
-    "description": "Дуэлянт, Master-at-Arms, PoE2 1.0. До 22 уровня молния через Charged Slash, потом Циклон из Blood Stance. Подробно: seikopoetool.github.io/poe2-duelist-cyclone",
+    "description": "Дуэлянт, Master-at-Arms, PoE2 1.0. До 22 уровня Charged Slash и обычный удар из стойки, потом Циклон из Blood Stance. Подробно: seikopoetool.github.io/poe2-duelist-cyclone",
     "ascendancy": "Duelist1",
     "passives": [
         {
@@ -41,53 +41,38 @@
             "additional_text": "<gold>{Очко 5}\n<grey>{+15% урона атак, ещё +10% после убийства, +5 к Силе и Ловкости}"
         },
         {
-            "id": "armour_and_evasion27",
+            "id": "projectiles7",
             "level_interval": [
                 3,
                 100
             ]
         },
         {
-            "id": "armour_and_evasion28",
-            "level_interval": [
-                4,
-                100
-            ],
-            "additional_text": "<gold>{Очко 7}\n<grey>{Атаки на 10% дешевле, +20% порога оглушения, +20% уклонения после удара}"
-        },
-        {
-            "id": "projectiles7",
-            "level_interval": [
-                5,
-                100
-            ]
-        },
-        {
             "id": "projectiles6__",
             "level_interval": [
-                6,
+                4,
                 100
             ]
         },
         {
             "id": "projectiles28_",
             "level_interval": [
-                6,
+                5,
                 100
             ],
-            "additional_text": "<gold>{Очко 10}\n<grey>{+15% урона в ближнем бою, +15% площади с двуручным}"
+            "additional_text": "<gold>{Очко 8}\n<grey>{+15% урона в ближнем бою, +15% площади с двуручным}"
         },
         {
             "id": "projectiles4__",
             "level_interval": [
-                7,
+                6,
                 100
             ]
         },
         {
             "id": "dexterity30_",
             "level_interval": [
-                8,
+                6,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -95,76 +80,15 @@
         {
             "id": "strength37",
             "level_interval": [
-                9,
+                7,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "attributes30_",
-            "level_interval": [
-                9,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "dexterity13",
-            "level_interval": [
-                10,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "attributes42",
-            "level_interval": [
-                11,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "attributes45",
-            "level_interval": [
-                12,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "bleed10",
-            "level_interval": [
-                13,
-                100
-            ]
-        },
-        {
-            "id": "bleed25",
-            "level_interval": [
-                13,
-                100
-            ]
-        },
-        {
-            "id": "bleed19_",
-            "level_interval": [
-                14,
-                100
-            ]
-        },
-        {
-            "id": "bleed5",
-            "level_interval": [
-                15,
-                100
-            ],
-            "additional_text": "<gold>{Очко 21}\n<grey>{+40% силы кровотечения у умений из стойки}"
         },
         {
             "id": "strength36",
             "level_interval": [
-                16,
+                8,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -172,125 +96,66 @@
         {
             "id": "two_handed7",
             "level_interval": [
-                17,
+                9,
                 100
             ]
         },
         {
             "id": "two_handed5_",
             "level_interval": [
-                17,
+                9,
                 100
             ]
         },
         {
             "id": "two_handed6",
             "level_interval": [
-                18,
+                10,
                 100
             ]
         },
         {
             "id": "two_handed20",
             "level_interval": [
-                19,
+                11,
                 100
             ]
         },
         {
             "id": "two_handed17",
             "level_interval": [
-                20,
+                12,
                 100
             ]
         },
         {
             "id": "two_handed18",
             "level_interval": [
-                21,
+                13,
                 100
             ],
-            "additional_text": "<gold>{Очко 28}\n<grey>{+25% урона двуручным, +15% к накоплению оглушения}"
+            "additional_text": "<gold>{Очко 18}\n<grey>{+25% урона двуручным, +15% к накоплению оглушения}"
         },
         {
-            "id": "life_regeneration25",
+            "id": "two_handed14",
             "level_interval": [
-                21,
-                100
-            ]
-        },
-        {
-            "id": "life_regeneration17_",
-            "level_interval": [
-                22,
+                13,
                 100
             ],
-            "additional_text": "<gold>{Очко 30}\n<grey>{0,75% здоровья в секунду, флакон здоровья лечит на 40% быстрее}"
+            "additional_text": "<gold>{Очко 19}\n<grey>{+12% площади атак, +10 к Силе}"
         },
         {
-            "id": "strength38",
+            "id": "two_handed15",
             "level_interval": [
-                23,
+                14,
                 100
             ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength39_",
-            "level_interval": [
-                24,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "bleed21_",
-            "level_interval": [
-                25,
-                100
-            ]
-        },
-        {
-            "id": "bleed15",
-            "level_interval": [
-                25,
-                100
-            ]
-        },
-        {
-            "id": "bleed6",
-            "level_interval": [
-                26,
-                100
-            ],
-            "additional_text": "<gold>{Очко 35}\n<grey>{+20% урона по кровоточащим, кровотечение на 10% быстрее}"
-        },
-        {
-            "id": "life_leech4",
-            "level_interval": [
-                27,
-                100
-            ]
-        },
-        {
-            "id": "life_leech11",
-            "level_interval": [
-                28,
-                100
-            ]
-        },
-        {
-            "id": "life_leech13",
-            "level_interval": [
-                29,
-                100
-            ],
-            "additional_text": "<gold>{Очко 38}\n<grey>{+15% лича здоровья, +40% брони и уклонения во время лича}"
+            "additional_text": "<gold>{Очко 20}\n<grey>{+15% меткости, +10 к Ловкости}"
         },
         {
             "id": "dexterity69",
             "level_interval": [
-                29,
+                15,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -298,29 +163,45 @@
         {
             "id": "melee23_",
             "level_interval": [
-                30,
+                16,
                 100
             ]
         },
         {
             "id": "melee24_",
             "level_interval": [
-                31,
+                17,
                 100
             ]
         },
         {
             "id": "melee37_",
             "level_interval": [
-                32,
+                17,
                 100
             ],
-            "additional_text": "<gold>{Очко 42}\n<grey>{+15% урона в ближнем бою, +15% к накоплению оглушения, +15 к Силе}"
+            "additional_text": "<gold>{Очко 24}\n<grey>{+15% урона в ближнем бою, +15% к накоплению оглушения, +15 к Силе}"
+        },
+        {
+            "id": "strength38",
+            "level_interval": [
+                18,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "strength39_",
+            "level_interval": [
+                19,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
         },
         {
             "id": "strength40_",
             "level_interval": [
-                32,
+                20,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -328,7 +209,7 @@
         {
             "id": "strength50",
             "level_interval": [
-                33,
+                21,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -336,7 +217,7 @@
         {
             "id": "strength79",
             "level_interval": [
-                34,
+                21,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -344,7 +225,7 @@
         {
             "id": "strength76",
             "level_interval": [
-                35,
+                22,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -352,7 +233,7 @@
         {
             "id": "attributes18",
             "level_interval": [
-                35,
+                23,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -360,24 +241,142 @@
         {
             "id": "duelist97",
             "level_interval": [
-                36,
+                24,
                 100
             ]
         },
         {
             "id": "duelist111",
             "level_interval": [
-                37,
+                25,
                 100
             ]
         },
         {
             "id": "duelist39",
             "level_interval": [
+                25,
+                100
+            ],
+            "additional_text": "<gold>{Очко 34}\n<grey>{Умения с каналом на 25% дешевле, 50% шанс избежать оглушения во время канала}"
+        },
+        {
+            "id": "duelist98",
+            "level_interval": [
+                26,
+                100
+            ]
+        },
+        {
+            "id": "duelist41",
+            "level_interval": [
+                27,
+                100
+            ],
+            "additional_text": "<gold>{Очко 36}\n<grey>{+35% урона атак в движении (Циклон всегда в движении)}"
+        },
+        {
+            "id": "life_regeneration25",
+            "level_interval": [
+                28,
+                100
+            ]
+        },
+        {
+            "id": "life_regeneration17_",
+            "level_interval": [
+                29,
+                100
+            ],
+            "additional_text": "<gold>{Очко 38}\n<grey>{0,75% здоровья в секунду, флакон здоровья лечит на 40% быстрее}"
+        },
+        {
+            "id": "attack_speed28",
+            "level_interval": [
+                29,
+                100
+            ]
+        },
+        {
+            "id": "attack_speed29",
+            "level_interval": [
+                30,
+                100
+            ]
+        },
+        {
+            "id": "attack_speed4",
+            "level_interval": [
+                31,
+                100
+            ]
+        },
+        {
+            "id": "attack_speed33",
+            "level_interval": [
+                32,
+                100
+            ],
+            "additional_text": "<gold>{Очко 42}\n<grey>{+6% скорости атаки}"
+        },
+        {
+            "id": "melee21",
+            "level_interval": [
+                32,
+                100
+            ]
+        },
+        {
+            "id": "melee22",
+            "level_interval": [
+                33,
+                100
+            ]
+        },
+        {
+            "id": "melee36_",
+            "level_interval": [
+                34,
+                100
+            ],
+            "additional_text": "<gold>{Очко 45}\n<grey>{+20% меткости, удары достают на 0,3 м дальше}"
+        },
+        {
+            "id": "armour_and_evasion27",
+            "level_interval": [
+                35,
+                100
+            ]
+        },
+        {
+            "id": "armour_and_evasion28",
+            "level_interval": [
+                35,
+                100
+            ],
+            "additional_text": "<gold>{Очко 47}\n<grey>{Атаки на 10% дешевле, +20% порога оглушения, +20% уклонения после удара}"
+        },
+        {
+            "id": "bleed21_",
+            "level_interval": [
+                36,
+                100
+            ]
+        },
+        {
+            "id": "bleed15",
+            "level_interval": [
+                37,
+                100
+            ]
+        },
+        {
+            "id": "bleed6",
+            "level_interval": [
                 38,
                 100
             ],
-            "additional_text": "<gold>{Очко 50}\n<grey>{Умения с каналом на 25% дешевле, 50% шанс избежать оглушения во время канала}"
+            "additional_text": "<gold>{Очко 50}\n<grey>{+20% урона по кровоточащим, кровотечение на 10% быстрее}"
         },
         {
             "id": "attributes17_",
@@ -417,333 +416,45 @@
             "additional_text": "<gold>{Очко 55}\n<grey>{+8 к максимуму ярости}"
         },
         {
-            "id": "dexterity70",
+            "id": "armour_break28",
             "level_interval": [
                 42,
                 100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+            ]
         },
         {
-            "id": "dexterity66",
+            "id": "armour_break29",
             "level_interval": [
                 43,
                 100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+            ]
         },
         {
-            "id": "dexterity65_",
+            "id": "armour_break37",
             "level_interval": [
                 44,
                 100
             ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+            "additional_text": "<gold>{Очко 58}\n<grey>{+15% физ. урона, на 40% сильнее ломает броню}"
         },
         {
-            "id": "immobilisation1",
+            "id": "duelist107",
             "level_interval": [
                 44,
                 100
             ]
         },
         {
-            "id": "immobilisation3",
+            "id": "duelist108",
             "level_interval": [
                 45,
                 100
             ]
         },
         {
-            "id": "immobilisation2",
-            "level_interval": [
-                46,
-                100
-            ]
-        },
-        {
-            "id": "immobilisation6",
-            "level_interval": [
-                46,
-                100
-            ],
-            "additional_text": "<gold>{Очко 62}\n<grey>{Обездвижили врага — 4 с он получает больше урона и бьёт слабее (Intimidate)}"
-        },
-        {
-            "id": "strength80",
-            "level_interval": [
-                47,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "attributes72",
-            "level_interval": [
-                48,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "melee41",
-            "level_interval": [
-                48,
-                100
-            ]
-        },
-        {
-            "id": "melee28",
-            "level_interval": [
-                49,
-                100
-            ]
-        },
-        {
-            "id": "melee43",
-            "level_interval": [
-                50,
-                100
-            ]
-        },
-        {
-            "id": "melee40",
-            "level_interval": [
-                51,
-                100
-            ],
-            "additional_text": "<gold>{Очко 68}\n<grey>{Из стойки: 5% урона добавляется как физический, +10% площади}"
-        },
-        {
-            "id": "strength41",
-            "level_interval": [
-                51,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength42",
-            "level_interval": [
-                52,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength22",
-            "level_interval": [
-                53,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength21",
-            "level_interval": [
-                54,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "two_handed1",
-            "level_interval": [
-                54,
-                100
-            ]
-        },
-        {
-            "id": "two_handed2",
-            "level_interval": [
-                55,
-                100
-            ]
-        },
-        {
-            "id": "two_handed3",
-            "level_interval": [
-                56,
-                100
-            ]
-        },
-        {
-            "id": "two_handed4",
-            "level_interval": [
-                57,
-                100
-            ]
-        },
-        {
-            "id": "two_handed8",
-            "level_interval": [
-                58,
-                100
-            ],
-            "additional_text": "<gold>{Очко 77}\n<grey>{+40% урона двуручным, +20% к накоплению оглушения, −5% скорости атаки}"
-        },
-        {
-            "id": "stun_threshold26",
-            "level_interval": [
-                58,
-                100
-            ]
-        },
-        {
-            "id": "stun_threshold28",
-            "level_interval": [
-                59,
-                100
-            ]
-        },
-        {
-            "id": "stun_threshold11",
-            "level_interval": [
-                60,
-                100
-            ],
-            "additional_text": "<gold>{Очко 80}\n<grey>{+25% порога оглушения, +20% регенерации в движении}"
-        },
-        {
-            "id": "strength82",
-            "level_interval": [
-                61,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "dexterity79",
-            "level_interval": [
-                62,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "bleed23",
-            "level_interval": [
-                62,
-                100
-            ]
-        },
-        {
-            "id": "bleed11__",
-            "level_interval": [
-                63,
-                100
-            ]
-        },
-        {
-            "id": "bleed16",
-            "level_interval": [
-                64,
-                100
-            ]
-        },
-        {
-            "id": "bleed18",
-            "level_interval": [
-                65,
-                100
-            ],
-            "additional_text": "<gold>{Очко 86}\n<grey>{Кровотечение на 10% быстрее и на 15% дольше}"
-        },
-        {
-            "id": "strength87",
-            "level_interval": [
-                65,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "pin5",
-            "level_interval": [
-                66,
-                100
-            ]
-        },
-        {
-            "id": "pin6",
-            "level_interval": [
-                67,
-                100
-            ]
-        },
-        {
-            "id": "pin9",
-            "level_interval": [
-                68,
-                100
-            ],
-            "additional_text": "<gold>{Очко 90}\n<grey>{+40% урона по искалеченным; враг искалечен 4 с после Pin}"
-        },
-        {
-            "id": "pin3",
-            "level_interval": [
-                69,
-                100
-            ]
-        },
-        {
-            "id": "pin11",
-            "level_interval": [
-                69,
-                100
-            ],
-            "additional_text": "<gold>{Очко 92}\n<grey>{+60% урона по обездвиженным}"
-        },
-        {
-            "id": "attributes85",
-            "level_interval": [
-                70,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength85",
-            "level_interval": [
-                71,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "strength84",
-            "level_interval": [
-                72,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "duelist15",
-            "level_interval": [
-                73,
-                100
-            ]
-        },
-        {
-            "id": "duelist18",
-            "level_interval": [
-                73,
-                100
-            ]
-        },
-        {
-            "id": "duelist35",
-            "level_interval": [
-                74,
-                100
-            ],
-            "additional_text": "<gold>{Очко 98}\n<grey>{Бафф Champion of Theopolis на 8 с при входе в Blood Stance}"
-        },
-        {
             "id": "attributes7",
             "level_interval": [
-                75,
+                46,
                 100
             ],
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
@@ -751,57 +462,333 @@
         {
             "id": "sword1",
             "level_interval": [
-                76,
+                46,
                 100
             ]
         },
         {
-            "id": "sword2",
+            "id": "sword7_",
             "level_interval": [
-                76,
+                47,
                 100
             ]
         },
         {
-            "id": "sword3",
+            "id": "sword8",
             "level_interval": [
-                77,
+                48,
+                100
+            ]
+        },
+        {
+            "id": "sword11_",
+            "level_interval": [
+                48,
+                100
+            ]
+        },
+        {
+            "id": "sword13",
+            "level_interval": [
+                49,
+                100
+            ]
+        },
+        {
+            "id": "sword18",
+            "level_interval": [
+                50,
+                100
+            ],
+            "additional_text": "<gold>{Очко 67}\n<grey>{Умения мечом из стойки с шансом 20% повторяются}"
+        },
+        {
+            "id": "sword14",
+            "level_interval": [
+                51,
+                100
+            ],
+            "additional_text": "<gold>{Очко 68}\n<grey>{+2% скорости атаки за каждого убитого, до 20%}"
+        },
+        {
+            "id": "sword5",
+            "level_interval": [
+                51,
                 100
             ]
         },
         {
             "id": "sword4",
             "level_interval": [
-                78,
+                52,
                 100
             ]
         },
         {
             "id": "sword6",
             "level_interval": [
+                53,
+                100
+            ],
+            "additional_text": "<gold>{Очко 71}\n<grey>{+3% площади за каждого убитого, до 30%}"
+        },
+        {
+            "id": "strength84",
+            "level_interval": [
+                54,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "duelist15",
+            "level_interval": [
+                54,
+                100
+            ]
+        },
+        {
+            "id": "duelist18",
+            "level_interval": [
+                55,
+                100
+            ]
+        },
+        {
+            "id": "duelist35",
+            "level_interval": [
+                56,
+                100
+            ],
+            "additional_text": "<gold>{Очко 75}\n<grey>{Бафф Champion of Theopolis на 8 с при входе в Blood Stance}"
+        },
+        {
+            "id": "strength83",
+            "level_interval": [
+                57,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "area_attacks15",
+            "level_interval": [
+                58,
+                100
+            ]
+        },
+        {
+            "id": "area_attacks10",
+            "level_interval": [
+                58,
+                100
+            ]
+        },
+        {
+            "id": "area_attacks16_",
+            "level_interval": [
+                59,
+                100
+            ]
+        },
+        {
+            "id": "area_attacks31",
+            "level_interval": [
+                60,
+                100
+            ],
+            "additional_text": "<gold>{Очко 80}\n<grey>{+25% урона по площади, сломанная броня дольше}"
+        },
+        {
+            "id": "area_attacks17",
+            "level_interval": [
+                61,
+                100
+            ]
+        },
+        {
+            "id": "area_attacks30",
+            "level_interval": [
+                62,
+                100
+            ],
+            "additional_text": "<gold>{Очко 82}\n<grey>{+15% площади атак, +10% скорости перезарядки}"
+        },
+        {
+            "id": "area_attacks14",
+            "level_interval": [
+                62,
+                100
+            ]
+        },
+        {
+            "id": "strength80",
+            "level_interval": [
+                63,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "attributes72",
+            "level_interval": [
+                64,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "melee41",
+            "level_interval": [
+                65,
+                100
+            ]
+        },
+        {
+            "id": "melee42",
+            "level_interval": [
+                66,
+                100
+            ]
+        },
+        {
+            "id": "melee43",
+            "level_interval": [
+                66,
+                100
+            ]
+        },
+        {
+            "id": "melee40",
+            "level_interval": [
+                67,
+                100
+            ],
+            "additional_text": "<gold>{Очко 89}\n<grey>{Из стойки: 5% урона добавляется как физический, +10% площади}"
+        },
+        {
+            "id": "attributes64",
+            "level_interval": [
+                68,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "strength86",
+            "level_interval": [
+                69,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "strength27",
+            "level_interval": [
+                70,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "area_attacks22",
+            "level_interval": [
+                70,
+                100
+            ]
+        },
+        {
+            "id": "area_attacks28",
+            "level_interval": [
+                71,
+                100
+            ],
+            "additional_text": "<gold>{Очко 94}\n<grey>{+15% урона по площади, +12% площади атак}"
+        },
+        {
+            "id": "attributes45",
+            "level_interval": [
+                72,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "bleed10",
+            "level_interval": [
+                73,
+                100
+            ]
+        },
+        {
+            "id": "bleed25",
+            "level_interval": [
+                74,
+                100
+            ]
+        },
+        {
+            "id": "bleed19_",
+            "level_interval": [
+                74,
+                100
+            ]
+        },
+        {
+            "id": "bleed5",
+            "level_interval": [
+                75,
+                100
+            ],
+            "additional_text": "<gold>{Очко 99}\n<grey>{+40% силы кровотечения у умений из стойки}"
+        },
+        {
+            "id": "strength81",
+            "level_interval": [
+                76,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "dexterity79",
+            "level_interval": [
+                77,
+                100
+            ],
+            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+        },
+        {
+            "id": "bleed23",
+            "level_interval": [
+                78,
+                100
+            ]
+        },
+        {
+            "id": "bleed11__",
+            "level_interval": [
+                78,
+                100
+            ]
+        },
+        {
+            "id": "bleed16",
+            "level_interval": [
                 79,
                 100
-            ],
-            "additional_text": "<gold>{Очко 104}\n<grey>{+3% площади за каждого убитого, до 30%}"
+            ]
         },
         {
-            "id": "dexterity68",
+            "id": "bleed18",
             "level_interval": [
                 80,
                 100
             ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+            "additional_text": "<gold>{Очко 105}\n<grey>{Кровотечение на 10% быстрее и на 15% дольше}"
         },
         {
-            "id": "dexterity67_",
-            "level_interval": [
-                80,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "dexterity21",
+            "id": "attributes42",
             "level_interval": [
                 81,
                 100
@@ -809,7 +796,7 @@
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
         },
         {
-            "id": "dexterity20",
+            "id": "dexterity73",
             "level_interval": [
                 82,
                 100
@@ -817,94 +804,115 @@
             "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
         },
         {
-            "id": "attributes29",
+            "id": "movement_speed6",
+            "level_interval": [
+                82,
+                100
+            ]
+        },
+        {
+            "id": "movement_speed11",
             "level_interval": [
                 83,
                 100
             ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
+            "additional_text": "<gold>{Очко 109}\n<grey>{+8% скорости атаки и +4% бега после убийства}"
         },
         {
-            "id": "dexterity34",
-            "level_interval": [
-                84,
-                100
-            ],
-            "additional_text": "<grey>{Сила или Ловкость: чего не хватает камням и мечу}"
-        },
-        {
-            "id": "bleed29",
+            "id": "attack34",
             "level_interval": [
                 84,
                 100
             ]
         },
         {
-            "id": "bleed37",
+            "id": "attack31",
             "level_interval": [
                 85,
                 100
             ]
         },
         {
-            "id": "bleed49",
+            "id": "attack32_",
             "level_interval": [
                 86,
                 100
             ]
         },
         {
-            "id": "bleed50",
+            "id": "attack33_",
+            "level_interval": [
+                86,
+                100
+            ],
+            "additional_text": "<gold>{Очко 113}\n<grey>{+20% урона атак, +30% меткости в движении}"
+        },
+        {
+            "id": "life_leech19",
             "level_interval": [
                 87,
                 100
             ]
         },
         {
-            "id": "bleed52",
+            "id": "life_leech21",
             "level_interval": [
                 88,
-                100
-            ],
-            "additional_text": "<gold>{Очко 115}\n<grey>{+5% силы кровотечения за каждый недавний удар, до 50%; +3% скорости атаки}"
-        },
-        {
-            "id": "AscendancyDuelist1Style1Choice1Small2",
-            "level_interval": [
-                22,
                 100
             ]
         },
         {
-            "id": "AscendancyDuelist1StyleSelection1",
+            "id": "life_leech20",
             "level_interval": [
-                22,
+                89,
+                100
+            ]
+        },
+        {
+            "id": "life_leech15",
+            "level_interval": [
+                90,
                 100
             ],
-            "additional_text": "<grey>{1-е испытание. Выбор: Blood of the Arena. 20% физ. урона становится кровопотерей, от неё лечитесь}"
+            "additional_text": "<gold>{Очко 117}\n<grey>{+20% лича здоровья, +15% урона во время лича}"
         },
         {
             "id": "AscendancyDuelist1Style1Choice1Small3",
             "level_interval": [
-                38,
+                22,
                 100
             ]
         },
         {
             "id": "AscendancyDuelist1ThreeWeaponSetsNode_",
             "level_interval": [
-                38,
+                22,
                 100
             ],
-            "additional_text": "<grey>{2-е испытание. Manifold Master, затем Determination}"
+            "additional_text": "<grey>{1-е испытание. Manifold Master, затем Determination}"
         },
         {
             "id": "AscendancyDuelist1Style3Choice2Notable2",
             "level_interval": [
+                22,
+                100
+            ],
+            "additional_text": "<grey>{Determination ставьте на основной набор оружия: раз в 6 с удар на 30% сильнее и лечит}"
+        },
+        {
+            "id": "AscendancyDuelist1Style1Choice1Small2",
+            "level_interval": [
+                38,
+                100
+            ]
+        },
+        {
+            "id": "AscendancyDuelist1StyleSelection1",
+            "level_interval": [
                 38,
                 100
             ],
-            "additional_text": "<grey>{Determination ставьте на основной набор оружия: вампирский буст раз в 6 с}"
+            "additional_text": "<grey>{2-е испытание. Выбор: Pit Fighter, он даёт Blood of the Arena. От кровопотери врага лечитесь}"
         },
         {
             "id": "AscendancyDuelist1Style1Choice2Small1",
@@ -942,7 +950,7 @@
                 65,
                 100
             ],
-            "additional_text": "<grey>{4-е испытание. Выбор: Deflect + Frenzy Charge. После этого не берите рейтинг дефлекта}"
+            "additional_text": "<grey>{4-е испытание. Выбор: Bait and Switch, отклонённый удар даёт Frenzy Charge. После этого не берите рейтинг дефлекта}"
         }
     ],
     "skills": [
@@ -952,24 +960,8 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым.}",
+            "additional_text": "<grey>{Главный урон. Камень 7 уровня даёт Zarka после Джаманры (Акт 2). Поднимать первым. С 31 уровня крутите по шоковой земле от Blade Conduit: +50% урона.}",
             "support_skills": [
-                {
-                    "id": "Metadata/Items/Gems/SupportGemVampirism",
-                    "level_interval": [
-                        22,
-                        37
-                    ],
-                    "additional_text": "<grey>{раз в 6 с +30% урона и лич}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemBrutality",
-                    "level_interval": [
-                        22,
-                        23
-                    ],
-                    "additional_text": "<grey>{временно, пока нет Bloodthirst}"
-                },
                 {
                     "id": "Metadata/Items/Gems/SupportGemBloodRage",
                     "level_interval": [
@@ -979,28 +971,20 @@
                     "additional_text": "<grey>{ярость: до +30% урона}"
                 },
                 {
-                    "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                    "level_interval": [
-                        24,
-                        100
-                    ],
-                    "additional_text": "<grey>{+30% физ. урона}"
-                },
-                {
                     "id": "Metadata/Items/Gem/SupportGemBurgeon",
                     "level_interval": [
-                        38,
+                        22,
                         47
                     ],
                     "additional_text": "<grey>{до +40% урона за 4 с канала}"
                 },
                 {
-                    "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                    "id": "Metadata/Items/Gems/SupportGemLightningInfusion",
                     "level_interval": [
-                        45,
+                        32,
                         100
                     ],
-                    "additional_text": "<grey>{+35% физ. урона}"
+                    "additional_text": "<grey>{+25% урона молнией, шок}"
                 },
                 {
                     "id": "Metadata/Items/Gem/SupportGemBurgeonTwo",
@@ -1025,6 +1009,14 @@
                         100
                     ],
                     "additional_text": "<grey>{+30% урона вплотную}"
+                },
+                {
+                    "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                    "level_interval": [
+                        56,
+                        100
+                    ],
+                    "additional_text": "<grey>{+35% физ. урона}"
                 }
             ]
         },
@@ -1034,23 +1026,15 @@
                 1,
                 21
             ],
-            "additional_text": "<grey>{Главный урон до Циклона. Первый камень умения. Поднимать всеми камнями до 22 уровня.}",
+            "additional_text": "<grey>{Пачки до Циклона: из стойки выпускает 5 цепных молний. Поднимать всеми камнями до 22 уровня.}",
             "support_skills": [
-                {
-                    "id": "Metadata/Items/Gems/SupportGemRage",
-                    "level_interval": [
-                        1,
-                        21
-                    ],
-                    "additional_text": "<grey>{ярость: до +30% урона}"
-                },
                 {
                     "id": "Metadata/Items/Gems/SupportGemLightningInfusion",
                     "level_interval": [
                         1,
                         21
                     ],
-                    "additional_text": "<grey>{+25% урона молнией}"
+                    "additional_text": "<grey>{+25% урона молнией, шок}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -1058,49 +1042,7 @@
                         1,
                         21
                     ],
-                    "additional_text": "<grey>{быстрее встать в стойку}"
-                }
-            ]
-        },
-        {
-            "id": "Metadata/Items/Gems/SkillGemWorldcutter",
-            "level_interval": [
-                41,
-                100
-            ],
-            "additional_text": "<grey>{Босс и кровавая земля: использовать из Blood Stance. Камень 11 уровня даёт Oswald (Акт 3).}",
-            "support_skills": [
-                {
-                    "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                    "level_interval": [
-                        41,
-                        100
-                    ],
-                    "additional_text": "<grey>{+30% физ. урона}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemOverpower",
-                    "level_interval": [
-                        41,
-                        44
-                    ],
-                    "additional_text": "<grey>{на 50% быстрее копит Pin}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemHeavySwing",
-                    "level_interval": [
-                        45,
-                        100
-                    ],
-                    "additional_text": "<grey>{+35% физ. урона}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemOverpowerTwo",
-                    "level_interval": [
-                        45,
-                        100
-                    ],
-                    "additional_text": "<grey>{на 70% быстрее копит Pin}"
+                    "additional_text": "<grey>{+15% скорости атаки}"
                 }
             ]
         },
@@ -1110,15 +1052,23 @@
                 1,
                 100
             ],
-            "additional_text": "<grey>{Вход в стойку: ударить с Frenzy Charge и держать клавишу. До 22 уровня хватает обычной Ready Stance.}",
+            "additional_text": "<grey>{Вход в стойку: ударить и держать клавишу. Редких и боссов добивайте обычным ударом из стойки. С Frenzy Charge или по парированному врагу даёт Blood Stance.}",
             "support_skills": [
+                {
+                    "id": "Metadata/Items/Gems/SupportGemRage",
+                    "level_interval": [
+                        1,
+                        21
+                    ],
+                    "additional_text": "<grey>{копит ярость для Blood Rage}"
+                },
                 {
                     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
                     "level_interval": [
                         1,
                         32
                     ],
-                    "additional_text": "<grey>{быстрее встать в стойку}"
+                    "additional_text": "<grey>{+15% скорости атаки}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
@@ -1135,6 +1085,108 @@
                         100
                     ],
                     "additional_text": "<grey>{Циклон на 25% шире}"
+                }
+            ]
+        },
+        {
+            "id": "Metadata/Items/Gems/SkillGemWorldcutter",
+            "level_interval": [
+                41,
+                100
+            ],
+            "additional_text": "<grey>{Босс: держать до третьей стадии, она бьёт вчетверо сильнее. Из Blood Stance оставляет кровавую землю на 8 с. Камень 11 уровня даёт Oswald (Акт 3).}",
+            "support_skills": [
+                {
+                    "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                    "level_interval": [
+                        41,
+                        100
+                    ],
+                    "additional_text": "<grey>{+30% физ. урона}"
+                },
+                {
+                    "id": "Metadata/Items/Gem/SupportGemBurgeon",
+                    "level_interval": [
+                        41,
+                        47
+                    ],
+                    "additional_text": "<grey>{до +40% урона за 4 с канала}"
+                },
+                {
+                    "id": "Metadata/Items/Gem/SupportGemAncestralCall",
+                    "level_interval": [
+                        45,
+                        100
+                    ],
+                    "additional_text": "<grey>{два духа повторяют удар}"
+                },
+                {
+                    "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                    "level_interval": [
+                        46,
+                        100
+                    ],
+                    "additional_text": "<grey>{+35% физ. урона}"
+                },
+                {
+                    "id": "Metadata/Items/Gem/SupportGemBurgeonTwo",
+                    "level_interval": [
+                        48,
+                        100
+                    ],
+                    "additional_text": "<grey>{до +40% урона за 2 с канала}"
+                }
+            ]
+        },
+        {
+            "id": "Metadata/Items/Gems/SkillGemBladeConduit",
+            "level_interval": [
+                31,
+                100
+            ],
+            "additional_text": "<grey>{Шоковая земля на 4 с: Циклон по ней получает +50% урона молнией. Камень 9 уровня с Rootdredge (Акт 3). Не качать.}",
+            "support_skills": [
+                {
+                    "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                    "level_interval": [
+                        31,
+                        100
+                    ],
+                    "additional_text": "<grey>{+15% скорости атаки}"
+                },
+                {
+                    "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+                    "level_interval": [
+                        31,
+                        100
+                    ],
+                    "additional_text": "<grey>{шире взрывы}"
+                }
+            ]
+        },
+        {
+            "id": "Metadata/Items/Gems/SkillGemEchoingStrikes",
+            "level_interval": [
+                31,
+                100
+            ],
+            "additional_text": "<grey>{Перед Worldcutter: копии повторяют удар, по одной за каждый заряд. Стойку не сбивает. Не качать.}",
+            "support_skills": [
+                {
+                    "id": "Metadata/Items/Gems/SupportGemPerpetualCharge",
+                    "level_interval": [
+                        31,
+                        100
+                    ],
+                    "additional_text": "<grey>{25% шанс не потратить заряд}"
+                },
+                {
+                    "id": "Metadata/Items/Gems/SupportGemIngenuity",
+                    "level_interval": [
+                        33,
+                        100
+                    ],
+                    "additional_text": "<grey>{чаще нажимать}"
                 }
             ]
         },
@@ -1157,10 +1209,10 @@
                 {
                     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
                     "level_interval": [
-                        14,
+                        16,
                         100
                     ],
-                    "additional_text": "<grey>{шире рывок}"
+                    "additional_text": "<grey>{шире взрывы}"
                 }
             ]
         },
@@ -1170,7 +1222,7 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{Заряды на боссе: сначала накопите 30 ярости Циклоном.}",
+            "additional_text": "<grey>{Заряды на боссе: сначала накопите 30 ярости.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemProfusion",
@@ -1191,12 +1243,30 @@
             ]
         },
         {
+            "id": "Metadata/Items/Gem/SkillGemWarBanner",
+            "level_interval": [
+                10,
+                100
+            ],
+            "additional_text": "<grey>{30 духа после The King in the Mists. Ставить на боссе, как накопилась слава: +25% урона и +25% скорости атаки на 10 с. Не качать.}",
+            "support_skills": [
+                {
+                    "id": "Metadata/Items/Gems/SupportGemPersistence",
+                    "level_interval": [
+                        10,
+                        100
+                    ],
+                    "additional_text": "<grey>{знамя стоит на 30% дольше}"
+                }
+            ]
+        },
+        {
             "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
             "level_interval": [
                 10,
                 21
             ],
-            "additional_text": "<grey>{30 духа после The King in the Mists. На 22 уровне заменить на Herald of Blood.}",
+            "additional_text": "<grey>{Вместо знамени, если не хотите лишнюю кнопку.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -1204,7 +1274,7 @@
                         10,
                         21
                     ],
-                    "additional_text": "<grey>{шире рывок}"
+                    "additional_text": "<grey>{шире взрывы}"
                 }
             ]
         },
@@ -1214,23 +1284,23 @@
                 22,
                 100
             ],
-            "additional_text": "<grey>{30 духа. Все камни духа сюда.}",
+            "additional_text": "<grey>{Ещё 30 духа: мод на нагруднике или амулете, иначе после Игнагдук (Акт 3). Все камни духа сюда.}",
             "support_skills": [
                 {
-                    "id": "Metadata/Items/Gems/SupportGemPin",
+                    "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
                     "level_interval": [
                         22,
                         100
                     ],
-                    "additional_text": "<grey>{взрывы прибивают врагов к месту}"
+                    "additional_text": "<grey>{шире взрывы}"
                 },
                 {
-                    "id": "Metadata/Items/Gems/SupportGemOverpower",
+                    "id": "Metadata/Items/Gems/SupportGemPin",
                     "level_interval": [
-                        22,
-                        44
+                        45,
+                        100
                     ],
-                    "additional_text": "<grey>{на 50% быстрее копит Pin}"
+                    "additional_text": "<grey>{прибивает врагов, нужен для Combat Frenzy}"
                 },
                 {
                     "id": "Metadata/Items/Gems/SupportGemOverpowerTwo",
@@ -1239,52 +1309,26 @@
                         100
                     ],
                     "additional_text": "<grey>{на 70% быстрее копит Pin}"
-                },
-                {
-                    "id": "Metadata/Items/Gems/SupportGemBreakingPin",
-                    "level_interval": [
-                        45,
-                        100
-                    ],
-                    "additional_text": "<grey>{ломает броню запиненных}"
                 }
             ]
         },
         {
             "id": "Metadata/Items/Gem/SkillGemCombatFrenzy",
             "level_interval": [
-                36,
+                45,
                 100
             ],
-            "additional_text": "<grey>{Ещё 30 духа после Игнагдук (Акт 3), нужно 65 ловкости. Не качать.}",
+            "additional_text": "<grey>{Третий бафф, если на вещах есть ещё 30 духа. Нужно 65 ловкости и Pin в Herald of Blood. Не качать.}",
             "support_skills": [
                 {
                     "id": "Metadata/Items/Gems/SupportGemProfusion",
                     "level_interval": [
-                        36,
+                        45,
                         100
                     ],
                     "additional_text": "<grey>{30% шанс на лишний заряд}"
                 }
             ]
-        },
-        {
-            "id": "Metadata/Items/Gems/SkillGemBladeConduit",
-            "level_interval": [
-                31,
-                100
-            ],
-            "additional_text": "<grey>{Только босс: шок, +20% урона. Не качать.}",
-            "support_skills": []
-        },
-        {
-            "id": "Metadata/Items/Gem/SkillGemBloodhoundsMark",
-            "level_interval": [
-                31,
-                100
-            ],
-            "additional_text": "<grey>{Только босс: метка ускоряет оглушение. Не качать.}",
-            "support_skills": []
         }
     ],
     "inventory_slots": [
@@ -1294,7 +1338,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Vampiric Longsword (ур. 9)}\n<silver>{1. Повышенный и добавленный физ. урон}\n<silver>{2. Скорость атаки}\n<grey>{Двуручный. Два одноручных меча тоже годятся: берите, где больше урона.}"
+            "additional_text": "<gold>{Одноручный меч: Sanctuary Sword}\n<blue>{Parried на враге держится на 1 с дольше}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 7–11 физического урона}\n<silver>{2. 50–64% увеличение физического урона}\n<silver>{3. 8–10% повышение скорости атаки}\n<grey>{Хорошо иметь}\n<silver>{4. +9–12 к ловкости}\n<silver>{5. 20–24% увеличение физического урона и +21–46 к меткости}\n<grey>{До 10 уровня — Broadsword. Берите меч с самым большим уроном, база вторична.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1302,7 +1346,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Rippled Longsword (ур. 16)}\n<silver>{1. Повышенный и добавленный физ. урон}\n<silver>{2. Больше накопления оглушения (ускоряет Pin)}\n<silver>{3. Гнёзда: Mind Rune}\n<grey>{Двуручный. 10–15% шанс обновить кровотечение. Vampiric Longsword с личем тоже хорош.}"
+            "additional_text": "<gold>{Двуручный меч: Arced Blade}\n<grey>{Обязательно}\n<silver>{1. 65–84% увеличение физического урона}\n<silver>{2. Добавляет от 7–11 до 14–21 физического урона}\n<silver>{3. +2 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 41–50% повышение накопления оглушения}\n<silver>{5. 25–34% увеличение физического урона и +47–72 к меткости}\n<grey>{С 16 уровня берите Rippled Longsword (18–38), с 27 — Arced Blade. Сильный Vampiric Longsword с личем тоже годится.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1310,7 +1354,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Saw Blade (ур. 37)}\n<silver>{1. Повышенный и добавленный физ. урон}\n<silver>{2. Больше накопления оглушения (ускоряет Pin)}\n<silver>{3. Гнёзда: Mind Rune}\n<grey>{+20–25% площади умениям из стойки. С 33 уровня есть Flourished Longsword: двуручный с Parry, стойка без заряда.}"
+            "additional_text": "<gold>{Двуручный меч: Saw Blade}\n<blue>{20–25% увеличение области умений из стойки}\n<grey>{Обязательно}\n<silver>{1. 85–109% увеличение физического урона}\n<silver>{2. Добавляет от 10–16 до 18–28 физического урона}\n<silver>{3. +3 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 51–60% повышение накопления оглушения}\n<silver>{5. 35–44% увеличение физического урона и +73–97 к меткости}\n<grey>{С 33 уровня есть Flourished Longsword: у него свой Parry, второй набор не нужен.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1318,7 +1362,7 @@
                 45,
                 53
             ],
-            "additional_text": "<gold>{Claymore (ур. 51)}\n<silver>{1. Повышенный и добавленный физ. урон}\n<silver>{2. Больше накопления оглушения (ускоряет Pin)}\n<silver>{3. Гнёзда: Mind Rune}\n<grey>{Добивает боссов с малым здоровьем (Culling Strike). Saw Blade с лучшим уроном не меняйте.}"
+            "additional_text": "<gold>{Двуручный меч: Claymore}\n<blue>{Добивает уникальных врагов с малым здоровьем}\n<grey>{Обязательно}\n<silver>{1. 110–134% увеличение физического урона}\n<silver>{2. Добавляет от 13–20 до 23–34 физического урона}\n<silver>{3. +3 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 30–50% шанс получить второй Frenzy Charge}\n<silver>{5. 51–60% повышение накопления оглушения}\n<silver>{6. 35–44% увеличение физического урона и +73–97 к меткости}\n<grey>{С 45 уровня хорош и Arming Longsword (46–96). Saw Blade с лучшим уроном не меняйте.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1326,7 +1370,7 @@
                 54,
                 64
             ],
-            "additional_text": "<gold>{Montante (ур. 56)}\n<silver>{1. Повышенный и добавленный физ. урон}\n<silver>{2. Больше накопления оглушения (ускоряет Pin)}\n<silver>{3. Гнёзда: Mind Rune}\n<grey>{+15–20% площади атак.}"
+            "additional_text": "<gold>{Двуручный меч: Montante}\n<blue>{15–20% увеличение области атак}\n<grey>{Обязательно}\n<silver>{1. 135–154% увеличение физического урона}\n<silver>{2. Добавляет от 21–32 до 36–54 физического урона}\n<silver>{3. +4 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 30–50% шанс получить второй Frenzy Charge}\n<silver>{5. +8–12 к максимуму ярости}\n<silver>{6. 61–70% повышение накопления оглушения}\n<silver>{7. 45–54% увеличение физического урона и +98–123 к меткости}\n<grey>{С 58 уровня Regalia Longsword (63–104) быстрее, но без бонуса к области.}"
         },
         {
             "inventory_id": "Weapon1",
@@ -1334,7 +1378,15 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Greatsword (ур. 73)}\n<silver>{1. Максимум физ. урона}\n<silver>{2. Больше накопления оглушения}\n<silver>{3. Гнёзда: Mind Rune}\n<grey>{Самый крупный удар: лучшее кровотечение и лич. С 79 уровня почти такой же урон у Balanced Longsword, но с Parry.}"
+            "additional_text": "<gold>{Двуручный меч: Greatsword}\n<blue>{Удары этим мечом достают на 25% дальше}\n<grey>{Обязательно}\n<silver>{1. 155–169% увеличение физического урона}\n<silver>{2. Добавляет от 34–51 до 58–86 физического урона}\n<silver>{3. +4 к уровню всех умений ближнего боя}\n<grey>{Хорошо иметь}\n<silver>{4. 30–50% шанс получить второй Frenzy Charge}\n<silver>{5. +13–18 к максимуму ярости}\n<silver>{6. 71–80% повышение накопления оглушения}\n<silver>{7. 65–74% увеличение физического урона и +150–174 к меткости}\n<grey>{Самый крупный удар из двуручных: лучшее кровотечение и лич. Balanced Longsword (79) чуть слабее, но с Parry.}"
+        },
+        {
+            "inventory_id": "Offhand1",
+            "level_interval": [
+                1,
+                15
+            ],
+            "additional_text": "<gold>{Одноручный меч: Broadsword}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 7–11 физического урона}\n<silver>{2. 50–64% увеличение физического урона}\n<silver>{3. 8–10% повышение скорости атаки}\n<grey>{Хорошо иметь}\n<silver>{4. +9–12 к ловкости}\n<silver>{5. 20–24% увеличение физического урона и +21–46 к меткости}\n<grey>{Второй меч в левую руку. С двумя мечами есть Parry и каждый удар бьёт чаще.}"
         },
         {
             "inventory_id": "Helm1",
@@ -1342,7 +1394,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Guarded Helm (ур. 11)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Шлем: Guarded Helm}\n<grey>{Обязательно}\n<silver>{1. +20–29 к максимуму здоровья}\n<silver>{2. +11–15% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +9–12 к силе}\n<silver>{4. 15–26% увеличение брони и уклонения}\n<silver>{5. +15–24 к максимуму маны}"
         },
         {
             "inventory_id": "Helm1",
@@ -1350,7 +1402,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Cowled Helm (ур. 26)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Шлем: Cowled Helm}\n<grey>{Обязательно}\n<silver>{1. +40–59 к максимуму здоровья}\n<silver>{2. +16–20% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +13–16 к силе}\n<silver>{4. 27–42% увеличение брони и уклонения}\n<silver>{5. +35–54 к максимуму маны}"
         },
         {
             "inventory_id": "Helm1",
@@ -1358,7 +1410,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Shielded Helm (ур. 33)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Шлем: Shielded Helm}\n<grey>{Обязательно}\n<silver>{1. +80–99 к максимуму здоровья}\n<silver>{2. +21–25% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +21–24 к силе}\n<silver>{4. 43–55% увеличение брони и уклонения}\n<silver>{5. +65–79 к максимуму маны}"
         },
         {
             "inventory_id": "Helm1",
@@ -1366,7 +1418,7 @@
                 45,
                 53
             ],
-            "additional_text": "<gold>{Closed Helm (ур. 45)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Шлем: Closed Helm}\n<grey>{Обязательно}\n<silver>{1. +100–119 к максимуму здоровья}\n<silver>{2. +26–30% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +21–24 к силе}\n<silver>{4. 56–67% увеличение брони и уклонения}\n<silver>{5. +80–89 к максимуму маны}"
         },
         {
             "inventory_id": "Helm1",
@@ -1374,7 +1426,7 @@
                 54,
                 64
             ],
-            "additional_text": "<gold>{Decorated Helm (ур. 54)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Шлем: Decorated Helm}\n<grey>{Обязательно}\n<silver>{1. +140–159 к максимуму здоровья}\n<silver>{2. +31–35% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +25–27 к силе}\n<silver>{4. 80–91% увеличение брони и уклонения}\n<silver>{5. +105–124 к максимуму маны}"
         },
         {
             "inventory_id": "Helm1",
@@ -1382,7 +1434,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Gallant Helm (ур. 61)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления до 75%}\n<silver>{3. % брони и уклонения}"
+            "additional_text": "<gold>{Шлем: Gallant Helm}\n<grey>{Обязательно}\n<silver>{1. +160–179 к максимуму здоровья}\n<silver>{2. +36–40% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +31–33 к силе}\n<silver>{4. 92–100% увеличение брони и уклонения}\n<silver>{5. +125–149 к максимуму маны}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1390,7 +1442,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Rogue Armour (ур. 11)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Нательный доспех: Rogue Armour}\n<grey>{Обязательно}\n<silver>{1. +20–29 к максимуму здоровья}\n<silver>{2. +11–15% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +30–49 к порогу оглушения}\n<silver>{4. 15–26% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1398,7 +1450,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Cloaked Mail (ур. 26)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Нательный доспех: Cloaked Mail}\n<grey>{Обязательно}\n<silver>{1. +40–59 к максимуму здоровья}\n<silver>{2. +34–37 к духу}\n<silver>{3. +16–20% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +73–97 к порогу оглушения}\n<silver>{5. 27–42% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1406,7 +1458,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Scale Mail (ур. 37)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Нательный доспех: Scale Mail}\n<grey>{Обязательно}\n<silver>{1. +80–99 к максимуму здоровья}\n<silver>{2. +38–42 к духу}\n<silver>{3. +21–25% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +98–124 к порогу оглушения}\n<silver>{5. 43–55% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1414,7 +1466,7 @@
                 45,
                 53
             ],
-            "additional_text": "<gold>{Knight Armour (ур. 45)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Нательный доспех: Knight Armour}\n<grey>{Обязательно}\n<silver>{1. +100–119 к максимуму здоровья}\n<silver>{2. +43–46 к духу}\n<silver>{3. +26–30% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +125–163 к порогу оглушения}\n<silver>{5. 56–67% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1422,7 +1474,7 @@
                 54,
                 64
             ],
-            "additional_text": "<gold>{Gladiator Armour (ур. 58)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления}\n<silver>{3. Сила, Ловкость}"
+            "additional_text": "<gold>{Нательный доспех: Gladiator Armour}\n<grey>{Обязательно}\n<silver>{1. +140–159 к максимуму здоровья}\n<silver>{2. +51–53 к духу}\n<silver>{3. +31–35% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +207–253 к порогу оглушения}\n<silver>{5. 80–91% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "BodyArmour1",
@@ -1430,7 +1482,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Overclad Armour (ур. 73)}\n<silver>{1. Здоровье}\n<silver>{2. % брони и уклонения}\n<silver>{3. Сопротивления, порог оглушения}"
+            "additional_text": "<gold>{Нательный доспех: Overclad Armour}\n<blue>{5–8% уклонения добавляется к броне}\n<grey>{Обязательно}\n<silver>{1. +225–250 к максимуму здоровья}\n<silver>{2. +57–61 к духу}\n<silver>{3. +36–40% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +254–304 к порогу оглушения}\n<silver>{5. 101–110% увеличение брони и уклонения}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1438,7 +1490,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Ringmail Gauntlets (ур. 6)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Ringmail Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 2–3 до 4–6 физического урона к атакам}\n<silver>{2. +1 к уровню всех умений ближнего боя}\n<silver>{3. +20–29 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +11–15% к сопротивлению огню, холоду или молнии}\n<silver>{5. +9–12 к ловкости}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1446,7 +1498,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Layered Gauntlets (ур. 16)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Layered Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 2–4 до 5–8 физического урона к атакам}\n<silver>{2. +1 к уровню всех умений ближнего боя}\n<silver>{3. +40–59 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. 5–5,9% физического урона атак похищается как мана}\n<silver>{5. +16–20% к сопротивлению огню, холоду или молнии}\n<silver>{6. +13–16 к ловкости}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1454,7 +1506,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Doubled Gauntlets (ур. 33)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Doubled Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 8–11 физического урона к атакам}\n<silver>{2. +2 к уровню всех умений ближнего боя}\n<silver>{3. +80–99 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +21–25% к сопротивлению огню, холоду или молнии}\n<silver>{6. +21–24 к ловкости}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1462,7 +1514,7 @@
                 45,
                 53
             ],
-            "additional_text": "<gold>{Plate Gauntlets (ур. 45)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Plate Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 5–7 до 9–13 физического урона к атакам}\n<silver>{2. +2 к уровню всех умений ближнего боя}\n<silver>{3. +100–119 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +26–30% к сопротивлению огню, холоду или молнии}\n<silver>{6. +21–24 к ловкости}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1470,7 +1522,7 @@
                 54,
                 64
             ],
-            "additional_text": "<gold>{Burnished Gauntlets (ур. 54)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Burnished Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 7–11 до 14–20 физического урона к атакам}\n<silver>{2. +2 к уровню всех умений ближнего боя}\n<silver>{3. +140–159 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. 7–7,9% физического урона атак похищается как мана}\n<silver>{5. +31–35% к сопротивлению огню, холоду или молнии}\n<silver>{6. +25–27 к ловкости}"
         },
         {
             "inventory_id": "Gloves1",
@@ -1478,7 +1530,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Ornate Gauntlets (ур. 61)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Перчатки: Ornate Gauntlets}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 12–19 до 22–32 физического урона к атакам}\n<silver>{2. +2 к уровню всех умений ближнего боя}\n<silver>{3. +140–159 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. 8–8,9% физического урона атак похищается как мана}\n<silver>{5. +36–40% к сопротивлению огню, холоду или молнии}\n<silver>{6. +31–33 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1486,7 +1538,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Mail Sabatons (ур. 6)}\n<silver>{1. Скорость передвижения, это главное}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Mail Sabatons}\n<grey>{Обязательно}\n<silver>{1. 10% повышение скорости передвижения}\n<silver>{2. +20–29 к максимуму здоровья}\n<silver>{3. +11–15% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +30–49 к порогу оглушения}\n<silver>{5. +9–12 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1494,7 +1546,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Braced Sabatons (ур. 16)}\n<silver>{1. Скорость передвижения, это главное}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Braced Sabatons}\n<grey>{Обязательно}\n<silver>{1. 15% повышение скорости передвижения}\n<silver>{2. +40–59 к максимуму здоровья}\n<silver>{3. +16–20% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +73–97 к порогу оглушения}\n<silver>{5. +13–16 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1502,7 +1554,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Stacked Sabatons (ур. 33)}\n<silver>{1. Скорость передвижения, это главное}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Stacked Sabatons}\n<grey>{Обязательно}\n<silver>{1. 20% повышение скорости передвижения}\n<silver>{2. +80–99 к максимуму здоровья}\n<silver>{3. +21–25% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +98–124 к порогу оглушения}\n<silver>{5. +21–24 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1510,7 +1562,7 @@
                 45,
                 53
             ],
-            "additional_text": "<gold>{Covered Sabatons (ур. 45)}\n<silver>{1. Скорость передвижения, это главное}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Covered Sabatons}\n<grey>{Обязательно}\n<silver>{1. 25% повышение скорости передвижения}\n<silver>{2. +100–119 к максимуму здоровья}\n<silver>{3. +26–30% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +125–163 к порогу оглушения}\n<silver>{5. +21–24 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1518,7 +1570,7 @@
                 54,
                 64
             ],
-            "additional_text": "<gold>{Flexile Sabatons (ур. 54)}\n<silver>{1. Скорость передвижения, это главное}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Flexile Sabatons}\n<grey>{Обязательно}\n<silver>{1. 25% повышение скорости передвижения}\n<silver>{2. +140–159 к максимуму здоровья}\n<silver>{3. +31–35% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +207–253 к порогу оглушения}\n<silver>{5. +25–27 к ловкости}"
         },
         {
             "inventory_id": "Boots1",
@@ -1526,7 +1578,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Bold Sabatons (ур. 61)}\n<silver>{1. 30% скорости передвижения}\n<silver>{2. Здоровье, сопротивления}"
+            "additional_text": "<gold>{Ботинки: Bold Sabatons}\n<grey>{Обязательно}\n<silver>{1. 30% повышение скорости передвижения}\n<silver>{2. +140–159 к максимуму здоровья}\n<silver>{3. +36–40% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +305–352 к порогу оглушения}\n<silver>{5. +31–33 к ловкости}"
         },
         {
             "inventory_id": "Belt1",
@@ -1534,7 +1586,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Rawhide Belt}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления, Сила}"
+            "additional_text": "<gold>{Пояс: Rawhide Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{Флаконы лечат на 30–40% сильнее}\n<grey>{Обязательно}\n<silver>{1. +20–29 к максимуму здоровья}\n<silver>{2. +11–15% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +30–49 к порогу оглушения}\n<silver>{4. +9–12 к силе}\n<silver>{5. 5–10% больше зарядов флаконов}"
         },
         {
             "inventory_id": "Belt1",
@@ -1542,7 +1594,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Plate Belt (ур. 25)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления, Сила}"
+            "additional_text": "<gold>{Пояс: Plate Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{+140–180 к броне}\n<grey>{Обязательно}\n<silver>{1. +40–59 к максимуму здоровья}\n<silver>{2. +16–20% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +73–97 к порогу оглушения}\n<silver>{4. +13–16 к силе}\n<silver>{5. 11–16% больше зарядов флаконов}"
         },
         {
             "inventory_id": "Belt1",
@@ -1550,15 +1602,23 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Mail Belt (ур. 40)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления, Сила}"
+            "additional_text": "<gold>{Пояс: Mail Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{Флаконы тратят на 10–15% меньше зарядов}\n<grey>{Обязательно}\n<silver>{1. +80–99 к максимуму здоровья}\n<silver>{2. +21–25% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +98–124 к порогу оглушения}\n<silver>{4. +21–24 к силе}\n<silver>{5. 17–22% больше зарядов флаконов}"
         },
         {
             "inventory_id": "Belt1",
             "level_interval": [
                 45,
+                53
+            ],
+            "additional_text": "<gold>{Пояс: Heavy Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{20–30% повышение порога оглушения}\n<grey>{Обязательно}\n<silver>{1. +100–119 к максимуму здоровья}\n<silver>{2. +26–30% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +125–163 к порогу оглушения}\n<silver>{4. +21–24 к силе}\n<silver>{5. 23–28% больше зарядов флаконов}"
+        },
+        {
+            "inventory_id": "Belt1",
+            "level_interval": [
+                54,
                 64
             ],
-            "additional_text": "<gold>{Heavy Belt (ур. 50)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления, Сила}"
+            "additional_text": "<gold>{Пояс: Heavy Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{20–30% повышение порога оглушения}\n<grey>{Обязательно}\n<silver>{1. +140–159 к максимуму здоровья}\n<silver>{2. +31–35% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +207–253 к порогу оглушения}\n<silver>{4. +25–27 к силе}\n<silver>{5. 23–28% больше зарядов флаконов}"
         },
         {
             "inventory_id": "Belt1",
@@ -1566,15 +1626,23 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Heavy Belt (ур. 50)}\n<silver>{1. Здоровье}\n<silver>{2. Сопротивления, порог оглушения}"
+            "additional_text": "<gold>{Пояс: Heavy Belt}\n<blue>{1–3 гнезда для чармов}\n<blue>{20–30% повышение порога оглушения}\n<grey>{Обязательно}\n<silver>{1. +160–179 к максимуму здоровья}\n<silver>{2. +36–40% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{3. +254–304 к порогу оглушения}\n<silver>{4. +31–33 к силе}\n<silver>{5. 29–34% больше зарядов флаконов}"
         },
         {
             "inventory_id": "Amulet1",
             "level_interval": [
                 1,
+                15
+            ],
+            "additional_text": "<gold>{Амулет: Amber Amulet}\n<blue>{+10–15 к силе}\n<grey>{Обязательно}\n<silver>{1. +1 к уровню всех умений ближнего боя}\n<silver>{2. +20–29 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{3. +5–7 ко всем атрибутам}\n<silver>{4. +15–24 к максимуму маны}"
+        },
+        {
+            "inventory_id": "Amulet1",
+            "level_interval": [
+                16,
                 31
             ],
-            "additional_text": "<gold>{Amber Amulet}\n<silver>{1. Здоровье}\n<silver>{2. Сила, Ловкость}\n<silver>{3. Мана}"
+            "additional_text": "<gold>{Амулет: Amber Amulet}\n<blue>{+10–15 к силе}\n<grey>{Обязательно}\n<silver>{1. +1 к уровню всех умений ближнего боя}\n<silver>{2. +34–37 к духу}\n<silver>{3. +40–59 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +8–10 ко всем атрибутам}\n<silver>{5. +35–54 к максимуму маны}"
         },
         {
             "inventory_id": "Amulet1",
@@ -1582,15 +1650,23 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Jade Amulet}\n<silver>{1. Здоровье}\n<silver>{2. Сила, Ловкость}\n<silver>{3. Мана}\n<grey>{Нужна ловкость: 65 для Combat Frenzy, 57 для метки.}"
+            "additional_text": "<gold>{Амулет: Jade Amulet}\n<blue>{+10–15 к ловкости}\n<grey>{Обязательно}\n<silver>{1. +2 к уровню всех умений ближнего боя}\n<silver>{2. +38–42 к духу}\n<silver>{3. +80–99 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +14–16 ко всем атрибутам}\n<silver>{5. 3–4% увеличение максимума здоровья}\n<silver>{6. +65–79 к максимуму маны}\n<grey>{Нужна ловкость: 65 для Combat Frenzy, 57 для метки.}"
         },
         {
             "inventory_id": "Amulet1",
             "level_interval": [
                 45,
+                53
+            ],
+            "additional_text": "<gold>{Амулет: Jade Amulet}\n<blue>{+10–15 к ловкости}\n<grey>{Обязательно}\n<silver>{1. +2 к уровню всех умений ближнего боя}\n<silver>{2. +43–46 к духу}\n<silver>{3. +100–119 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +14–16 ко всем атрибутам}\n<silver>{5. 3–4% увеличение максимума здоровья}\n<silver>{6. +80–89 к максимуму маны}"
+        },
+        {
+            "inventory_id": "Amulet1",
+            "level_interval": [
+                54,
                 64
             ],
-            "additional_text": "<gold>{Jade Amulet}\n<silver>{1. Здоровье}\n<silver>{2. Сила, Ловкость}\n<silver>{3. Мана}"
+            "additional_text": "<gold>{Амулет: Stellar Amulet}\n<blue>{+5–7 ко всем атрибутам}\n<grey>{Обязательно}\n<silver>{1. +2 к уровню всех умений ближнего боя}\n<silver>{2. +47–50 к духу}\n<silver>{3. +140–159 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +17–18 ко всем атрибутам}\n<silver>{5. 5–6% увеличение максимума здоровья}\n<silver>{6. +105–124 к максимуму маны}"
         },
         {
             "inventory_id": "Amulet1",
@@ -1598,15 +1674,47 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Gold Amulet}\n<silver>{1. + к уровню умений ближнего боя}\n<silver>{2. Здоровье, атрибуты}"
+            "additional_text": "<gold>{Амулет: Stellar Amulet}\n<blue>{+5–7 ко всем атрибутам}\n<grey>{Обязательно}\n<silver>{1. +3 к уровню всех умений ближнего боя}\n<silver>{2. +47–50 к духу}\n<silver>{3. +140–159 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +21–22 ко всем атрибутам}\n<silver>{5. 7–8% увеличение максимума здоровья}\n<silver>{6. +165–179 к максимуму маны}"
         },
         {
             "inventory_id": "Ring1",
             "level_interval": [
                 1,
+                15
+            ],
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 2–3 до 4–6 физического урона к атакам}\n<silver>{2. +20–29 к максимуму здоровья}\n<silver>{3. +11–15% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. +9–12 к ловкости}"
+        },
+        {
+            "inventory_id": "Ring1",
+            "level_interval": [
+                16,
+                31
+            ],
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 2–4 до 5–8 физического урона к атакам}\n<silver>{2. +40–59 к максимуму здоровья}\n<silver>{3. +16–20% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. 5–5,9% физического урона атак похищается как мана}\n<silver>{5. +13–16 к ловкости}"
+        },
+        {
+            "inventory_id": "Ring1",
+            "level_interval": [
+                32,
+                44
+            ],
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 4–6 до 8–11 физического урона к атакам}\n<silver>{2. +80–99 к максимуму здоровья}\n<silver>{3. +21–25% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +21–24 к ловкости}"
+        },
+        {
+            "inventory_id": "Ring1",
+            "level_interval": [
+                45,
+                53
+            ],
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 5–7 до 9–13 физического урона к атакам}\n<silver>{2. +100–119 к максимуму здоровья}\n<silver>{3. +26–30% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +21–24 к ловкости}"
+        },
+        {
+            "inventory_id": "Ring1",
+            "level_interval": [
+                54,
                 64
             ],
-            "additional_text": "<gold>{Iron Ring}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Мана, сопротивления}"
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 7–11 до 14–20 физического урона к атакам}\n<silver>{2. +120–139 к максимуму здоровья}\n<silver>{3. +31–35% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +25–27 к ловкости}"
         },
         {
             "inventory_id": "Ring1",
@@ -1614,7 +1722,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Iron Ring}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Сопротивления, мана}"
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. Добавляет от 12–19 до 22–32 физического урона к атакам}\n<silver>{2. +120–139 к максимуму здоровья}\n<silver>{3. +36–40% к сопротивлению огню, холоду или молнии}\n<grey>{Хорошо иметь}\n<silver>{4. 6–6,9% физического урона атак похищается как мана}\n<silver>{5. +31–33 к ловкости}"
         },
         {
             "inventory_id": "Ring2",
@@ -1622,7 +1730,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Iron Ring}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Недостающие сопротивления}"
+            "additional_text": "<gold>{Кольцо: Iron Ring}\n<blue>{Добавляет от 1 до 4 физического урона к атакам}\n<grey>{Обязательно}\n<silver>{1. +11–15% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 2–3 до 4–6 физического урона к атакам}\n<silver>{3. +20–29 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +3–5% ко всем стихийным сопротивлениям}\n<silver>{5. +15–24 к максимуму маны}"
         },
         {
             "inventory_id": "Ring2",
@@ -1630,15 +1738,31 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Topaz Ring (ур. 16)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Недостающие сопротивления}\n<grey>{Кольцо на сопротивление выбираете сами в Buried Shrines (Elemental Offering).}"
+            "additional_text": "<gold>{Кольцо: Topaz Ring}\n<blue>{+20–30% к сопротивлению молнии}\n<grey>{Обязательно}\n<silver>{1. +16–20% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 2–4 до 5–8 физического урона к атакам}\n<silver>{3. +40–59 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +6–8% ко всем стихийным сопротивлениям}\n<silver>{5. +35–54 к максимуму маны}\n<grey>{Кольцо на сопротивление выбираете сами в Buried Shrines (Elemental Offering).}"
         },
         {
             "inventory_id": "Ring2",
             "level_interval": [
                 32,
+                44
+            ],
+            "additional_text": "<gold>{Кольцо: Prismatic Ring}\n<blue>{+7–10% ко всем стихийным сопротивлениям}\n<grey>{Обязательно}\n<silver>{1. +21–25% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 4–6 до 8–11 физического урона к атакам}\n<silver>{3. +80–99 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +9–11% ко всем стихийным сопротивлениям}\n<silver>{5. +65–79 к максимуму маны}"
+        },
+        {
+            "inventory_id": "Ring2",
+            "level_interval": [
+                45,
+                53
+            ],
+            "additional_text": "<gold>{Кольцо: Prismatic Ring}\n<blue>{+7–10% ко всем стихийным сопротивлениям}\n<grey>{Обязательно}\n<silver>{1. +26–30% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 5–7 до 9–13 физического урона к атакам}\n<silver>{3. +100–119 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +9–11% ко всем стихийным сопротивлениям}\n<silver>{5. +80–89 к максимуму маны}"
+        },
+        {
+            "inventory_id": "Ring2",
+            "level_interval": [
+                54,
                 64
             ],
-            "additional_text": "<gold>{Prismatic Ring (ур. 35)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Недостающие сопротивления}"
+            "additional_text": "<gold>{Кольцо: Prismatic Ring}\n<blue>{+7–10% ко всем стихийным сопротивлениям}\n<grey>{Обязательно}\n<silver>{1. +31–35% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 7–11 до 14–20 физического урона к атакам}\n<silver>{3. +120–139 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +12–14% ко всем стихийным сопротивлениям}\n<silver>{5. +105–124 к максимуму маны}"
         },
         {
             "inventory_id": "Ring2",
@@ -1646,34 +1770,88 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Amethyst Ring (ур. 20)}\n<silver>{1. Добавленный физ. урон к атакам}\n<silver>{2. Сопротивления, мана}"
+            "additional_text": "<gold>{Кольцо: Amethyst Ring}\n<blue>{+7–13% к сопротивлению хаосу}\n<grey>{Обязательно}\n<silver>{1. +36–40% к сопротивлению огню, холоду или молнии}\n<silver>{2. Добавляет от 12–19 до 22–32 физического урона к атакам}\n<silver>{3. +120–139 к максимуму здоровья}\n<grey>{Хорошо иметь}\n<silver>{4. +15–16% ко всем стихийным сопротивлениям}\n<silver>{5. +165–179 к максимуму маны}"
         },
         {
             "inventory_id": "Flask1",
             "slot_x": 0,
             "level_interval": [
                 1,
-                64
+                15
             ],
-            "additional_text": "<gold>{Флакон здоровья}\n<silver>{1. Меняйте у торговца на более высокий уровень}"
+            "additional_text": "<gold>{Флакон здоровья: Greater Life Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
         },
         {
             "inventory_id": "Flask1",
             "slot_x": 0,
             "level_interval": [
-                65,
+                16,
+                31
+            ],
+            "additional_text": "<gold>{Флакон здоровья: Colossal Life Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 0,
+            "level_interval": [
+                32,
+                44
+            ],
+            "additional_text": "<gold>{Флакон здоровья: Gargantuan Life Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 0,
+            "level_interval": [
+                45,
                 100
             ],
-            "additional_text": "<gold>{Флакон здоровья}\n<silver>{1. Количество восстановления}\n<silver>{2. Мгновенное восстановление при малом здоровье}"
+            "additional_text": "<gold>{Флакон здоровья: Transcendent Life Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
         },
         {
             "inventory_id": "Flask1",
             "slot_x": 1,
             "level_interval": [
                 1,
+                15
+            ],
+            "additional_text": "<gold>{Флакон маны: Greater Mana Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 1,
+            "level_interval": [
+                16,
+                31
+            ],
+            "additional_text": "<gold>{Флакон маны: Colossal Mana Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 1,
+            "level_interval": [
+                32,
+                44
+            ],
+            "additional_text": "<gold>{Флакон маны: Gargantuan Mana Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 1,
+            "level_interval": [
+                45,
+                53
+            ],
+            "additional_text": "<gold>{Флакон маны: Transcendent Mana Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
+        },
+        {
+            "inventory_id": "Flask1",
+            "slot_x": 1,
+            "level_interval": [
+                54,
                 64
             ],
-            "additional_text": "<gold>{Флакон маны}\n<silver>{1. Меняйте у торговца на более высокий уровень}"
+            "additional_text": "<gold>{Флакон маны: Ultimate Mana Flask}\n<grey>{Меняйте у торговца, как только открылся следующий уровень.}"
         },
         {
             "inventory_id": "Flask1",
@@ -1682,7 +1860,7 @@
                 65,
                 100
             ],
-            "additional_text": "<gold>{Флакон маны}\n<silver>{1. Количество восстановления}\n<grey>{С Karui в восхождении: Ultimate, 20% качества, мод на количество восстановления. Guard равен этому количеству.}"
+            "additional_text": "<gold>{Флакон маны: Ultimate Mana Flask}\n<grey>{С Karui в восхождении берите 20% качества и мод на количество восстановления: Guard равен этому количеству.}"
         },
         {
             "inventory_id": "Flask1",
@@ -1691,7 +1869,7 @@
                 1,
                 15
             ],
-            "additional_text": "<gold>{Чарм}\n<silver>{1. От той стихии, что вас убивает}\n<grey>{Чарм на выбор дают за квест Ominous Altars. Берите против той стихии, что больнее бьёт.}"
+            "additional_text": "<gold>{Чарм: Ruby Charm}\n<blue>{Когда бьют огнём: +25% к сопротивлению огню на 4 с}\n<grey>{Чарм на выбор дают за квест Ominous Altars. Берите от той стихии, что больнее бьёт: есть ещё Sapphire и Topaz.}"
         },
         {
             "inventory_id": "Flask1",
@@ -1700,7 +1878,7 @@
                 16,
                 31
             ],
-            "additional_text": "<gold>{Чарм}\n<silver>{1. От той стихии, что вас убивает}"
+            "additional_text": "<gold>{Чарм: Stone Charm}\n<blue>{Когда вас оглушают: 3 с иммунитет к оглушению}\n<grey>{Чтобы не сбивали Циклон.}"
         },
         {
             "inventory_id": "Flask1",
@@ -1709,7 +1887,7 @@
                 32,
                 44
             ],
-            "additional_text": "<gold>{Чарм}\n<silver>{1. От той стихии, что вас убивает}\n<grey>{Чарм на выбор дают за Игнагдук.}"
+            "additional_text": "<gold>{Чарм: Staunching Charm}\n<blue>{Когда вы истекаете кровью: 3 с иммунитет к кровотечению}\n<grey>{Чарм на выбор дают за Игнагдук.}"
         },
         {
             "inventory_id": "Flask1",
@@ -1718,7 +1896,15 @@
                 45,
                 100
             ],
-            "additional_text": "<gold>{Чарм}\n<silver>{1. От той стихии, что вас убивает}"
+            "additional_text": "<gold>{Чарм: Stone Charm}\n<blue>{Когда вас оглушают: 3 с иммунитет к оглушению}\n<grey>{Чтобы не сбивали Циклон.}"
+        },
+        {
+            "inventory_id": "Weapon2",
+            "level_interval": [
+                16,
+                100
+            ],
+            "additional_text": "<gold>{Второй набор оружия: Два одноручных меча}\n<blue>{Даёт Parry: парированный враг заменяет Frenzy Charge}\n<grey>{Подойдут мечи из Акта 1, урон не важен. Повесьте на этот набор только Parry. Вместо них можно Targe или баклер.}"
         }
     ]
 }
