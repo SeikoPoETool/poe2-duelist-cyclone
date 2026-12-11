@@ -217,7 +217,7 @@ window.ACTS = [
     ],
     no: 'Не качать: [[Combat Frenzy]], [[Herald of Ash]], [[Blade Conduit]]. Нужный эффект от уровня почти не растёт.'
   },
-  asc: 'Четвёртое испытание: <b>Traditions of Combat → Karui Artefacts</b>: +200 здоровья и урон от цены в здоровье.',
+  asc: 'Четвёртое испытание: <b>Traditions of Combat → Karui Artefacts</b>: +200 здоровья и немного урона от цены в здоровье.',
   tree: 117
 }
 ];
