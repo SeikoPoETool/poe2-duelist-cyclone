@@ -58,9 +58,9 @@ window.ACTS = [
   ],
   gems: [
     {n: 'Charged Slash', r: 'Пачки до 22 уровня', up: 1, open: 2, s: [['Lightning Attunement', '+25% урона молнией'], ['Rapid Attacks I', '+15% скорости атаки']]},
-    {n: 'Cyclone', r: 'Главный урон, с 22 уровня', up: 1, open: 2, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']], note: 'До первого испытания вместо Burgeon I держите [[Vampirism]]: он лечит. Потом лич даёт нода Determination.'},
+    {n: 'Cyclone', r: 'Главный урон, с 22 уровня', up: 1, open: 2, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']], note: 'До первого испытания вместо Burgeon I держите [[Vampirism]]: он лечит. Потом лечит Pit Fighter.'},
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 2, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Rapid Attacks I', '+15% скорости атаки']]},
-    {n: 'Rending Dash', r: 'Заряды за убийства рывком', up: 3, open: 2, s: [['Magnified Area I', 'шире рывок']]},
+    {n: 'Rending Dash', r: 'Заряды за убийства рывком, на боссе лечит', up: 3, open: 2, s: [['Magnified Area I', 'шире рывок']]},
     {n: 'Blood Rage', r: 'Заряды на боссе, с 22 уровня', up: 3, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд']]},
     {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 2, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона']]}
   ],
@@ -79,7 +79,7 @@ window.ACTS = [
       {at: 'Mastodon Badlands: Shrine of Bones', src: 'g', cut: 'Bloodthirst', to: 'Cyclone', hot: 1},
       {at: 'The Bone Pits: Iktab, квест A Theft of Ivory', src: 'q', cut: 'Defensive Stance', to: 'Bloodied Blade'},
       {at: 'Buried Shrines: Azarian, квест The City of Seven Waters', src: 'q', cut: 'Burgeon I', to: 'Cyclone'},
-      {at: 'The Titan Grotto: Zalmarath, квест A Crown of Stone', src: 'q', cut: 'Mana Leech', to: 'Cyclone', note: 'если не хватает маны, иначе в запас'},
+      {at: 'The Titan Grotto: Zalmarath, квест A Crown of Stone', src: 'q', cut: 'Lifetap', to: 'Cyclone', note: 'после первого испытания, если кончается мана'},
       {at: 'The Path of Mourning: вазы (Shifting Vases)', src: 'g', cut: 'Pin', to: 'Herald of Blood'}
     ],
     spirit: [
@@ -88,7 +88,7 @@ window.ACTS = [
     ]
   },
   rnd: 'Первый случайный камень 7+ — это [[Blood Rage]], остальные в Циклон. Если [[Charged Slash]] уже 7 уровня, The Hooded One за золото вернёт его в неогранённый камень: режьте из него Blood Rage. Выпали сапоги [[Wake of Destruction]] (16 уровень) — надевайте: они сами дают Циклону +50% урона.',
-  asc: 'Trial of the Sekhemas: <b>Manifold Master → Determination</b> на основной набор оружия.',
+  asc: 'Trial of the Sekhemas: <b>Formative Years → Pit Fighter</b> (даёт Blood of the Arena): убийства лечат, а на боссе лечит Rending Dash.',
   tree: 38
 },
 {
@@ -101,11 +101,11 @@ window.ACTS = [
     ['Нет заряда', ['[[Bloodied Blade]] → [[Sword Slash|автоатака]], пока не вернётся Blood Rage']]
   ],
   gems: [
-    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']], note: 'Мана кончается — третьим ставьте [[Lifetap]]: Циклон тратит здоровье, около 3% в секунду. Лучше после второго испытания, когда кровопотеря уже лечит.'},
+    {n: 'Cyclone', r: 'Главный урон', up: 1, open: 3, s: [['Bloodthirst', 'ярость: до +30% урона'], ['Burgeon I', 'до +40% урона за 4 с канала'], ['Lightning Attunement', '+25% урона молнией, шок']], note: 'Мана кончается — третьим ставьте [[Lifetap]]: Циклон тратит здоровье, около 3% в секунду. Pit Fighter возвращает больше.'},
     {n: 'Worldcutter', r: 'Урон по боссу, с 41 уровня. Третья стадия бьёт вчетверо сильнее', up: 2, open: 2, s: [['Brutality II', '+30% физ. урона'], ['Burgeon I', 'урон растёт, пока держите']]},
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
-    {n: 'Rending Dash', r: 'Рывок и заряды', up: 4, open: 2, s: [['Magnified Area I', 'шире рывок']]},
+    {n: 'Rending Dash', r: 'Рывок и заряды, на боссе лечит', up: 4, open: 2, s: [['Magnified Area I', 'шире рывок']]},
     {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 2, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона']]},
     {n: 'Blade Conduit', r: 'Только если нет сапог Wake of Destruction: перед Циклоном на редких и боссах', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]}
   ],
@@ -120,7 +120,6 @@ window.ACTS = [
     ],
     support: [
       {at: 'Случайный, из зон 33+', cut: 'Cleaving Stance', to: 'Bloodied Blade'},
-      {at: 'Случайный, из зон 16+', cut: 'Lifetap', to: 'Cyclone', note: 'если мана кончается'},
       {at: 'Случайный, из зон 16+', cut: 'Stun I', to: 'Herald of Blood'},
       {at: 'Случайный, из зон 33+', cut: 'Cooldown Recovery I', to: 'Blood Rage'},
       {at: 'Случайный, из зон 16+', cut: 'Brutality II', to: 'Worldcutter'}
@@ -134,7 +133,7 @@ window.ACTS = [
   },
   supNone: 'Гарантированных саппортов в акте нет. Режьте случайные в таком порядке:',
   rnd: 'Случайные камни 9+ — в Циклон. Сапоги [[Wake of Destruction]] так и не выпали — один камень пустите на [[Blade Conduit]]: шоковая земля даёт Циклону +50% урона.',
-  asc: 'Trial of Chaos: <b>Formative Years → Pit Fighter</b> (даёт Blood of the Arena).',
+  asc: 'Trial of Chaos: <b>Manifold Master → Conviction</b> на основной набор оружия.',
   tree: 55
 },
 {
@@ -151,7 +150,7 @@ window.ACTS = [
     {n: 'Worldcutter', r: 'Урон по боссу', up: 2, open: 3, s: [['Ancestral Call I', 'два духа повторяют удар'], ['Heavy Swing', '+35% физ. урона'], ['Burgeon II', 'до +40% урона за 2 с канала'], ['Brutality II', '+30% физ. урона']]},
     {n: 'Bloodied Blade', r: 'Вход в Blood Stance', up: 3, open: 2, s: [['Defensive Stance', 'Guard при входе в стойку'], ['Cleaving Stance', 'Циклон на 25% шире']]},
     {n: 'Blood Rage', r: 'Заряды на боссе', up: 4, open: 2, s: [['Charge Profusion I', '30% шанс на лишний заряд'], ['Cooldown Recovery I', 'чаще нажимать']]},
-    {n: 'Rending Dash', r: 'Рывок, заряды, Blood-Soaked', up: 4, open: 2, s: [['Blood Reave', 'убийство даёт Blood-Soaked'], ['Magnified Area I', 'шире рывок']]},
+    {n: 'Rending Dash', r: 'Рывок, заряды, Blood-Soaked, на боссе лечит', up: 4, open: 2, s: [['Blood Reave', 'убийство даёт Blood-Soaked'], ['Magnified Area I', 'шире рывок']]},
     {n: 'Sword Slash', r: 'Босс, пока нет заряда. Камень не нужен', up: 0, open: 3, s: [['Rage I', 'копит ярость для Blood Rage'], ['Brutality I', '+25% физ. урона'], ['Rapid Attacks I', '+15% скорости атаки']]},
     {n: 'Blade Conduit', r: 'Только если нет сапог Wake of Destruction: перед Циклоном на редких и боссах', up: 0, open: 2, s: [['Rapid Attacks I', 'быстрее поставить'], ['Magnified Area I', 'шире земля']]}
   ],
@@ -174,7 +173,6 @@ window.ACTS = [
       {at: 'Случайный, из зон 45+', cut: 'Heavy Swing', to: 'Worldcutter'},
       {at: 'Случайный, из зон 45+', cut: 'Burgeon II', to: 'Cyclone'},
       {at: 'Случайный, из зон 45+', cut: 'Stun II', to: 'Herald of Blood'},
-      {at: 'Случайный, из зон 16+', cut: 'Lifetap', to: 'Cyclone', note: 'четвёртое гнездо'},
       {at: 'Случайный, из зон 33+', cut: 'Close Combat I', to: 'Cyclone', note: 'пятое гнездо'}
     ],
     orb: [

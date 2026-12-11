@@ -877,42 +877,42 @@
             "additional_text": "<gold>{Очко 117}\n<grey>{+20% лича здоровья, +15% урона во время лича}"
         },
         {
-            "id": "AscendancyDuelist1Style1Choice1Small3",
-            "level_interval": [
-                22,
-                100
-            ]
-        },
-        {
-            "id": "AscendancyDuelist1ThreeWeaponSetsNode_",
-            "level_interval": [
-                22,
-                100
-            ],
-            "additional_text": "<grey>{1-е испытание. Manifold Master, затем Determination}"
-        },
-        {
-            "id": "AscendancyDuelist1Style3Choice2Notable2",
-            "level_interval": [
-                22,
-                100
-            ],
-            "additional_text": "<grey>{Determination ставьте на основной набор оружия: раз в 6 с удар на 30% сильнее и лечит}"
-        },
-        {
             "id": "AscendancyDuelist1Style1Choice1Small2",
             "level_interval": [
-                38,
+                22,
                 100
             ]
         },
         {
             "id": "AscendancyDuelist1StyleSelection1",
             "level_interval": [
+                22,
+                100
+            ],
+            "additional_text": "<grey>{1-е испытание. Выбор: Pit Fighter, он даёт Blood of the Arena. Убийства лечат, на боссе лечит Rending Dash}"
+        },
+        {
+            "id": "AscendancyDuelist1Style1Choice1Small3",
+            "level_interval": [
+                38,
+                100
+            ]
+        },
+        {
+            "id": "AscendancyDuelist1ThreeWeaponSetsNode_",
+            "level_interval": [
                 38,
                 100
             ],
-            "additional_text": "<grey>{2-е испытание. Выбор: Pit Fighter, он даёт Blood of the Arena. От кровопотери врага лечитесь}"
+            "additional_text": "<grey>{2-е испытание. Manifold Master, затем Conviction}"
+        },
+        {
+            "id": "AscendancyDuelist1Style3Choice3Notable3",
+            "level_interval": [
+                38,
+                100
+            ],
+            "additional_text": "<grey>{Conviction ставьте на основной набор оружия: физический урон бросается дважды, убийства лечат}"
         },
         {
             "id": "AscendancyDuelist1Style1Choice2Small2",
